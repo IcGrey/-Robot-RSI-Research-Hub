@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-29",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "无可核实新增；回顾 RoboEvo² 与 VISTA 最终 Harness 发布状态。",
+  "items": [
+    {
+      "id": "2611.34675",
+      "title": "RoboEvo²",
+      "priority": "A",
+      "kind": "backfill",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.34675"
+    },
+    {
+      "id": "2610.35051",
+      "title": "VISTA",
+      "priority": "A",
+      "kind": "backfill",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2610.35051"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-11-29（新加坡时间）\n\n## 检索范围与结论\n\n窗口：11月28日03:00至11月29日15:00（SGT，36小时）。检查 [arXiv cs.RO 最新公告](https://arxiv.org/list/cs.RO/new)、[cs.AI recent](https://arxiv.org/list/cs.AI/recent) 及机器人 Harness、技能演化、Agent–Policy 协作关键词。官方机器人公告仍停留在11月26日批次，感恩节及周末期间未发现可核实的新公告。参见 [arXiv 发布规则](https://info.arxiv.org/help/availability.html)。\n\n本次未发现窗口内可确认的新A级、B级或C级论文，也未发现已收录论文的实质性 arXiv 版本更新。周末检索不能覆盖尚未公开的投稿。以下仅回顾两篇历史A级工作，重点核查最终 Harness 可复现性，不计为新增论文。\n\n## 历史回顾 A1：RoboEvo² — Recursive Robot Self-Improvement via Harness–Policy Co-Evolution\n\n- 日期：2026-11-25，v1；[摘要与版本记录](https://arxiv.org/abs/2611.34675)，[全文](https://arxiv.org/html/2611.34675v1)。\n- 作者：Chenzhi Liu、Jiehong Lin、Wei Huang 等。\n- 标签：Harness–Policy 共演化、技能发现、CPD、在线恢复。\n- 核心问题：冻结策略的失败如何转化为可复用程序能力，以及如何将成功修复轨迹反向蒸馏进策略。\n- 一句话总结：以策略失败驱动代码搜索，再利用验收后的轨迹训练策略，形成双向跨轮改进。\n- 机制与验收：P2H 搜索代码、代码加上下文示例、代码加策略三类路径，保留有效技能、路由和经验；H2P 使用成功轨迹监督训练，并利用同初态成功与失败的对照进行偏好蒸馏。在线 Hybrid 恢复是执行机制，跨轮保留与策略训练才是 RSI。\n- 实验：LIBERO-PRO 80任务、每任务10个测试初态（800 episodes）；以下为论文报告值，并非本次复跑。\n\n| 设置 | 初始 SR | 共演化后 SR | 增益 |\n|---|---:|---:|---:|\n| Standalone VLA | 11.0% | 84.1% | +73.1 pp |\n| Hybrid Harness + VLA | 30.4% | 90.5% | +60.1 pp |\n\n- 局限：无法把 Hybrid 全部增益归因于 Harness；需控制策略权重、在线恢复预算与测试协议才能公平比较。\n- 开源核查：[GitHub](https://github.com/kaiknower/RoboEvo2) 已有初始 Harness、演化和训练实现，以及 [Hybrid 评测 Harness](https://github.com/kaiknower/RoboEvo2/tree/main/hybrid/full_campaign)、[技能目录](https://github.com/kaiknower/RoboEvo2/blob/main/hybrid/full_campaign/skills/catalog.json)、[经验索引](https://github.com/kaiknower/RoboEvo2/blob/main/hybrid/full_campaign/memory/experiences/public_index.json)。未确认其与论文最终轮的精确对应关系；配套 runtime 和基线 checkpoint 存在发布缺口。[权重入口](https://huggingface.co/Liukaikai/RoboEvo2) 有访问限制，未实际下载或加载。不能标记为完整可复现。\n\n## 历史回顾 A2：VISTA — Active Exploration for Self-Improvement in Embodied Agents\n\n- 日期：2026-10-26，v1；[摘要与版本记录](https://arxiv.org/abs/2610.35051)，[全文](https://arxiv.org/html/2610.35051v1)。\n- 作者：Zhang Zhang、Shengjun Zhang、Simin Huang、Min Chen、Chong Xia、Xin Fei、Yueqi Duan；清华大学、新加坡国立大学（官方仓库）。\n- 标签：主动探索、Harness DAG、冻结模型、任务级 Champion、Joint Rounds。\n- 核心问题：静态轨迹反思无法通过新的物理交互验证修订假设。\n- 一句话总结：Meta-agent 主动实验、修改可执行 Harness、冻结候选并评测，将版本及证据保存在 DAG 中。\n- 机制与验收：从保留版本检索历史证据，进行环境探测与代码修订，冻结候选并与 incumbent 比较；任务级 Champion 与联合合并不同于每轮只选择一个全任务统一 Best。模型参数固定，在线恢复不单独构成 RSI。\n- 实验：LIBERO-Pro、RoboCasa、RoboTwin；公开 LIBERO-Pro 协议每 suite 10任务、8场景、2次重复，共160 episodes。本次回顾未重新核对论文各表最终 SR，故不转录未经复核的数字。\n\n| 公开评测协议 | 每 suite episodes | 最终产物 |\n|---|---:|---|\n| LIBERO-Pro T/S | 160 | 未随源码发布 |\n| RoboCasa / RoboTwin | 本次未复核 | 集成尚未随源码发布 |\n\n- 局限：任务级最优与统一全任务候选选择不是同一个优化问题；不能仅凭汇总 SR 判断通用 Harness 的整体收益。\n- 开源核查：[GitHub](https://github.com/AgenticEI/VISTA) 的 README 明确说明最终任务级 evolved Harness 和实验记录不随当前源码发布。已检查231项文件树，包含 [H₀](https://github.com/AgenticEI/VISTA/tree/main/harnesses/libero_pro_h0_min)、[Meta Harness](https://github.com/AgenticEI/VISTA/tree/main/meta_harness) 和 [实验协议](https://github.com/AgenticEI/VISTA/blob/main/docs/protocols.md)。当前公开范围为 LIBERO-Pro；没有确认可直接下载最终 Champion 或 Joint Harness 的入口。底层使用 Pi0.5、SAM3 等外部依赖，不产生新模型权重。\n\n## 排除与去重\n\n| 候选 | 处理理由 |\n|---|---|\n| [Next-Manip](https://arxiv.org/abs/2611.32533) | 旧论文；Agent–Policy 按需协作值得关注，但不作为今日新增 |\n| [RoboARC](https://arxiv.org/abs/2611.33390) | 已在11月27日收录，非新版本 |\n| [EvoLink-Bench](https://arxiv.org/abs/2611.34400) | 通用 Agent 演化评测，未确认物理机器人闭环 |\n| [Effect-Driven Skill Abstractions](https://arxiv.org/abs/2611.33229) | 离线 RL 技能表征，不属于 Harness RSI |\n\n## 研究判断\n\n当前最重要的可复现性区别不是仓库是否存在，而是最终冻结产物是否完整、是否与主表版本对应、是否能在相同预算和初态下运行。RoboEvo² 提供实质执行代码但存在版本及依赖缺口；VISTA 提供演化框架而未随源码提供最终产物。两者均不能直接标记为已复现的统一 Harness baseline。\n\n对于统一 Harness 演化，建议发布每轮 Best 的 commit/hash、技能和记忆快照、模型配置、评测入口及逐 episode 结果，并区分开发集选择与独立测试。任务特定程序的成绩、在线恢复成功率与统一候选整体晋升的成绩应分别报告。\n\n[研究网站](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "pending"
+}
