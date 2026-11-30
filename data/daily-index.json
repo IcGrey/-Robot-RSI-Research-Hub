@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-11-30",
+    "summary": "周末后新公告尚未出现；无可核实新增或实质更新。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-11-29",
     "summary": "无可核实新增；回顾 RoboEvo² 与 VISTA 最终 Harness 发布状态。",
     "archive_status": "full"
