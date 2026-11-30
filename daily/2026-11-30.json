@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-30",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "周末后新公告尚未出现；无可核实新增或实质更新。",
+  "items": [],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-11-30（新加坡时间）\n\n## 检索范围与结论\n\n窗口：11月29日03:00至11月30日15:00（SGT，36小时）。本次检查 [arXiv cs.RO 最新公告](https://arxiv.org/list/cs.RO/new)、[cs.AI recent](https://arxiv.org/list/cs.AI/recent) 及近期机器人 Harness、具身自我改进、技能演化关键词结果。两个官方列表最新公告日期均为11月26日；截至本次检索，尚未出现周末之后的新公告批次。\n\n未发现窗口内可核实的新A级、B级或C级论文，也未确认窗口内的实质性版本更新。此结论仅覆盖已公开且可检索的记录，不代表没有待公告投稿。今日不重复昨日的 RoboEvo² 和 VISTA 回顾。\n\n| 分类 | 可核实新增 |\n|---|---:|\n| A：跨轮保留与验收 | 0 |\n| B：重要 Agentic Robot | 0 |\n| C：直接相关评测与工具 | 0 |\n\n## 排除与去重\n\n| 候选 | 处理理由 |\n|---|---|\n| [Embodied-Harness](https://arxiv.org/abs/2611.27689) | 11月20日首次提交；检索结果出现 v2 标记，但本次未确认其修订日期及实质变化，不计为新增 |\n| [EMHO](https://arxiv.org/abs/2610.08432) | 10月6日首次提交，相关历史工作，未确认窗口内更新 |\n| [A Failure-Driven Data Flywheel for Post-Training Vision-Language-Action Models](https://arxiv.org/abs/2611.34698) | 11月26日公告，且核心方向为 VLA 后训练，不作为今日 Harness RSI 新增 |\n| [HoMe](https://arxiv.org/abs/2611.34624) | AI Assistant 记忆优化，不属于物理机器人闭环 |\n\n## 研究判断\n\n今日没有新增实验数据，不应将历史论文成绩重新包装为新结果。后续有新公告时，仍需区分单次 episode 内在线恢复、跨 episode 经验保留、独立候选验收，以及统一多任务 Harness 的整体晋升。对于报告最终 SR 的工作，应检查最终冻结代码、技能和记忆是否公开，并核对测试初态、任务特定配置及模型权重；不能仅凭框架开源认定最终成绩可复现。\n\n[研究网站](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
