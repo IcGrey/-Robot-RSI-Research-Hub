@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-01",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "9篇新论文及1篇实质版本更新",
+  "items": [
+    {
+      "id": "2611.37676",
+      "title": "RALLY",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.37676"
+    },
+    {
+      "id": "2611.36808",
+      "title": "PCW",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.36808"
+    },
+    {
+      "id": "2611.36868",
+      "title": "Gated RSI",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.36868"
+    },
+    {
+      "id": "2611.35981",
+      "title": "STAGE",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.35981"
+    },
+    {
+      "id": "2611.36670",
+      "title": "LEAF",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.36670"
+    },
+    {
+      "id": "2611.32245",
+      "title": "Skill Envelopes",
+      "priority": "B",
+      "kind": "update",
+      "version": "v2",
+      "url": "https://arxiv.org/abs/2611.32245"
+    },
+    {
+      "id": "2611.37941",
+      "title": "COMPASS",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.37941"
+    },
+    {
+      "id": "2611.36564",
+      "title": "LEAP",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.36564"
+    },
+    {
+      "id": "2611.36256",
+      "title": "PACE",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.36256"
+    },
+    {
+      "id": "2611.37041",
+      "title": "RoboMite",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2611.37041"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-01（新加坡时间）· 补做版\n\n## 1. 检索范围与结论\n\n检索窗口：11月30日约03:56至12月1日约15:56（SGT，36小时）。[cs.RO 官方公告](https://arxiv.org/list/cs.RO/new) 的11月30日批次共246项（143项新投稿），[cs.AI](https://arxiv.org/list/cs.AI/new) 共656项（176项新投稿）。感恩节积压论文于该批次公告，部分首次提交日期为11月26–27日，仍属于本次新公告范围。本次按相关关键词与候选正文筛选，非逐篇穷尽全部分类。\n\n确认9篇新论文及1篇实质版本更新：A类3项、B类5项（含1项更新）、C类2项。最值得精读的是 RALLY、PCW、STAGE 和 LEAF。所有数字为原文报告值，未独立复跑。\n\n## 2. A级：真实跨轮改进\n\n### A1. RALLY: adversarial and cooperative robot policy evolution\n\n[原文及版本](https://arxiv.org/abs/2611.37676) · [全文](https://arxiv.org/html/2611.37676v1) · [项目](https://rally-robot.github.io/)\n\n首次提交11月27日，11月30日公告。作者 Hanjun Yoo、Kelvin Li、Kian Hosseinkhani、Kaito Suzuki、Youngwoon Lee、Ke Li、Trevor Darrell、Roei Herzig；UC Berkeley、Simon Fraser University、Seoul National University。标签：主动场景生成、对抗诊断、程序演化、回归门控。\n\n核心问题：固定开发场景容易使程序过拟合，成功案例仍可能隐藏能力缺陷。一句话总结：Alice 主动构造环境扰动或相关新任务，Bob 修改可执行机器人程序，通过实际测试保留改进。\n\nAlice 读取当前代码，提出三个场景变体，每个运行三次；对抗模式筛选成功率不超过60%的变体，并检查未扰动动态场景的可行性。Bob 针对五个开发案例修订程序，候选须至少成功4/5、超过父版本且通过所检查的旧场景回归测试。每周期最多两次修订尝试，对抗演化最多八周期。合作模式从一个任务拓展至相关任务。改进对象为任务程序，而不是每轮在全部任务上竞争一个统一 Harness。\n\n40个 LIBERO 基础任务，在不同扰动基准上测试。下表为无 Alice→有 Alice 的成功率（%）。\n\n| 方法 | LIBERO-Pro | LIBERO-Plus | LIBERO-MAX 基础 | MAX 动态 | 总体 |\n|---|---:|---:|---:|---:|---:|\n| ASPIRE | 52.0→72.6 | 72.9→90.5 | 66.2→84.6 | 48.2→72.6 | 60.7→80.6 |\n| RHO | 39.7→55.7 | 57.7→71.5 | 53.4→68.4 | 37.5→52.8 | 47.6→62.6 |\n| GaP | 40.1→52.6 | 56.1→69.8 | 50.0→64.7 | 39.6→54.3 | 47.0→60.7 |\n| RALLY-Bob | 55.3→76.9 | 77.2→90.5 | 71.1→86.9 | 57.1→77.8 | 65.5→83.2 |\n\n合作任务平均11.7%→62.8%；真机四项新任务0%→92.5%（每任务20次）。局限：局部回归门控不等于全开发集统一晋升；场景生成需要环境接口，真机规模有限。\n\n开源：项目页标注代码即将发布，未找到可下载的最终 evolved policy、初始程序包或完整演化记录。无新模型权重。不能直接复现最终 SR。\n\n### A2. PCW：以可编程世界模型增强机器人程序演化\n\n[原文及版本](https://arxiv.org/abs/2611.36808) · [全文](https://arxiv.org/html/2611.36808v1)\n\n首次提交11月27日。作者 Ge Wang、Zhixin Mai、Zheng Sun、Mingkai Jia、Ziyue Zhu、Zhen Li；原文列出香港中文大学（深圳）、香港中文大学、香港科技大学、南开大学。标签：Code World Model、执行契约、故障注入、回滚。\n\n核心问题：代码执行失败后缺乏可验证的中间状态，难以知道应继续还是回滚。一句话总结：将世界状态与动作后果编码为程序，并以经过验证的语义判据控制恢复。\n\n每个子目标预测成功、失败或未知；通过开发集故障注入校验判据，只有认证的失败判据触发回滚。执行时无需 LLM，每个子目标最多三次尝试、两次回滚。五轮 ASPIRE 式任务程序搜索保留经验摘要，再评测新程序。跨轮代码改进属于 RSI；运行时回滚本身不属于 RSI。\n\nLIBERO-Pro 80任务，每任务15个开发初态、50个测试初态；Robosuite 七任务每任务100次，BEHAVIOR 两任务每任务25次。\n\n| LIBERO-Pro 设置 | SR（%） |\n|---|---:|\n| ASPIRE Flash，无 RSI | 49.4 |\n| ASPIRE Flash，有 RSI | 63.8 |\n| ASPIRE Max，无 RSI | 58.3 |\n| ASPIRE Opus 4.6，有 RSI | 65.7 |\n| ASPIRE Opus 5，有 RSI | 94.5 |\n| ASPIRE Opus 5.5，有 RSI | 98.8 |\n| PCW，无 RSI | 83.4 |\n| PCW，有 RSI | 89.4 |\n\n代码世界模型单独达到78.2%，完整执行机制83.4%；加入 RSI 再升至89.4%。Robosuite 88.3%→95.1%，BEHAVIOR 90.0%→96.0%。主要收益来自执行表示，不能全归因于 RSI。任务级优化并非统一 Harness 全局验收。\n\n开源：原文未找到明确公开仓库入口，最终程序、世界模型及演化记录均未确认下载；不涉及新权重训练。\n\n### A3. Gated RSI：带验收门控的机器人训练程序递归改进\n\n[原文及版本](https://arxiv.org/abs/2611.36868) · [全文](https://arxiv.org/html/2611.36868v1) · [项目](https://gated-rsi.pages.dev/)\n\n首次提交11月27日。作者 Zeyu Wang、Xian Wang、Yuxuan Li、Pengbin Feng、Yuhang Yao 等。标签：训练 Harness、自生成数据、配对验收、权重递归更新。\n\n核心问题：策略自行生成训练数据时，错误会随轮次累积。一句话总结：LLM 修订训练程序，新策略通过独立配对评测才允许进入下一轮数据生成。\n\n以7B OpenVLA-OFT、rank-32 LoRA 为基础，在限定的19类训练设置（含10个数值参数）中修改 recipe；候选使用新鲜配对初态，与父策略比较，达到或超过父版本才保留权重与训练程序。初始每任务一条演示；每 suite 使用1000个新鲜放置进行评测。\n\n| 对照 | 两个 suite 的增益（pp） |\n|---|---|\n| 12轮递归 GRPO 相对固定数据 | +7.30 / +8.63 |\n| 6轮门控 BC 相对无门控 | +15.47 / +8.37 |\n| LLM recipe 相对固定 recipe | +4.33 / +3.60 |\n\nLLM 每轮两个候选而固定 recipe 一个；等候选数控制下，Goal 官方设置数值搜索增益1.50 pp（区间跨零），LLM 2.65 pp。六轮调优 GRPO 增益2.2 pp，计算118对230 GPU-hours（含调参，不含 LLM 推理）。局限：属于训练 Harness RSI，不是冻结 VLA 的运行时 Harness 演化；候选预算是混杂因素。\n\n开源：项目页标注代码即将发布；未确认训练程序、最终权重与完整验收记录可下载。\n\n## 3. B级：重要 Agentic Robot 机制\n\n### B1. STAGE：阶段化 VLA / Code-as-Policy 动态执行\n\n[原文及版本](https://arxiv.org/abs/2611.35981) · [全文](https://arxiv.org/html/2611.35981v1) · [仓库](https://github.com/embodied-manipulation/stage-robotics)\n\n首次提交11月26日。作者 Yuchen Sun、Haoyu Wang、Hang Zhang、Qihang Yan、Qi Jia、Guangtao Zhai；原文列出中科大、上海人工智能实验室、上海交大及 Differential Robotics。标签：执行器切换、长程任务、状态连续性。\n\n核心问题：VLA 与代码执行器交替时容易丢失子任务进度。一句话总结：按阶段保持任务状态，允许执行器在阶段内部切换，并依据完成条件推进或恢复。\n\n每40个物理动作进行决策，可继续、推进或恢复；阶段内切换时保留上下文，阶段转换时更新上下文。无跨 episode 记忆晋升，不是 RSI。\n\nLIBERO-Pro 仅 Long 两个 suite，共100 episodes，2000动作预算；RoboCasa 组合 Seen/Unseen 各16任务、每任务5次，共160 episodes。\n\n| 方法 | Long Task | Long Swap | 平均 SR（%） |\n|---|---:|---:|---:|\n| RPent | 56 | 52 | 54 |\n| HarnessVLA RSI | 85 | 72 | 78.5 |\n| OpenRUA | 70 | 80 | 75 |\n| STAGE | 90 | 70 | 80 |\n\n| RoboCasa 方法 | Seen | Unseen | 平均 SR（%） |\n|---|---:|---:|---:|\n| RPent XR-1 | 13.75 | 30.00 | 21.88 |\n| STAGE XR-1 | 76.25 | 53.75 | 65.00 |\n| STAGE RLDX | 36.25 | 35.00 | 35.63 |\n| HarnessVLA RLDX | 43.75 | 42.50 | 43.13 |\n\nUnseen 消融：完整机制53.75%，固定执行器36.25%，去状态连续性35%。局限：部分对照来自已发表结果，预算及模型不完全一致；RoboCasa 使用1.6倍动作预算，不应视为全基准统一成绩。\n\n开源：GitHub main 文件树1184项，实际存在 [episodes.csv 和逐轨迹记录](https://github.com/embodied-manipulation/stage-robotics/tree/main/data/rollouts)，包括 LIBERO-Pro 与案例轨迹。论文称发布评测实现与配置；未实际运行完整系统。属于固定 Harness，无最终跨轮进化产物或新权重。\n\n### B2. LEAF：跨尝试失败诊断与恢复评测\n\n[原文及版本](https://arxiv.org/abs/2611.36670) · [全文](https://arxiv.org/html/2611.36670v1)\n\n首次提交11月26日。作者 Yuxiang Xie、Chenyu Zhang、Ho-Jui Fang、Enqiao Lu、Yu-Chiao Huang、Xuanting Ding、Jiaxin Fang、Junqi Jing、Pingyue Sheng、Weikang Wan、Yuxiang Gao、Mengdi Xu。标签：failure attribution、反事实探测、恢复、虚假完成。\n\n核心问题：Agent 能重新尝试并不代表它理解了失败原因。一句话总结：通过同实例多次尝试，检验 Agent 能否利用历史证据改变真正相关的物理操作。\n\n40任务×3实例，共120个实例；最多三次尝试，34任务重置，6任务从受扰状态继续。LEAF-Lite 是人工提炼的 Prompt：检查隐含原因、进行可逆探测、重新核验全部子目标，并记录前一次失败及拟改变的物理因素。同样采用 GPT-6.1-sol Codex high；各方法是移植实现。\n\n| 方法 | 首次 SR（%） | 三次累计 SR（%） | Token |\n|---|---:|---:|---:|\n| Direct | 47.5 | 75.0 | 5.0M |\n| RPent | 48.3 | 84.2 | 3.6M |\n| SenseNova | 45.8 | 75.8 | 5.2M |\n| EmbodiedEvo | 49.2 | 79.2 | 5.3M |\n| LEAF-Lite | 52.5 | 90.0 | 3.5M |\n\nLEAF-Lite 与 RPent 分别成功108/120和101/120，配对检验未校正 p=0.0391；同任务实例相关性需要考虑。局限：累计尝试成功率不能当单次 SR；同实例历史保留不构成跨任务 Harness RSI。\n\n开源：原文附录 C.2 给出完整 Prompt；论文声明发布基准、接口和约600万标注回放帧，未找到可核实的公开仓库及数据下载入口。无新权重。\n\n### B3. Skill Envelopes：技能执行空间与主动清障（v2 更新）\n\n[v1](https://arxiv.org/html/2611.32245v1) · [v2](https://arxiv.org/html/2611.32245v2) · [版本记录](https://arxiv.org/abs/2611.32245)\n\n首次提交11月24日，11月26日更新，11月30日公告。作者 Jiajie Zhang、Yankai Xiang、Changhao Chen；香港科技大学（广州）、上海科技大学。标签：冻结 VLA、空间执行契约、主动恢复。\n\n实质变化：v1 的后续计划在 v2 中补充为自主 LLM 编排、实时单视角 RGB-D 完整链路和 BOSS 跨策略测试。\n\n核心问题：已完成动作留下的物体可能阻碍下一技能的惯常运动区域。一句话总结：从成功轨迹构建 swept-volume envelope，执行前 CHECK 检查残留物体，FREE 选择清理位置，避免 VLA 重复碰撞。\n\n| 实验 | SR 或指标 |\n|---|---|\n| 640次两步任务，rehome 对照 | 82.8% |\n| reactive/sham 对照 | 91.4% |\n| 主动机制 | 92.3% |\n| reset 对照 | 92.8% |\n| 状态 / 深度阻碍检测 AUROC | 0.946 / 0.944 |\n| readiness / VLM AUROC | 0.902 / 0.793 |\n| 128条随机任务链 | 29.7%→93.8% |\n| 256条混合任务链 | 84.0%→91.4% |\n| BOSS 35个初态 | 25.7%→60.0% |\n\n实时链路93.8%，判据一致656/656；匹配成功案例耗时加速5.6倍。局限：依赖技能轨迹与视觉几何；恢复程序固定，不是自主跨轮修订；尚无真实机器人完整验证。\n\n开源：未找到可核实的公开实现及 envelope 数据包；无新权重或 RSI 最终 Harness。\n\n### B4. COMPASS：对冻结策略动作空间的潜势场引导\n\n[原文及版本](https://arxiv.org/abs/2611.37941) · [全文](https://arxiv.org/html/2611.37941v1) · [项目](https://compass-field.github.io/)\n\n首次提交11月27日。作者 Xiaoshen Han、Jiahang Cao、Xinghang Li、Tao Kong、Hang Lai、Weinan Zhang；上海交通大学、小米。标签：冻结 VLA、双臂、动作级引导、状态化约束。\n\n核心问题：只给 VLA 修改文本指令，难以精准控制物理轨迹。一句话总结：VLM 预编译可执行、带状态的潜势场，运行时对动作 chunk 进行评价和引导，而无需连续调用 VLM。\n\n四项真实双臂任务，各15次，总体 SR 6.7%→76.7%。装盒0/15→12/15，耳机3/15→11/15，水果1/15→12/15。在线 VLM 对照在20分钟限制下0/60。局限：任务约束需正确编译，真机规模有限；不涉及跨轮 Harness 演化。\n\n开源：项目页给出的 [COMPASS 仓库](https://github.com/compass-field/compass) 和 [Robot Policy Suite](https://github.com/xshenhan/robot-policy-suite) 查询均返回404；无法确认代码或固定评测配置可下载。无新权重。\n\n### B5. LEAP：可执行形式化约束与动作验证\n\n[原文及版本](https://arxiv.org/abs/2611.36564) · [全文](https://arxiv.org/html/2611.36564v1) · [仓库](https://github.com/WeichenFan/LEAP)\n\n首次提交11月26日。作者 Weichen Fan、Kairui Hu、Haiwen Diao、Siyuan Hu、Ziyi Wang、Ziqi Huang、Ziwei Liu；NTU S-Lab。标签：形式化执行契约、Code-as-Policy、验证、重规划。\n\n核心问题：自然语言生成的机器人代码无法保证满足显式几何与执行限制。一句话总结：用 Lean 表示动作族及约束，在执行前验证，再根据观测重新规划。\n\n基于区间信念、目标与物理限制构造证明义务，kernel 验证通过后执行；仅能保证已建模约束及观测有效时的性质，不保证所有真实物理结果。无跨轮进化。\n\n| LIBERO-Pro Swap 四 suite，200 episodes | SR（%） |\n|---|---:|\n| Direct | 48.0 |\n| PyRUA-Lean | 87.0 |\n| LEAP open-loop | 61.5 |\n| LEAP replan | 95.0 |\n\nRoboDojo 73.8%；RoboCasa365 50任务×50次报告90.1%，HexaShell 榜单85.6%并非同条件复跑。开源：仓库文件树仅10项，主要为 README、图与演示；未发现 Lean 代码、实际 Harness 或评测脚本，不能复现主表。无新权重。\n\n## 4. C级：诊断评测与工具\n\n### C1. PACE：VLA 失败阶段分解\n\n[原文及版本](https://arxiv.org/abs/2611.36256) · [全文](https://arxiv.org/html/2611.36256v1)\n\n首次提交11月26日。作者 Ta Khanh Ly、Dung D Le；VinUniversity Center for AI Research。标签：阶段级 failure attribution、VLA 诊断。\n\n核心问题：总体 SR 无法定位策略能力瓶颈。一句话总结：以接近、接触、抓取、稳定持物、目标完成等阶段分解匹配轨迹。\n\n四个 LIBERO suite，每策略380条匹配 episodes；π0.5 97.4%、UniVLA 90.8%、OpenVLA 71.1%。在已经抓取的样本中，稳定持物98.5–99.7%；UniVLA 与 OpenVLA 的差距约60%来自抓取前阶段；π0.5 与 UniVLA 差距约36%来自放置或插入。\n\n局限：诊断使用评估器的特权状态，贡献分解不等于因果证明；不涉及自主修订、验收或能力保留。未确认公开代码、数据入口，无新权重。\n\n### C2. RoboMite：多轮机器人 Agent 执行评测\n\n[原文及版本](https://arxiv.org/abs/2611.37041) · [全文](https://arxiv.org/html/2611.37041v1)\n\n首次提交11月27日。作者 Shilin Ma、Mu Lin、Chubin Zhang、Deyi Zhu、Geyi Fan、Jingqi Tian、Changyuan Wang、Xulong Bai、Xuantang Xiong、Yansong Tang；清华大学、腾讯 Robotics X。标签：长时历史、任务状态、Agent 评测。\n\n核心问题：完成单个原子任务不代表能维持多轮执行状态。一句话总结：将连续任务序列及历史信息纳入统一评测，比较 Agent Harness 和工具配置。\n\n1700条演示，17个 suite，每 suite 50条评测序列（每配置850条）；4种模型、2种 Harness、3种工具配置，共24组合。FSR 衡量完整序列成功率，ACR 衡量原子任务完成率。\n\n| 对照 | FSR（%） | ACR（%） |\n|---|---:|---:|\n| Keyframes→SEH，整体平均 | 35.5→40.4 | — |\n| VLA Astra，Keyframes→SEH | 38.5→45.1 | 56.8→59.7 |\n\n局限：多轮序列历史不等于跨 episode RSI；完整序列与原子成功率不可混用。未确认公开仓库及完整评测数据，无新权重。\n\n## 5. 排除、去重与版本跟踪\n\nGROW 侧重普通增量策略训练；Loop-WAM、CogACT2 以策略或世界模型本体为主；通用 Coding/LLM RSI 不收录。ReSkill v2 的摘要与 v1 相同，尚未确认实质变化；A²-VLA、EvoMisty、Real2Worlds2Real 的 replacement 仍待逐版本比较，不将其计为已核实更新。未确认精选库现有12个 arXiv ID 在本窗口有实质更新，故不修改精选库。此处不是对全部 replacement 或 GitHub 仓库的穷尽审计。\n\n## 6. 研究判断\n\nRALLY 与主动诊断生成最接近：它主动制造能暴露现有程序弱点的场景，并检查回归，但采用任务级程序演化，并非统一多任务 Harness 晋升。PCW 的认证判据与故障注入对执行契约设计尤其有价值。STAGE 和 COMPASS 分别从阶段状态连续性和动作 chunk 引导解决冻结策略的控制问题。LEAF 可用于区分真正失败归因和无效重试。\n\n没有证据证明今日 A 类工作已经完整公开与主表精确对应的最终进化产物。STAGE 的真实轨迹公开值得参考，但不能将固定 Harness 的开源等同于 RSI 产物开源。所有最终成绩比较仍须控制模型、任务特定配置、初态、动作预算及候选验收范围。\n\n[研究网站](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "full"
+}
