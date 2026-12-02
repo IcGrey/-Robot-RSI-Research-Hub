@@ -429,8 +429,9 @@
     "priority": "B",
     "category": "Agentic Robot / Frozen-policy Steering / Compiled Task Field / Real-world Bimanual Manipulation",
     "benchmarks": [
-      "Real-world bimanual manipulation（ARX X5",
-      "4 tasks × 15 layouts）"
+      "Real-world bimanual manipulation",
+      "ARX X5",
+      "4 tasks × 15 layouts"
     ],
     "first_published": "2026-11-27",
     "latest_version": "v1",
