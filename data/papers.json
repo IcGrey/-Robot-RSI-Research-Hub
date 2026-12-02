@@ -11,6 +11,7 @@
       "Real Robot"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2608.03924",
     "code_url": "https://github.com/OpenMOSS/OpenETA",
     "code_status": "https://github.com/OpenMOSS/OpenETA",
@@ -23,8 +24,7 @@
         "change": "原表记录：arXiv 2608.03924",
         "analysis_markdown": "## 原有分类\n\nEmbodied Agent / Agentic Robotics / Auditable Runtime\n\n## 基础架构\n\nAgent–Interface–World protocol + general-purpose Planner + modular semantic/control Tools\n\n## 研究动机\n\n现有 VLA / World Action Model 主要把具身任务压缩为 observation→action 映射，但长时任务还需要可审计的状态维护、显式工具调用、动作后验证，以及对成功/失败经验的受控复用。作者提出 ETA，把通用模型放在 task-level Planner，物理执行交给受 host 管理的 Tools / Interface，并要求每次 world-changing action 后获取 fresh observation，再继续决策。\n\n## 贡献 1\n\n提出 Embodied Task Agent (ETA) / OpenETA：用 Agent–Interface–World 三层协议把通用 Planner 与 perception、grasp/placement、VLA、motion planning、controller 等异构能力统一成 Tool；Interface 负责 schema、permission、provenance、precondition 和 world-mutating gate，Planner 不能直接绕过工具修改世界。\n\n## 贡献 2\n\n建立 auditable evidence chain：把 reasoning decision、ToolResult / action receipt、fresh post-action observation、stage checker 与 trusted environment receipt 分开保存；强调 Tool completion、物理状态变化和 task success 是不同 claim。Pick-and-place 中会单独验证 target selection、attachment、placement / goal relation，最终 success 只接受 host-attested native reward / checker，而不是 Planner 自报完成。\n\n## 贡献 3\n\n提出 constrained self-evolution：从 trusted trajectories 生成 task-local skill、exact-task playbook 或 stage-local delta，但更新必须依次通过 deterministic contract check、isolated review、same-task replay 与 paired held-out evaluation 才能 promotion。当前实验中没有 candidate 通过全部 promotion gates，说明机制目前更像防止无效/回归更新，而不是已经证明可可靠自我提升。\n\n## Pipeline\n\n原表未记录\n\n## Action Interface\n\nStructured Tool calls; one world-changing action → fresh observation → next action; atomic motion/gripper/VLA tools behind host gates\n\n## 实验与评测\n\nFull OpenETA: 44-tool LIBERO evaluation, 400 episodes, 14.0% success; OpenETA for Codex: observe + mark_point + move_to on 130 LIBERO tasks, GPT-5.6 Sol Pass@5 117/130 = 90.0%; limited UR5e real-robot qualitative demos\n\n## 局限\n\n系统在 simulation 中部分依赖 simulator/native checker 的 privileged state 来构造 attachment / goal-relation evidence 与 official reward；这些信息不会进入 Planner context，但 real-world 没有同等 ground truth，需要用 RGB-D、robot/gripper state、几何规则、sensor/checker model 等替代。真实机器人实验目前主要是 UR5e + RealSense 的 interface-level integration / qualitative demonstration，没有正式 real-world success-rate 证据；Full OpenETA 在 LIBERO 也仅 14.0% episode success，timeout 和长时状态管理仍是主要瓶颈。\n\n## 代码\n\nhttps://github.com/OpenMOSS/OpenETA\n\n## 原表发表信息\n\narXiv 2608.03924"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2607.08448",
@@ -39,6 +39,7 @@
       "RoboTwin C2R"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2607.08448",
     "code_url": "https://github.com/RLinf/RPent",
     "code_status": "https://github.com/RLinf/RPent",
@@ -51,8 +52,7 @@
         "change": "原表记录：arXiv 2607.08448",
         "analysis_markdown": "## 原有分类\n\nAgentic VLA / Harness / Memory-guided Robotics\n\n## 基础架构\n\nMemory-guided coding agent + fixed analytic primitives + frozen VLA backend (π0.5 / RLDX-1 / LingBot-VLA by benchmark)\n\n## 研究动机\n\n端到端 VLA 在局部 contact-rich manipulation 上很强，但在 semantic retargeting、goal re-binding、spatial shift 和长时任务下容易沿用训练轨迹先验；纯 coding-agent + analytic primitive 又难处理不规则抓取、约束放置和 articulated interaction。核心问题是：不再微调 VLA 的前提下，能否通过外层 agent orchestration 扩展 frozen policy 的可用范围。\n\n## 贡献 1\n\n把 frozen VLA 暴露为可重试的 contact-rich primitive（vla_act），并与少量固定 analytic primitives 组合。Planner 负责 semantic re-grounding、pre-contact staging、free-space transport、navigation、release；VLA 主要负责抓取、插入、按钮/龙头/抽屉等难以解析建模的局部接触阶段。\n\n## 贡献 2\n\n引入 task-specific memory 与 global memory：reference seed 的探索成功后保存 audit + primitive recipe；正式 evaluation 只复用 procedure structure，不能复用历史绝对坐标，必须根据 live RGB-D 重新 grounding。Evaluation 中 memory read-only、RESET 禁用。\n\n## 贡献 3\n\n证明同一 frozen VLA 在不改权重时可通过 orchestration 获得显著 OOD 提升；LIBERO-Pro 最强结果 82.4%，RoboTwin C2R 58.4%。关键机制是 semantic re-grounding、VLA retry/restaging 与 analytic non-contact execution，而不是扩张 skill library。\n\n## Pipeline\n\ntask + live obs + memory → coding agent → analytic primitive / vla_act → fresh observation → re-ground / retry → simulator success predicate\n\n## Action Interface\n\nStructured primitive calls: move_to / move_pose / rotate / release / vla_act; one primitive finishes before planner observes again\n\n## 实验与评测\n\nLIBERO + LIBERO-Pro; RoboCasa365; RoboTwin C2R. LIBERO-Pro = 8 suites × 10 tasks × 10 seeds = 800 episodes.\n\n## 局限\n\n高度依赖强 planner 与可靠 RGB-D/segmentation；fixed primitive library 不会主动产生新 skill，也不更新 VLA 权重。Task-specific memory 若用于同一 benchmark 的反复调试会改变 zero-shot 评测含义；论文中的 recovery 主要是 planner 用已有 primitive 重新 staging + retry，并没有独立 recover tool。\n\n## 代码\n\nhttps://github.com/RLinf/RPent\n\n## 原表发表信息\n\narXiv 2607.08448"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2609.40306",
@@ -65,6 +65,7 @@
       "LIBERO-Pro"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2609.40306",
     "code_url": "https://denghaoyuan123.github.io/Dynaharness_page/",
     "code_status": "https://denghaoyuan123.github.io/Dynaharness_page/",
@@ -77,8 +78,7 @@
         "change": "原表记录：arXiv 2609.40306",
         "analysis_markdown": "## 原有分类\n\nDynamic Harness / Runtime Governance / Self-Evolving Robotics\n\n## 基础架构\n\nQwen3-VL-4B Slow Brain + deterministic Fast Brain (2 Hz) + Physical Execution Contract + analytic/recovery capabilities + frozen π0.5\n\n## 研究动机\n\n语义 reasoning 和真实 physical interaction 工作在不同时间尺度：VLM 适合低频复杂规划，但不适合持续监管接触、卡顿、预算和局部恢复；同时 episode-level failure 只告诉系统“失败了”，无法定位究竟应修改 planning、grounding、capability、verification 还是 recovery。\n\n## 贡献 1\n\nSlow Brain 只提出 capability + symbolic arguments，不直接给 pose；Fast Brain 以确定性规则在 2 Hz 做 grounding、precondition/eligibility、budget/lease、progress/stagnation/risk monitoring，并可 refuse、insert recovery、substitute capability、fallback 到 vla_act 或 request replan。Motor execution 仍由 analytic skill / recovery skill / frozen π0.5 完成。\n\n## 贡献 2\n\nPhysical Execution Contract 为每个被接受的 command 绑定 grounded parameters、budget、lease、termination/progress 条件并写入 append-only execution evidence；因此运行时不仅能执行，还能区分 command 无法 grounding、dispatch 失败、skill execution failure、verification failure 等不同故障层。\n\n## 贡献 3\n\n建立 validated self-evolution：ordered failure attribution 将失败定位到最上游匹配层，随后针对 reusable capability / execution mechanism 做 revision，再用 paired regression + broader regression 决定 promotion 或 revert。LIBERO-Pro 冻结系统后在 800 个 newly sampled initial states 上达到 75.2%。\n\n## Pipeline\n\nSlow Brain → symbolic capability → Execution Contract → Fast Brain loop (ground / monitor / recover / substitute) → analytic/recovery/π0.5 → evidence → failure attribution → validated revision\n\n## Action Interface\n\nSlow Brain: capability + symbolic args; Fast Brain grounds to physical parameters and owns execution authority; motor layer = analytic/recovery/VLA\n\n## 实验与评测\n\nLIBERO-Pro development + paired executor ablations; final frozen champion evaluated on 800 newly sampled initial states.\n\n## 局限\n\nFast Brain 主系统本质是手写 deterministic scheduler/state machine，不是 VLM；其可靠性依赖结构化 progress/contact/risk/verifier signal，仿真中这些信号较易获得。Self-evolution 主要改 capability/execution system，π0.5 仍 frozen；论文并未充分证明具体 repair synthesis 全程无人自动完成。\n\n## 代码\n\nhttps://denghaoyuan123.github.io/Dynaharness_page/\n\n## 原表发表信息\n\narXiv 2609.40306"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2607.00272",
@@ -93,6 +93,7 @@
       "BEHAVIOR-1K"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2607.00272",
     "code_url": "https://github.com/NVlabs/ASPIRE",
     "code_status": "https://github.com/NVlabs/ASPIRE",
@@ -105,8 +106,7 @@
         "change": "原表记录：arXiv 2607.00272",
         "analysis_markdown": "## 原有分类\n\nAgentic Skill Discovery / Continual Robotics / Code-as-Policy\n\n## 基础架构\n\nCoding agent + closed-loop robot execution engine + multimodal traces + continually expanding skill library + evolutionary program search\n\n## 研究动机\n\n传统 robot programming 需要人工组合 perception、planning、control 并逐个调试 failure；固定 skill library 又限制 agent 遇到新任务时的能力上界。ASPIRE 问的是：能否让 coding agent 像软件工程师一样在物理环境里自主写程序、执行、定位 failure、修复，并把经过验证的修复沉淀成可复用 skill。\n\n## 贡献 1\n\n执行引擎对每个 primitive 暴露细粒度 multimodal trace（调用、输入输出、状态、图像、planner/grasp result 等），使 coding agent 能把失败定位到具体 primitive/阶段，再自动合成 code repair 并重新执行，而不是只依据 episode-level success/failure。\n\n## 贡献 2\n\n把成功修复蒸馏为跨任务可检索的 skill memory：保存 failure signature、适用条件、repair strategy / code pattern；因此 learning 的对象不是模型权重，而是不断增长的 sensorimotor skill repository，skill vocabulary 可随经验扩张。\n\n## 贡献 3\n\n使用 evolutionary search 同时维护多个 task/program candidates，避免沿单一路径反复局部打补丁；在 source tasks 上积累 library 后冻结并 zero-shot 到 unseen long-horizon tasks。LIBERO-Pro Long 上报告 31% vs prior 4%，展示跨任务 skill transfer。\n\n## Pipeline\n\ntask → coding agent writes program → execute with multimodal trace → diagnose → repair / branch search → validate → distill reusable skill → growing library → future task retrieval\n\n## Action Interface\n\nPython/code-as-policy programs composed from robot perception/planning/control APIs; skills are executable reusable programs\n\n## 实验与评测\n\nLIBERO-Pro, robosuite bimanual handover, BEHAVIOR-1K; additionally accumulates skills on source tasks and evaluates zero-shot transfer to unseen LIBERO-Pro Long.\n\n## 局限\n\n核心能力仍依赖底层 perception/control APIs 与 coding agent 的程序合成质量；skill accumulation 主要发生在程序/工具层，不等价于 VLA policy-weight improvement。若在公开 benchmark task 上持续 debug，再在同一 task 上报结果，需要严格区分 debug/evolution split 与 held-out evaluation。\n\n## 代码\n\nhttps://github.com/NVlabs/ASPIRE\n\n## 原表发表信息\n\narXiv 2607.00272"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2606.19980",
@@ -119,6 +119,7 @@
       "Real Robot"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2606.19980",
     "code_url": "https://github.com/NVlabs/ENPIRE",
     "code_status": "https://github.com/NVlabs/ENPIRE",
@@ -131,8 +132,7 @@
         "change": "原表记录：arXiv 2606.19980",
         "analysis_markdown": "## 原有分类\n\nRobot Autoresearch / Policy Self-Improvement / Real-World RSI\n\n## 基础架构\n\nCoding-agent autoresearch harness + automatic Environment reset/verification + Policy Improvement + robot Rollout/fleet + Evolution\n\n## 研究动机\n\ncoding agents 在软件环境里可以反复 run-test-fix，但真实机器人实验需要人工 reset、验证成功、收集 rollout 和重启训练，导致 policy research loop 无法自动闭合。ENPIRE 把“可重复物理实验”视为自动化机器人研究的关键抽象。\n\n## 贡献 1\n\n提出 EN–PI–R–E 四模块：Environment 自动 reset 和 outcome verification；Policy Improvement 启动 heuristic/Code-as-Policy、BC、offline/online RL 等不同改进路线；Rollout 在单机或 robot fleet 上按预算执行真实 trials；Evolution 由 coding agent 分析 logs/视频/指标并提出下一轮 hypothesis。\n\n## 贡献 2\n\n把 agent 的修改范围提升到训练基础设施和算法代码：不仅能修改 skill script，还能改变数据、reward、sampling、BC/RL recipe、hyperparameter 和实现代码，然后重新训练 policy 并在真实机器人上测量结果。\n\n## 贡献 3\n\n形成 reset → execute → verify → record → refine 的 autonomous research loop，并通过多轮物理实验比较不同 recipe/agent 分支；论文在若干 dexterous real-world tasks 上展示 coding agents 能自主把 policy 推到很高成功率，且 robot fleet 可加速搜索。\n\n## Pipeline\n\nautomatic reset → execute policy → verify/log → coding agent analyzes failures + literature → modify code/data/training → retrain → robot rollout → next research iteration\n\n## Action Interface\n\nAgent edits executable policy/training stack rather than directly emitting every motor action; supports heuristic programs and learned policies\n\n## 实验与评测\n\nReal-world closed-loop policy-improvement experiments with automatic reset/verification; single-robot and robot-fleet rollout budgets.\n\n## 局限\n\n更像 same-task autonomous policy optimization / autoresearch，而不是主要研究 unseen-task zero-shot 泛化；真实物理 trial 成本高，因此评价必须明确 interaction budget、wall-clock 和最终 held-out verification。外层 reset/verification/harness 仍由人预先设计。\n\n## 代码\n\nhttps://github.com/NVlabs/ENPIRE\n\n## 原表发表信息\n\narXiv 2606.19980"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2609.10522",
@@ -145,6 +145,7 @@
       "Cross-task / embodiment"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2609.10522",
     "code_url": "https://github.com/showlab/Show-Harness",
     "code_status": "https://github.com/showlab/Show-Harness",
@@ -157,8 +158,7 @@
         "change": "原表记录：arXiv 2609.10522",
         "analysis_markdown": "## 原有分类\n\nVLM-native Robot Control / Action Interface / Embodied Harness\n\n## 基础架构\n\nFoundation VLM + discrete Semantic Action Units + deterministic embodiment-specific interpreter; optional small-VLM fine-tuning + GUMI demonstration interface\n\n## 研究动机\n\n直接让 VLM 输出连续关节/EEF action 与其预训练语义空间不匹配；而高层 pick/place skill 又把太多 physical intelligence藏在下游 controller。Show-Harness 重新追问 action abstraction：能否设计一种 VLM 天然容易 reasoning、又足够细粒度控制机器人的中间动作语言。\n\n## 贡献 1\n\n提出 compact Semantic Action Units（如 incremental translation/rotation、GRASP/RELEASE 等），VLM 每一步直接选择语义 motor token；embodiment-specific interpreter 只负责把 token 确定性映射成局部 robot action，因此 fine-grained physical decision 仍由 VLM 负责。\n\n## 贡献 2\n\n同一接口同时支持 closed-source frontier VLM 的 zero-shot robot control，以及小型 open-source VLM 的低成本 fine-tuning；作者强调不需要额外大型 action expert 或昂贵 embodiment-specific pretraining 即可解锁已有 foundation-model knowledge。\n\n## 贡献 3\n\n提出 GUMI，把同一个 semantic action space 用于 GUI demonstration collection，使人类/agent 可以跨 embodiment 以相同动作语言“play”机器人；实验比较 VLA、agentic VLA 和 VLM-native control，并测试跨任务/环境/embodiment 泛化。\n\n## Pipeline\n\nRGB + language → VLM chooses one semantic action unit → deterministic interpreter → local robot motion → fresh observation → VLM chooses next unit\n\n## Action Interface\n\nDiscrete semantic motor tokens → deterministic embodiment interpreter → local continuous robot action\n\n## 实验与评测\n\nZero-shot frontier-VLM control and fine-tuned small-VLM control across tasks, environments and embodiments; GUMI demos share the same action vocabulary.\n\n## 局限\n\n本质上重新引入 discrete/manual action abstraction，复杂 contact-rich manipulation、force-sensitive manipulation、双臂协调等场景能否只靠 semantic action units 扩展仍是关键问题；它的重点是 interface，不是 failure-driven self-evolution。\n\n## 代码\n\nhttps://github.com/showlab/Show-Harness\n\n## 原表发表信息\n\narXiv 2609.10522"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2610.23128",
@@ -172,6 +172,7 @@
       "Robosuite"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2610.23128",
     "code_url": "",
     "code_status": "论文公开代码（见 arXiv）",
@@ -184,8 +185,7 @@
         "change": "原表记录：arXiv 2610.23128",
         "analysis_markdown": "## 原有分类\n\nEmbodied RSI / Program Evolution / Regression Certification\n\n## 基础架构\n\nFrontier-guided program search + diagnostic graph + stateful API replay + selective behavioral certification\n\n## 研究动机\n\n具身启发式程序自我改进面临局部修复无法解决结构性失败、广泛重写又可能破坏既有成功行为的问题；重复环境回归测试成本高。\n\n## 贡献 1\n\n将成功和失败执行证据标注到共享诊断图，利用 frontier-guided program search 区分已验证进展与未解决检查，指导后续程序编辑。\n\n## 贡献 2\n\n提出 selective behavioral certification：通过有状态 API replay 恢复历史响应和状态变更，针对选定历史成功轨迹检查候选编辑是否引入回归。\n\n## 贡献 3\n\n结合诊断图、选择性认证反馈与稀疏环境诊断，跨配置连续修复；LIBERO-PRO / Robosuite 平均成功率分别为 80.66% / 84.48%，较最强基线提高 6.51 / 3.48 个百分点。\n\n## Pipeline\n\nfailure/success traces → diagnostic graph → frontier-guided program edits → stateful API replay → selective certification → new rollout / repair\n\n## Action Interface\n\nAgent-generated executable heuristic programs; stateful tool/API calls\n\n## 实验与评测\n\nLIBERO-PRO and Robosuite; selective replay-based regression certification plus environment evaluation\n\n## 局限\n\nReplay certification 仅覆盖被选择的历史行为，不能证明所有未见状态无回归；状态ful API replay 与真实环境动力学之间存在差距，最终仍需真实 rollout 验证。\n\n## 代码\n\n论文公开代码（见 arXiv）\n\n## 原表发表信息\n\narXiv 2610.23128"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2610.24464",
@@ -199,6 +199,7 @@
       "Real Robot"
     ],
     "first_published": "",
+    "latest_version": "",
     "url": "https://arxiv.org/abs/2610.24464",
     "code_url": "https://github.com/cocacola-lab/Recursia",
     "code_status": "https://github.com/cocacola-lab/Recursia",
@@ -211,8 +212,7 @@
         "change": "原表记录：arXiv 2610.24464",
         "analysis_markdown": "## 原有分类\n\nEmbodied RSI / Robot Harness Self-Improvement / Compositional Transfer / Executable Stack\n\n## 基础架构\n\nRecursia：可版本化共享执行栈 S_k=(T_k,K_k,H_k,V_k)；工具、带可观测前置/后置条件及预算的技能、handoff、verifier；固定 foundation model 下由 coding agent 进行单模块程序修复/工具生成、验证门控、冻结迁移。\n\n## 研究动机\n\n长时任务中单个技能成功不等于组合成功：缺少所需工具、工具返回与实际到位状态不一致、前一技能完成但未满足下一技能前置条件，以及不可靠 verifier 都可能导致失败。相较为每个任务单独修补程序，论文研究如何把修复沉淀进跨任务共享执行接口（§1–2）。\n\n## 贡献 1\n\n定义四层共享 stack：Tool（感知/几何/规划/执行，可生成缺失工具），Skill K_i=(Pre_i,π_i,Post_i,B_i)（可观测前置条件、参数化执行程序、完成证据、资源预算），Handoff（验证下一技能 ready、必要时重新观察/有限恢复），Verifier（对象身份/目标关系；独立于运动到位检查）。合同是可执行检查，不是形式证明（§2.2）。\n\n## 贡献 2\n\nSource-side 首个有证据支持的失败归因→选择一个共享模块槽位→coding agent 提交通用修复或新工具、离线 replay 和测试；proposer 与 verifier/coordinator 分离。单轮候选不能更改未选模块，不能把任务/seed 标识或 simulator ground truth 写入部署代码（§2.3；附录 A）。\n\n## 贡献 3\n\nAcceptance = Generality check ∧ Mechanism tests ∧ paired selection/regression gate；候选与 parent 在预先固定的 source 初始状态/预算上比较，检查净成功增益、逐任务已成功状态损失与运行时完整性；失败保留 parent。最终冻结 stack，通过仅含对象/关系/依赖描述的 declarative target adapter 进行无 target-side code repair 的迁移（§2.4，Alg.1，附录 A–C）。\n\n## Pipeline\n\nLIBERO-90 source rollout → public observation + simulator truth（仅离线诊断）→ earliest supported failure attribution → proposer 单槽修复/新增 tool + replay/tests → evaluator generality/mechanism checks → paired development/selection/regression + 人工轨迹审查 → accept/reject parent → freeze tools/skills/handoffs/verifiers → declarative adapter → LIBERO-Pro Long / FR3 zero-shot target execution。\n\n## Action Interface\n\n工具是可扩展的 perception/geometry/planning/execution Python API；Skill 为 (Pre, program, Post, budget)；handoff 可 reobserve/recover/stop；目标端 data-only adapter 从公开 task_language 生成对象、关系、子目标顺序。具体实现用 public RGB、robot state、VLM + SAM3、Contact-GraspNet；初始/历史物体身份确认与 transport 条件检查；VLM 结构化 JSON 输出（附录 B–C）。\n\n## 实验与评测\n\n源：LIBERO-90，迭代每轮处理 5 个 source samples。主测试：LIBERO-Pro Long，Pos/Task 各 10 tasks×50 seeds=500 episodes；Recursia Pos 28.4%、Task 53.4%，ASPIRE 为 22.6%/38.3%（提升 +5.8/+15.1 pp；Fig.3）；论文也分别给出 N=18 scaling 结果 23.2%/43.4%，不可混同主结果（Fig.7）。真机 Franka FR3+Franka Hand：3 target tasks×10 trials/方法，SD-only 26.7% vs Recursia 66.7%（Table 1），人工判成功。N=13 inference 3 drivers（每轴50 episodes）：rule-based 12/24%、one-shot 16/30%、online 16/32%（Pos/Task）；平均时间 Pos 5.28/6.88/7.22 分，Task 5.20/5.95/7.15 分（Fig.5）。\n\n## 局限\n\n论文明确限制：① source-side 仿真诊断使用 privileged ground truth，但部署不使用；真机 reset 与诊断难复制；② 未测试 cross-embodiment；③ 抓取后端 Contact-GraspNet 与 ASPIRE 对比配置中的 AnyGrasp 不一致，直接 baseline 公平性有限（附录 C.1）；④ 当前 placement verifier enforce=False、corrections=False，仅 shadow monitor，run() 不强制要求每个 placement postcondition 成功（附录 B）；⑤ 部分 inference 对照复用了评测行并存在 Scene5 历史暴露记录，不等于新隔离测试（附录 C.4）；⑥ scaling 为单次 checkpoint 评测且有非单调回退，未给全套跨随机种子置信区间。资料：完整 PDF 24 页，v1。\n\n## 代码\n\nhttps://github.com/cocacola-lab/Recursia\n\n## 原表发表信息\n\narXiv 2610.24464"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2610.20474",
@@ -225,6 +225,7 @@
       "RoboCasa365"
     ],
     "first_published": "2026-10-14",
+    "latest_version": "v1",
     "url": "https://arxiv.org/abs/2610.20474",
     "code_url": "",
     "code_status": "未找到可确认的官方代码仓库（截至 2026-10-21）；论文提供方法及实验描述，未公开完整 Codex /goal 指令",
@@ -237,8 +238,7 @@
         "change": "原表记录：arXiv 2610.20474 (2026-10-14, v1)",
         "analysis_markdown": "## 原有分类\n\nEmbodied RSI / Harness–Policy Co-Evolution / Failure Attribution / On-Demand VLA Fine-tuning\n\n## 基础架构\n\nGPT-6.1-sol Coding Agent (Codex) + evolvable Harness (Skills/Tools/Procedure) + GR00T N1.5 VLA Policy Library；RoboCasa365 仿真与可恢复状态\n\n## 研究动机\n\n既有具身 RSI 要么只修改冻结 VLA 外层的 Harness，无法补足新动作；要么对失败子步骤直接微调，未区分错误调用/站位与底层能力缺口，造成训练浪费和已掌握动作退化。论文追问：何时需要更新 executor 权重？\n\n## 贡献 1\n\n提出 Harness-first、train-on-demand 的联合进化：Coding Agent 先在 development scenes 改进工具、导航/工作位姿、任务拆解、验证与恢复流程；用 held-out validation scenes 检验，再将无法可靠执行的步骤纳入候选训练，而非简单看到失败就更新权重。\n\n## 贡献 2\n\nFailure Attribution 通过 Simulator Snapshot 从失败子步骤重新执行，尝试不同语言指令、工作位姿/接近方式，识别 executor-limited 步骤；该诊断同时决定训练哪个动作以及从何种状态收集示范。成功示范可由原始 VLA rejection sampling 或读取仿真 privileged state 的 coded/scripted expert 生成，不需要人工遥操作。\n\n## 贡献 3\n\n仅对选定子步骤微调 GR00T N1.5 并加入 Policy Library；原始与新 Policy 在相同初始状态/指令/预算下比较，Procedure 按子步骤推荐更优者，不全局替换；保留未采用策略和训练经验，Pilot Tasks 归纳经验文档/预算供后续任务使用。Composite-Unseen 成功率原始 4.6%、Agent+Harness 9.9%、AdaRSI 13.8%；比 Always-train 仅需 28% GPU 时间、22% 示范。\n\n## Pipeline\n\nTask + robot observations → Coding Agent → harness/tool/procedure improvement (frozen π0) → development + held-out validation → snapshot-based counterfactual failure attribution → choose executor-limited sub-steps → self-collected demonstrations (successful VLA rollout / scripted expert) → selective VLA fine-tuning → paired policy comparison → procedure routing / policy library → frozen deployment on unseen scenes；cross-task carryover via experience document + budget\n\n## Action Interface\n\nOnline agent 编排 tool calls、自然语言指令和 bounded VLA manipulation sub-steps；底层 GR00T N1.5 输出连续机器人动作；navigation / reposition / reset 可由 Harness tools 执行；Policy Library 按子步骤选择 π0 或专用 fine-tuned πk。\n\n## 实验与评测\n\nRoboCasa365 50 tasks × 50 held-out test scenes = 2500 task-scene episodes；18 Atomic-Seen、16 Composite-Seen、16 Composite-Unseen。All: GR00T 42.4%、Agent+VLA 41.8%、Harness 46.7%、AdaRSI 48.8%；Composite-Unseen 4.6/5.9/9.9/13.8%。对照 Agent+weights 7.2%、Always-train 12.6%、Lowest-first 11.8% vs AdaRSI 16.6%（非 Pilot 子集）、Fixed Procedure 6.9% vs online AdaRSI 13.8%。Dev/Val/Test scenes 不重叠，但每个目标任务在改进阶段可见。\n\n## 局限\n\n全部实验是 RoboCasa365 仿真；归因、reset/snapshot、成功判定与 scripted expert 依赖 privileged simulator state，迁移真机需要独立检测与自动复位。Composite-Unseen 对预训练 VLA 未见，但 AdaRSI 已针对这些目标任务进行 development/validation/训练，再在新场景测试；并非 source tasks 上进化后冻结系统、对全新 target tasks 零样本直接泛化。Coding Agent 的 /goal 原文及官方代码未核实公开；训练也可能退化已有能力，最终未见组合任务 SR 仍为 13.8%。\n\n## 代码\n\n未找到可确认的官方代码仓库（截至 2026-10-21）；论文提供方法及实验描述，未公开完整 Codex /goal 指令\n\n## 原表发表信息\n\narXiv 2610.20474 (2026-10-14, v1)"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2610.22362",
@@ -251,6 +251,7 @@
       "LIBERO-Pro"
     ],
     "first_published": "2026-10-15",
+    "latest_version": "v1",
     "url": "https://arxiv.org/abs/2610.22362",
     "code_url": "",
     "code_status": "项目页 https://plan-lab.github.io/projects/coda/；Code coming soon",
@@ -263,8 +264,7 @@
         "change": "原表记录：arXiv 2610.22362 (2026-10-15, v1)",
         "analysis_markdown": "## 原有分类\n\nRobot Policy–Data Engine Co-Evolution / Active Data Generation / Embodied Self-Improvement\n\n## 基础架构\n\n生成式仿真数据引擎 + π0.5 action policy + 视觉语言 critic + heterogeneous shared memory + Text2potential/action-chunk value learning\n\n## 研究动机\n\n物理有效的自动生成环境不一定针对 policy 的真实失败；随机生成场景与稀疏任务奖励不能有效指导策略提升。\n\n## 贡献 1\n\n统一环境构建、失败诊断和训练进度的异构记忆，记录经过验证的困难和学习状态。\n\n## 贡献 2\n\n把视觉语言 critic 的验证后诊断编译成 environment generation programs 与 policy training programs，让生成场景针对当前失败。\n\n## 贡献 3\n\nText2potential 将诊断转为阶段性 potential，为 action-chunk value learning 提供密集训练信号；使用学习进度反过来选择后续场景和训练程序。\n\n## Pipeline\n\npolicy rollout → VLM critic/validated failure diagnosis → shared memory → targeted generation program + training program/Text2potential → policy update → measured learning progress → refine next generation/training\n\n## Action Interface\n\nπ0.5 连续机器人动作；场景生成程序和分阶段 action-chunk value learning 提供训练反馈。\n\n## 实验与评测\n\n四类操作任务，OOD 成功率 SFT 5.3%→CoDA 27.6%，同生成预算下比最强闭环 baseline +9.5pp；LIBERO-Pro 15轮生成+训练：位置扰动 25%→84%，指令扰动 1%→76%（论文摘要/项目页）。\n\n## 局限\n\n改进对象包含训练数据与 policy 权重，不等同于仅修改冻结 VLA 外部 Robot Harness；依赖生成式仿真和持续训练。摘要与项目页核对，非全文逐节审计。\n\n## 代码\n\n项目页 https://plan-lab.github.io/projects/coda/；Code coming soon\n\n## 原表发表信息\n\narXiv 2610.22362 (2026-10-15, v1)"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2609.39304",
@@ -277,6 +277,7 @@
       "RoboCasa365"
     ],
     "first_published": "2026-09-30",
+    "latest_version": "v4",
     "url": "https://arxiv.org/abs/2609.39304",
     "code_url": "",
     "code_status": "代码仓库未核实",
@@ -289,8 +290,7 @@
         "change": "原表记录：arXiv 2609.39304 (2026-09-30; v4 2026-10-22)",
         "analysis_markdown": "## 原有分类\n\nRobot Harness RSI / Automatic Harness Optimization / Candidate Selection / Rollout Scaling\n\n## 基础架构\n\nScreenshot-based visual-interface robot agent（coding agent 作执行 policy）+ optimizer coding agent 改 harness prompts/tools/control rules + Champion–Challenger\n\n## 研究动机\n\n自动修改 harness 若仅凭少量 rollout 决策，成功/失败噪声导致过拟合；无条件接受补丁会逐轮累积回退。\n\n## 贡献 1\n\n研究每轮 rollout batch scale 对训练/held-out 泛化与候选晋升稳定性的影响：5→100 rollouts 提高 held-out 成功率。\n\n## 贡献 2\n\nChampion–Challenger：在同一固定评测集比较候选与 incumbent，仅严格更好才晋升，避免自动修订漂移。\n\n## 贡献 3\n\nv4 进一步把 pretrained policy 作为 harness tool 接入，使用 multi-teacher on-policy distillation 将组合执行经验蒸馏回独立 policy，随后继续 harness evolution。\n\n## Pipeline\n\n固定 incumbent harness → optimizer 提议修改 prompts/tools/control rules → 使用批量 rollout 评估训练/held-out → same-case Champion–Challenger gate → accept/reject → （v4）接入 pretrained policy → rollout distillation → stronger policy 上继续 harness evolution\n\n## Action Interface\n\n截图观测 + 指向虚拟目标夹爪的少量工具；optimizer 修改 agent harness，v4 可通过工具委托 pretrained policy。\n\n## 实验与评测\n\n随训练 batch 由5到100 rollouts，held-out 成功率 47%→67%（早期报告）；小数据下训练70%但 held-out54%；Champion–Challenger 在30轮使 held-out 51%→67%；v4：RoboCasa365 独立蒸馏 policy 62.2%（起点+4.8pp），harness+distilled policy 71.2%（官方 leaderboard，论文声称高于此前最优+13.1pp）。\n\n## 局限\n\n这里的基础视觉机器人通过浏览器 3D 界面、screenshots 与虚拟 gripper 操作，并非直接等同真机 VLA 控制；评测集反复用于选择存在 selection-overfitting 风险，需独立 hidden test。v4 数据与最初 v1 摘要不同，已按 v4 记录。\n\n## 代码\n\n代码仓库未核实\n\n## 原表发表信息\n\narXiv 2609.39304 (2026-09-30; v4 2026-10-22)"
       }
-    ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    ]
   },
   {
     "id": "2610.35051",
@@ -305,6 +305,7 @@
       "RoboTwin"
     ],
     "first_published": "2026-10-26",
+    "latest_version": "v1",
     "url": "https://arxiv.org/abs/2610.35051",
     "code_url": "",
     "code_status": "代码仓库未核实",
@@ -317,7 +318,299 @@
         "change": "原表记录：arXiv 2610.35051 (2026-10-26, v1)",
         "analysis_markdown": "## 原有分类\n\nEmbodied RSI / Active Exploration / Harness Evolution / Research Memory\n\n## 基础架构\n\nMeta-agent + versioned Harness Graph + environment active exploration + fresh rollout evaluation\n\n## 研究动机\n\n静态轨迹反思只能基于历史 logs 给 harness 提议修改，缺少主动进入环境验证失败假说、试验恢复策略并迭代的能力。\n\n## 贡献 1\n\n构建 harness graph 保存版本谱系、历史假说与机制证据，支持复用有效改动和避开反复失败的探索方向。\n\n## 贡献 2\n\nmeta-agent 从保留版本及其执行证据出发，主动生成新 rollout、探测失败与恢复行为，而非只根据静态记录进行修补。\n\n## 贡献 3\n\n依据主动探索结果多轮细化 harness，再进行 fresh evaluation，写回 harness graph，实现 evidence-driven self-improvement。\n\n## Pipeline\n\nretained harness + execution evidence → retrieve harness graph hypotheses/lineage → meta-agent active exploratory rollouts → probe failure/recovery → iterative harness edits → fresh evaluation → append node/evidence to harness graph\n\n## Action Interface\n\n具身 agent 与环境主动交互获取 rollout；具体控制 action/tool API 需正文核实。\n\n## 实验与评测\n\nLIBERO-Pro、RoboCasa、RoboTwin；作者报告成功率逐步提升，相比 static reflection 用更少 simulator rollouts 达到更好的效果；摘要未列精确数字。\n\n## 局限\n\n公开摘要没有给可可靠复核的逐 benchmark 数值、探索预算、选择门槛或实际 tool/schema 细节；需阅读全文再补充，不将“rollout-efficient”误写为特定比例。\n\n## 代码\n\n代码仓库未核实\n\n## 原表发表信息\n\narXiv 2610.35051 (2026-10-26, v1)"
       }
+    ]
+  },
+  {
+    "id": "2611.22584",
+    "title": "InteractVLA: Turning VLAs into Interactive Tools for Agentic Robotic Manipulation",
+    "authors": "Chen Zhao、Zipeng Ye、Shifeng Bao、Yihan Lin、Haitao Shen、Yining Luo、Yuchen Xie、Jing Zhang。",
+    "institutions": "中国人民大学、美团。",
+    "priority": "C",
+    "category": "Frozen VLA / Agent-as-Policy / Geometric Guidance / Bidirectional Tool Contract / Action Feedback / Practice-to-Held-out Transfer",
+    "benchmarks": [],
+    "first_published": "2026-11-17",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.22584",
+    "code_url": "",
+    "code_status": "",
+    "collected_at": "2026-11-25T09:27:48.119Z",
+    "summary": "通过几何目标控制和动作轨迹反馈，把冻结 VLA 从只能接收自然语言的黑盒技能，变成上层 Agent 可以指定末端目标、检查动作、局部修正和安全执行的工具。",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "",
+        "change": "new",
+        "analysis_markdown": "## C1. InteractVLA: Turning VLAs into Interactive Tools for Agentic Robotic Manipulation\n\n新论文 v1 · 首次提交：2026-11-17 · 11 月 18 日公告\n\n**作者：** Chen Zhao、Zipeng Ye、Shifeng Bao、Yihan Lin、Haitao Shen、Yining Luo、Yuchen Xie、Jing Zhang。\n\n**机构：** 中国人民大学、美团。\n\n[arXiv 原文](https://arxiv.org/abs/2611.22584) · [完整 HTML](https://arxiv.org/html/2611.22584) · [官方代码](https://github.com/LingwuPro/InteractVLA) · [项目主页](https://lingwupro.github.io/InteractVLA/)\n\n标签：Frozen VLA / Agent-as-Policy / Geometric Guidance / Bidirectional Tool Contract / Action Feedback / Practice-to-Held-out Transfer\n\n**一句话总结：** 通过几何目标控制和动作轨迹反馈，把冻结 VLA 从只能接收自然语言的黑盒技能，变成上层 Agent 可以指定末端目标、检查动作、局部修正和安全执行的工具。\n\n### 1. 为什么这篇有价值？\n\nInteractVLA 不是简单让 Agent 多次调用 VLA。\n\n传统 VLA 接口主要接受语言目标。如果机器人需要先移动到特定抓取点，或修正动作中的局部位姿，Agent 通常只能反复修改语言指令。\n\nInteractVLA 新增双向接口：\n\n- **Forward Guidance：** Agent 指定末端位置、姿态和夹爪状态；系统通过可微分几何目标，在 Flow-based VLA 的动作生成过程中引导输出。\n- **Soft-Time Alignment：** 不强制目标一定在 Action Chunk 最后一步达成，而是在多个候选时刻柔性对齐，尽量保留原始接近轨迹。\n- **Reverse Feedback：** 将 VLA 生成的动作 Chunk、相机重投影和状态诊断反馈给 Agent，使其能在执行前调整目标或修改局部运动。\n\n基础模型权重在该机制中保持冻结。\n\n### 2. RSI 实验报告了什么？\n\n作者让 Agent 在与测试任务语义相同、但初态和布局不同的 Practice 环境中执行，汇总可复用的几何目标与修正策略，再迁移到不暴露的评测场景。\n\n| Benchmark | InteractVLA + RSI SR |\n|---|---:|\n| LIBERO-Plus | **99.4%** |\n| RoboDojo | **48.62%** |\n| RoboCasa365 | **89.4%** |\n\n论文还报告了不进行跨轮练习时的在线工具改进：在 LIBERO-Plus，Sol + VLA 为 93.1%，加入 InteractVLA 为 98.3%；在 RoboDojo，由 18.0% 提升至 26.0%。\n\n**需要区分这两组证据：** 在线调用性能提高，不等于已经证明 RSI。论文中的 Practice-to-Held-out 实验才涉及跨 Episode 的经验迁移。\n\n### 3. 最大不足：缺少可审计的 Candidate 晋升链\n\n论文描述了 Agent 如何跨 Practice Rollout 汇总策略，但没有充分公开每轮保留了哪一份 Harness、具体发生了哪些代码或 Memory Diff，以及如何根据相同初态的 Parent–Candidate 配对实验决定晋升。\n\n因此，无法清楚地分离几何接口本身的收益和持续策略改进的收益。\n\n真机 Dexmal 实验涵盖四项任务、每项 30 次测试，但报告的是冻结 VLA 交互接口的效果；主要指标是归一化任务得分，而不是完整 Robot RSI Campaign 的版本改进。不能将其直接作为跨轮 Harness 自我进化的真机证据。\n\n### 4. 本期更重要的是代码已经公开\n\n官方仓库目前提供 PyTorch/JAX 几何引导、模型适配器、执行 Runtime、反馈模块和测试。\n\n其中 Runtime Contract 具有直接参考价值：\n\n| 接口 | 作用 |\n|---|---|\n| observe | 获取当前观测 |\n| propose / guide | 生成普通或几何引导的动作 |\n| inspect | 检查完整 Chunk、执行前缀及状态 |\n| edit | 有边界地修订局部动作 |\n| execute | 显式执行被接受的动作前缀 |\n| stop | 中止后续动作并使未执行 Proposal 失效 |\n| memory | 读写带版本的任务记录 |\n\n每次请求带有 request_id，状态相关操作还检查 observation_id 与 state_version，可减少过期观测、重复执行和不一致控制命令造成的问题。\n\n仓库同时提供 π0.5 / OpenPI / JAX 适配入口，但**这不意味着论文的 π0.5 RSI 实验已经完成或复现**；实际运行仍需要对应模型权重、机器人控制器、标定和环境资产。公开测试主要使用合成 Fixture，不能替代真实 Benchmark 复现。\n\n**开源状态：** 核心交互与 Runtime 代码已公开，未确认对应的完整 RSI 轨迹、历史 Candidate 或专门模型权重公开。\n\n**优先级判断：C 级。** 对冻结 VLA 的接口设计价值较高，但对真正跨轮、可验收 Harness RSI 的证据尚不充分。\n\n---\n\n"
+      }
+    ]
+  },
+  {
+    "id": "2610.10498",
+    "title": "EmbodiedRSI: Active Continual Robot Learning Through Hypothesis-Guided Co-Evolution",
+    "authors": "Python Song、Zhixuan Liang、Kelsey Fu、Mengdi Wang、Junfeng Yang、Shilong Liu。",
+    "institutions": "Columbia University、Princeton University。",
+    "priority": "A",
+    "category": "Robot Harness RSI / Code-Skill Co-Evolution / Value-of-Information / Hypothesis Graph / Paired Trials / Hierarchical Memory / Frozen VLA",
+    "benchmarks": [],
+    "first_published": "2026-10-07",
+    "latest_version": "v2",
+    "url": "https://arxiv.org/abs/2610.10498",
+    "code_url": "",
+    "code_status": "",
+    "collected_at": "2026-11-25T09:31:09.827Z",
+    "summary": "通过对相互竞争的 Code/Skill 假设进行配对实验，用单位成本的信息增益决定下一次机器人试验，再根据实际收益组织长期记忆与可执行能力更新。",
+    "versions": [
+      {
+        "version": "v2",
+        "date": "",
+        "change": "update",
+        "analysis_markdown": "## A1. EmbodiedRSI: Active Continual Robot Learning Through Hypothesis-Guided Co-Evolution\n\n首次提交：2026-10-07 · v2 更新：2026-11-12 · 11 月 13 日公告\n\n**作者：** Python Song、Zhixuan Liang、Kelsey Fu、Mengdi Wang、Junfeng Yang、Shilong Liu。\n\n**机构：** Columbia University、Princeton University。\n\n[论文](https://arxiv.org/abs/2610.10498) · [v2 完整 HTML](https://arxiv.org/html/2610.10498v2) · [项目主页](https://geeksongs.github.io/agentic_robotics/)\n\n标签：Robot Harness RSI / Code-Skill Co-Evolution / Value-of-Information / Hypothesis Graph / Paired Trials / Hierarchical Memory / Frozen VLA\n\n**一句话总结：** 通过对相互竞争的 Code/Skill 假设进行配对实验，用单位成本的信息增益决定下一次机器人试验，再根据实际收益组织长期记忆与可执行能力更新。\n\n### 本次 v2 真正新增了什么？\n\nv1 已经报告 RoboCasa365、LIBERO-Pro 和真机实验，因此 **77.0%、86.8%、71.3% 这些主结果不是本次新增实验成绩**。\n\nv2 的实质性价值在于补充了 Appendix A–I，将此前较抽象的 Hypothesis Graph、VOI 和 Memory Learning 机制展开为可检查的算法和配置。\n\n**Hypothesis Graph**：Code / Skill 候选、refines 版本关系、works-with 协同关系\n\n↓\n\n**Matched Experiment + Bayesian Update**：相同初态测试 → success / regression / tie 计数 → 更新假设置信度\n\n↓\n\n**Value-of-Information Selection**：预测信息增益 / 执行成本，选择下一个实验\n\n↓\n\n**Code-Skill Revision + Hierarchical Memory**：生成新候选、保留证据、提取可迁移经验，进入下一轮\n\n### 1. Appendix D：VOI 的实际算法\n\n每个假设 h_i 维护三种配对结果：正收益、负收益、平局。\n\n给定 Beta 先验，系统更新支持概率，再计算 q_i = P(θ_i > 0.5 | D)。\n\n随后使用各假设的不确定性总和构建实验信息增益，并选择：\n\nt* = argmax_t E[Entropy Reduction | t] / C(t)\n\n其中成本 C(t) 包含执行耗时、仿真步数、GPU 时间及环境重置成本。\n\n新候选首先获得一次配对初始实验；后续才参与 VOI 排序。系统还设置假设评测次数上限与停止阈值。\n\n这比简单选择历史失败率最高的任务更具体：**实验目标是区分竞争性故障解释，而不是单纯制造更困难的测试场景。**\n\n### 2. Appendix E：新增明确的预算与阈值\n\n| 参数 | v2 报告值 |\n|---|---:|\n| 每个假设最多配对评测 | 6 次 |\n| 每任务运行的交互预算上限 | 200 Episodes |\n| 最低 VOI 阈值 | 0.001 |\n| 假设平均熵停止标准 | 0.1 bit |\n| Online Success 统计窗口 | 最后 100 Episodes |\n\n这里有一个值得特别注意的评测细节。\n\n**Appendix E 明确给出了在线进化过程中的指标口径：最后 100 个 Episode 的平均成功率，其中每次执行使用的是当时可用的 Harness 版本。**\n\n这与“冻结最终 Best，在独立 Held-out 初态上统一执行”不是同一种评测。因此，阅读其 LIBERO-Pro 86.8% 时，需要进一步核对该数字的具体结果生成协议，不能直接将在线统计解释为冻结最终 Harness 的独立测试 SR。\n\n### 3. Appendix C/F：Problem-Centric Memory 的具体实现\n\nv2 把 Memory 分为三个层次：\n\n| 层级 | 存储内容 |\n|---|---|\n| M1 | 原始执行轨迹与结果 |\n| M2 | 假设状态、配对证据、Graph 关系 |\n| M3 | 带适用条件和证据引用的可复用经验 |\n\nMemory Manager 具有六种操作：Retain、Merge、Abstract、Compress、Forget、Skip。\n\n其选择策略由 PPO 训练，Reward 包含实际任务收益、假设熵下降以及实验成本。因此，虽然机器人基础 Policy 在 Harness 改进时被冻结，但**该系统并非所有模块都完全训练无关**；Memory Manager 本身接受策略优化。\n\n### 4. 实验结果（旧结果，供定位使用）\n\n| Benchmark | EmbodiedRSI | 主要对照 |\n|---|---:|---:|\n| RoboCasa365 Overall | 77.0% | Harness VLA 63.6% |\n| RoboCasa365 Composite-Unseen | 71.3% | Harness VLA 40.1% |\n| LIBERO-Pro Overall | 86.8% | Harness VLA 72.1% |\n| Real Robot Overall | 71.3% | SmolVLA 46.0% |\n\n这些数值在 v1 中已经出现，不作为本期新成果。v2 还明确了 LIBERO-Pro 对照采用相同的 **官方 RLinf 微调 π0.5 权重**，即比较的主要变量为 Harness，而非不同的 VLA Backbone。\n\n### 5. 局限与开源状态\n\n目前的核心限制仍是未公开足够完整的实验实现、候选程序及 Rollout 记录，无法独立验证 Hypothesis Graph 实际选择了哪些实验，也无法直接重算各轮收益。\n\n官方 [GitHub](https://github.com/Geeksongs/agentic_robotics) 仓库主要是项目网站源码与展示资产，不能视为已发布的 EmbodiedRSI 训练与评测系统。新版本增加了算法和参数透明度，但尚不等于可复现的完整系统。\n\n**研究判断：A 级方法更新，不是新成果的性能突破。** 最值得阅读的是 Appendix C–I，特别是 Algorithm 1、Memory Action Selection、Matched Trial Protocol 和 Online Metric 定义。\n\n---\n\n"
+      }
+    ]
+  },
+  {
+    "id": "2611.13034",
+    "title": "RoboACE",
+    "authors": "Delin Zhao、Zhengrong Yue、Junlin He、Yali Wang",
+    "institutions": "MMLab @ SIAT（Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences）",
+    "priority": "A",
+    "category": "Adversarial Co-Evolution / Curriculum Harness / Execution Harness RSI / Fixed Evaluation Snapshots",
+    "benchmarks": [
+      "LIBERO",
+      "LIBERO-Plus",
+      "LIBERO-PRO",
+      "LIBERO-X"
     ],
-    "source": "Migrated from existing literature library; no independent re-verification"
+    "first_published": "2026-11-09",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.13034",
+    "code_url": "",
+    "code_status": "未核实到公开的官方代码仓库",
+    "collected_at": "2026-11-25T09:31:37.025Z",
+    "summary": "联合演化 Curriculum Harness 与 Execution Harness；交替固定一侧更新另一侧，并用固定 challenge snapshots 对执行修订做配对比较。",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "2026-11-09",
+        "change": "v1 · 2026-11-09 首次提交。",
+        "analysis_markdown": "## 原有分类\n\nAdversarial Co-Evolution / Curriculum Harness / Execution Harness RSI / Fixed Evaluation Snapshots\n\n## 基础架构\n\nCurriculum Harness + Execution Harness + Capability Profile + Fixed Challenge Snapshots + Frozen Foundation Models\n\n**作者：** Delin Zhao、Zhengrong Yue、Junlin He、Yali Wang。\n\n**机构：** MMLab @ SIAT（Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences）。\n\n[arXiv v1 原文](https://arxiv.org/abs/2611.13034v1) · [论文全文解析](https://www.alphaxiv.org/abs/2611.13034)\n\n**一句话总结：** RoboACE 围绕冻结的基础模型，交替演化选择练习的 Curriculum Harness 与执行任务的 Execution Harness，让机器人能力提升后，练习来源也能随之更新。\n\n## 研究动机\n\n机器人可以从执行反馈中改进技能、规划程序和恢复策略，但如果练习任务集合始终固定，系统会反复优化已知任务，却难以主动暴露能力提升后出现的新弱点。RoboACE 的核心观点是：练习选择程序本身也应该被改进，而不只是执行程序。\n\n## 贡献 1：Adversarial Co-Evolution\n\n系统维护两个相互作用的 harness：\n\n- **Curriculum Harness：** 根据已有能力证据提出新的、有信息价值的练习挑战。\n- **Execution Harness：** 在给定练习集合上执行任务，并通过可复用的程序、技能和控制流程修订提升能力。\n\n两者交替更新：更新 Curriculum 时固定 Execution；更新 Execution 时固定 Curriculum。这样避免两边同时变化导致改进来源无法归因。\n\n## 贡献 2：Capability-evidence-guided Curriculum\n\nCurriculum Harness 使用能力画像（abilities、gaps、lessons、uncertainty）提出或构造练习条件。新挑战需要经过 admission checks，包括任务有效性、可达性，以及 instruction、goal 和 scene 是否一致。通过检查的任务与初始化被固定为 challenge snapshot，作为后续执行版本的比较基准。\n\n## 贡献 3：Fixed-snapshot Execution Revision\n\nExecution Harness 在固定 challenge snapshot 上运行 VLA 控制和/或代码技能。外部 optimizer 将候选修订与 incoming version 在相同任务和设置下进行比较，只有通过比较的修订才被采用。执行结果随后汇总为新的 capability profile，反馈给下一轮 Curriculum Harness。\n\n论文明确说明：项目没有训练或微调 LLM/VLA 权重，改进对象是围绕冻结模型的 curriculum 与 execution harness。\n\n## Pipeline\n\n初始 LIBERO practice conditions → Curriculum Harness 根据 capability profile 提出挑战 → validity / reachability / instruction-goal-scene admission checks → 固定 challenge snapshot → Execution Harness 使用 VLA 和/或 code skills 执行 → optimizer 在相同 snapshot 上做 paired comparison → 接纳可复用 execution revision → 汇总 execution evidence 更新 capability profile → 下一轮 curriculum 更新。\n\n## Action Interface\n\nCurriculum Harness 输出经过 admission 的任务条件、目标和初始化；Execution Harness 在固定 snapshot 上调用 VLA 控制和/或代码技能。两套 harness 之间主要通过能力画像、挑战快照、执行结果和修订证据传递信息。\n\n## 实验与评测\n\n### Evaluation panels\n\n开发使用 LIBERO 条件。评测使用四个固定 panel，每个 panel 200 个 conditions：\n\n- Held-out LIBERO\n- LIBERO-Plus\n- LIBERO-PRO\n- LIBERO-X\n\n后三个 panel 不用于开发。成功率按 200 个条件中通过原生任务成功检查的数量计算；timeout、基础设施错误及其他未成功结果均计为失败。作者明确说明这些 panel 是研究中的固定评测集合，不等同于完整官方 benchmark protocol。\n\n### LIBERO-PRO\n\n| 方法 | Success Rate |\n|---|---:|\n| RoboACE initial deployment | 59.0% |\n| Direct execution by π₀.₅ controller | 60.5% |\n| RoboACE final deployment | 74.0% |\n\n最终部署相对初始部署提升 15.0 pp，相对直接使用同一 π₀.₅ controller 执行提升 13.5 pp。最终部署在四个 LIBERO-family panels 上均优于论文所评估的系统。\n\n但在 LIBERO 与 LIBERO-Plus 上，相对 π₀.₅ 的领先幅度分别只有约 2.1 pp 和 2.5 pp；对每个 panel 仅 200 个条件的规模而言，这些小幅差距需要结合统计不确定性解读。\n\n### Case studies\n\n- **Curriculum Harness：** 修改 prompt 与 retrieval interface，使 Agent 能检索相关记录、检查覆盖并恢复遗漏记录；后续独立运行构造出 30-condition practice course，其中有两个由 Agent 选择的替换任务。\n- **Execution Harness：** 针对“先放 pudding、再关闭抽屉”的组合任务，修订 drawer skill grounding，明确区分 front-panel localization seed 与实际 handle action target。在同一个 54-condition snapshot 上，记录成功数从 48 增至 50。\n\n案例说明 harness revision 如何改变行为，但单个案例不能证明某一条 prompt 修改单独造成了全部收益。\n\n## 局限\n\n- 主要证据来自一条模拟环境开发轨迹，不能据此证明跨机器人或真实物理环境的泛化。\n- 最终部署相对初始版本的提升来自累计 harness revisions；论文没有充分隔离 curriculum co-evolution 单独带来的因果贡献。\n- 每个评测 panel 只有 200 个固定条件；LIBERO 与 LIBERO-Plus 上相对 π₀.₅ 的差距较小，论文未报告置信区间或统计显著性。\n- 对照表混合了作者自跑结果和部分模型/基准公开结果，比较协议并非所有行都完全一致。\n- 尚未报告真实机器人实验。\n\n## 代码\n\n截至本次整理未核实到作者公开的官方代码仓库或可运行训练/评测实现。\n\n## 原表发表信息\n\narXiv 2611.13034，v1 首次提交 2026-11-09。"
+      }
+    ]
+  },
+  {
+    "id": "2611.34778",
+    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+    "authors": "",
+    "institutions": "",
+    "priority": "A",
+    "category": "冻结 VLA/WAM、系统消融、代码演化。核心问题是如何按模型能力选择 Harness。七项研究覆盖动作抽象、视觉工具、调用时机、代码模板、VLA 能力缺口、回归门控和在线救援。X-Harness 在每任务5–40训练 episodes 上演化闭环 Python，训练成绩改善且无重大回归才接纳；测试固定代码，必要时触发多轮救援。470,000+ rollouts、267任务、8基准、6 VLM、15 checkpoint。",
+    "benchmarks": [],
+    "first_published": "",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.34778",
+    "code_url": "",
+    "code_status": "",
+    "collected_at": "2026-11-28T23:39:19.207Z",
+    "summary": "",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "",
+        "change": "new",
+        "analysis_markdown": "首次提交11月25日，26日公告。作者 Yuxiang Lai、Jike Zhong、Yu-Jhe Li、Lan Wang、Chengzhi Liu、Youbao Tang、Ming Li、Xi Xiao、Xiaofeng Yang、Liang Zhao、Zheda Mai、Ruixi Fan；原文列出 Emory、USC、UCSB、Florida、UAB、Chicago、Ohio State 等机构。[全文](https://arxiv.org/html/2611.34778v1) · [代码](https://github.com/google-research/x-as-policies)。\n标签：冻结 VLA/WAM、系统消融、代码演化。核心问题是如何按模型能力选择 Harness。七项研究覆盖动作抽象、视觉工具、调用时机、代码模板、VLA 能力缺口、回归门控和在线救援。X-Harness 在每任务5–40训练 episodes 上演化闭环 Python，训练成绩改善且无重大回归才接纳；测试固定代码，必要时触发多轮救援。470,000+ rollouts、267任务、8基准、6 VLM、15 checkpoint。\n| 基准 | VLA rerun SR | Opus Offline SR |\n|---|---:|---:|\n| RoboMME |50.0|89.7|\n| LIBERO-PRO |58.6|95.4|\n| LIBERO |97.2|96.1|\n| RoboTwin 2.0 |76.6|88.6|\n| RoboCasa fixed |29.1|37.6|\n| RoboCasa mobile |6.2|28.8|\n| RoboDojo π0.5 |9.6|28.1|\n| RoboDojo DM0.5 |19.6|31.1|\n| VLABench |25.5|68.3|\n| SimplerEnv |57.5|82.5|\n| ManiSkill3（无VLA） |—|89.3|\n\n四轮取得多数增益，八轮趋于饱和。RoboMME 离线代码31–35秒，对比在线43–327秒；多轮救援在长程 RoboCasa 相对全在线节省42% token。一次性接管破坏的成功案例多于救回的案例。局限：任务特定代码、不同基准训练规模，不能视为统一零样本共享 Harness；RoboDojo 研究设置需与禁止利用评测反馈优化的正式榜单协议区分。论文声明发布评测套件、代码和日志，仓库完整性未独立核验。无权重更新。"
+      }
+    ]
+  },
+  {
+    "id": "2611.37941",
+    "title": "COMPASS",
+    "authors": "",
+    "institutions": "",
+    "priority": "B",
+    "category": "",
+    "benchmarks": [],
+    "first_published": "",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.37941",
+    "code_url": "",
+    "code_status": "",
+    "collected_at": "2026-12-02T07:08:39.378Z",
+    "summary": "",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "",
+        "change": "new",
+        "analysis_markdown": "## 3. B级：重要 Agentic Robot 机制\n\n### B1. STAGE：阶段化 VLA / Code-as-Policy 动态执行\n\n[原文及版本](https://arxiv.org/abs/2611.35981) · [全文](https://arxiv.org/html/2611.35981v1) · [仓库](https://github.com/embodied-manipulation/stage-robotics)\n\n首次提交11月26日。作者 Yuchen Sun、Haoyu Wang、Hang Zhang、Qihang Yan、Qi Jia、Guangtao Zhai；原文列出中科大、上海人工智能实验室、上海交大及 Differential Robotics。标签：执行器切换、长程任务、状态连续性。\n\n核心问题：VLA 与代码执行器交替时容易丢失子任务进度。一句话总结：按阶段保持任务状态，允许执行器在阶段内部切换，并依据完成条件推进或恢复。\n\n每40个物理动作进行决策，可继续、推进或恢复；阶段内切换时保留上下文，阶段转换时更新上下文。无跨 episode 记忆晋升，不是 RSI。\n\nLIBERO-Pro 仅 Long 两个 suite，共100 episodes，2000动作预算；RoboCasa 组合 Seen/Unseen 各16任务、每任务5次，共160 episodes。\n\n| 方法 | Long Task | Long Swap | 平均 SR（%） |\n|---|---:|---:|---:|\n| RPent | 56 | 52 | 54 |\n| HarnessVLA RSI | 85 | 72 | 78.5 |\n| OpenRUA | 70 | 80 | 75 |\n| STAGE | 90 | 70 | 80 |\n\n| RoboCasa 方法 | Seen | Unseen | 平均 SR（%） |\n|---|---:|---:|---:|\n| RPent XR-1 | 13.75 | 30.00 | 21.88 |\n| STAGE XR-1 | 76.25 | 53.75 | 65.00 |\n| STAGE RLDX | 36.25 | 35.00 | 35.63 |\n| HarnessVLA RLDX | 43.75 | 42.50 | 43.13 |\n\nUnseen 消融：完整机制53.75%，固定执行器36.25%，去状态连续性35%。局限：部分对照来自已发表结果，预算及模型不完全一致；RoboCasa 使用1.6倍动作预算，不应视为全基准统一成绩。\n\n开源：GitHub main 文件树1184项，实际存在 [episodes.csv 和逐轨迹记录](https://github.com/embodied-manipulation/stage-robotics/tree/main/data/rollouts)，包括 LIBERO-Pro 与案例轨迹。论文称发布评测实现与配置；未实际运行完整系统。属于固定 Harness，无最终跨轮进化产物或新权重。\n\n### B2. LEAF：跨尝试失败诊断与恢复评测\n\n[原文及版本](https://arxiv.org/abs/2611.36670) · [全文](https://arxiv.org/html/2611.36670v1)\n\n首次提交11月26日。作者 Yuxiang Xie、Chenyu Zhang、Ho-Jui Fang、Enqiao Lu、Yu-Chiao Huang、Xuanting Ding、Jiaxin Fang、Junqi Jing、Pingyue Sheng、Weikang Wan、Yuxiang Gao、Mengdi Xu。标签：failure attribution、反事实探测、恢复、虚假完成。\n\n核心问题：Agent 能重新尝试并不代表它理解了失败原因。一句话总结：通过同实例多次尝试，检验 Agent 能否利用历史证据改变真正相关的物理操作。\n\n40任务×3实例，共120个实例；最多三次尝试，34任务重置，6任务从受扰状态继续。LEAF-Lite 是人工提炼的 Prompt：检查隐含原因、进行可逆探测、重新核验全部子目标，并记录前一次失败及拟改变的物理因素。同样采用 GPT-6.1-sol Codex high；各方法是移植实现。\n\n| 方法 | 首次 SR（%） | 三次累计 SR（%） | Token |\n|---|---:|---:|---:|\n| Direct | 47.5 | 75.0 | 5.0M |\n| RPent | 48.3 | 84.2 | 3.6M |\n| SenseNova | 45.8 | 75.8 | 5.2M |\n| EmbodiedEvo | 49.2 | 79.2 | 5.3M |\n| LEAF-Lite | 52.5 | 90.0 | 3.5M |\n\nLEAF-Lite 与 RPent 分别成功108/120和101/120，配对检验未校正 p=0.0391；同任务实例相关性需要考虑。局限：累计尝试成功率不能当单次 SR；同实例历史保留不构成跨任务 Harness RSI。\n\n开源：原文附录 C.2 给出完整 Prompt；论文声明发布基准、接口和约600万标注回放帧，未找到可核实的公开仓库及数据下载入口。无新权重。\n\n### B3. Skill Envelopes：技能执行空间与主动清障（v2 更新）\n\n[v1](https://arxiv.org/html/2611.32245v1) · [v2](https://arxiv.org/html/2611.32245v2) · [版本记录](https://arxiv.org/abs/2611.32245)\n\n首次提交11月24日，11月26日更新，11月30日公告。作者 Jiajie Zhang、Yankai Xiang、Changhao Chen；香港科技大学（广州）、上海科技大学。标签：冻结 VLA、空间执行契约、主动恢复。\n\n实质变化：v1 的后续计划在 v2 中补充为自主 LLM 编排、实时单视角 RGB-D 完整链路和 BOSS 跨策略测试。\n\n核心问题：已完成动作留下的物体可能阻碍下一技能的惯常运动区域。一句话总结：从成功轨迹构建 swept-volume envelope，执行前 CHECK 检查残留物体，FREE 选择清理位置，避免 VLA 重复碰撞。\n\n| 实验 | SR 或指标 |\n|---|---|\n| 640次两步任务，rehome 对照 | 82.8% |\n| reactive/sham 对照 | 91.4% |\n| 主动机制 | 92.3% |\n| reset 对照 | 92.8% |\n| 状态 / 深度阻碍检测 AUROC | 0.946 / 0.944 |\n| readiness / VLM AUROC | 0.902 / 0.793 |\n| 128条随机任务链 | 29.7%→93.8% |\n| 256条混合任务链 | 84.0%→91.4% |\n| BOSS 35个初态 | 25.7%→60.0% |\n\n实时链路93.8%，判据一致656/656；匹配成功案例耗时加速5.6倍。局限：依赖技能轨迹与视觉几何；恢复程序固定，不是自主跨轮修订；尚无真实机器人完整验证。\n\n开源：未找到可核实的公开实现及 envelope 数据包；无新权重或 RSI 最终 Harness。\n\n### B4. COMPASS：对冻结策略动作空间的潜势场引导\n\n[原文及版本](https://arxiv.org/abs/2611.37941) · [全文](https://arxiv.org/html/2611.37941v1) · [项目](https://compass-field.github.io/)\n\n首次提交11月27日。作者 Xiaoshen Han、Jiahang Cao、Xinghang Li、Tao Kong、Hang Lai、Weinan Zhang；上海交通大学、小米。标签：冻结 VLA、双臂、动作级引导、状态化约束。\n\n核心问题：只给 VLA 修改文本指令，难以精准控制物理轨迹。一句话总结：VLM 预编译可执行、带状态的潜势场，运行时对动作 chunk 进行评价和引导，而无需连续调用 VLM。\n\n四项真实双臂任务，各15次，总体 SR 6.7%→76.7%。装盒0/15→12/15，耳机3/15→11/15，水果1/15→12/15。在线 VLM 对照在20分钟限制下0/60。局限：任务约束需正确编译，真机规模有限；不涉及跨轮 Harness 演化。\n\n开源：项目页给出的 [COMPASS 仓库](https://github.com/compass-field/compass) 和 [Robot Policy Suite](https://github.com/xshenhan/robot-policy-suite) 查询均返回404；无法确认代码或固定评测配置可下载。无新权重。\n\n### B5. LEAP：可执行形式化约束与动作验证\n\n[原文及版本](https://arxiv.org/abs/2611.36564) · [全文](https://arxiv.org/html/2611.36564v1) · [仓库](https://github.com/WeichenFan/LEAP)\n\n首次提交11月26日。作者 Weichen Fan、Kairui Hu、Haiwen Diao、Siyuan Hu、Ziyi Wang、Ziqi Huang、Ziwei Liu；NTU S-Lab。标签：形式化执行契约、Code-as-Policy、验证、重规划。\n\n核心问题：自然语言生成的机器人代码无法保证满足显式几何与执行限制。一句话总结：用 Lean 表示动作族及约束，在执行前验证，再根据观测重新规划。\n\n基于区间信念、目标与物理限制构造证明义务，kernel 验证通过后执行；仅能保证已建模约束及观测有效时的性质，不保证所有真实物理结果。无跨轮进化。\n\n| LIBERO-Pro Swap 四 suite，200 episodes | SR（%） |\n|---|---:|\n| Direct | 48.0 |\n| PyRUA-Lean | 87.0 |\n| LEAP open-loop | 61.5 |\n| LEAP replan | 95.0 |\n\nRoboDojo 73.8%；RoboCasa365 50任务×50次报告90.1%，HexaShell 榜单85.6%并非同条件复跑。开源：仓库文件树仅10项，主要为 README、图与演示；未发现 Lean 代码、实际 Harness 或评测脚本，不能复现主表。无新权重。\n\n"
+      }
+    ]
+  },
+  {
+    "id": "2605.13119",
+    "title": "Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models (VLAs-as-Tools)",
+    "authors": "Zixing Lei、Changxing Liu、Yichen Xiong、Minhao Xiong、Yuanzhuo Ding、Zhipeng Zhang、Weixin Li、Siheng Chen。",
+    "institutions": "",
+    "priority": "B",
+    "category": "Agent–VLA Interface / Tool-Aligned Post-Training / Progress Feedback",
+    "benchmarks": [
+      "LIBERO-Long",
+      "CALVIN_D",
+      "RoboTwin",
+      "LIBERO-CF-Long"
+    ],
+    "first_published": "2026-05-13",
+    "latest_version": "v2",
+    "url": "https://arxiv.org/abs/2605.13119",
+    "code_url": "",
+    "code_status": "作者称将发布；暂未发现公开仓库",
+    "collected_at": "2026-12-02T08:00:00.000Z",
+    "summary": "通过 tool-family invocation、VLA 进度头与阈值触发重规划建立双向 Agent–VLA 接口，并用 TAPT 训练 VLA 忠实执行有界子任务。",
+    "versions": [
+      {
+        "version": "v2",
+        "date": "2026-10-12",
+        "change": "v2 · 2026-10-12 修订版。以下按当前 v2 摘要及可核实正文整理；arXiv 未提供逐项 changelog，不推测 v1→v2 的具体修改。",
+        "analysis_markdown": "## 原有分类\n\nAgent–VLA Interface / Tool-Aligned Post-Training / Progress Feedback\n\n## 基础架构\n\nHigh-level VLM Agent + VLA Tool Family + Tool-Family Residual Adapters + Invocation Progress Head\n\n**作者：** Zixing Lei、Changxing Liu、Yichen Xiong、Minhao Xiong、Yuanzhuo Ding、Zhipeng Zhang、Weixin Li、Siheng Chen。\n\n**机构：** 上海交通大学、中关村学院、北京航空航天大学。\n\n[arXiv v2 原文](https://arxiv.org/abs/2605.13119v2) · [论文 PDF](https://arxiv.org/pdf/2605.13119v2)\n\n**一句话总结：** 让 VLM Agent 负责长时序任务规划和恢复，把 VLA 训练成可选择、可监控、能反馈局部进度的有界物理工具。\n\n## 研究动机\n\n普通 VLA 同时承担全局规划、长时序状态维护和局部物理操作，容易在复杂任务中出现阶段推进错误与恢复失败。直接把标准 VLA 包进 Agent 工具调用也不够：模型可能受训练场景先验影响，不能忠实执行 Agent 当前指定的局部动作；如果 Agent 持续观察和轮询，又会带来较高推理成本。\n\n## 贡献 1：VLA Tool-Family Interface\n\n将 VLA 组织成有界、可调用的工具族。Agent 发送调用消息：\n\n- **Tool family (g)：** 选择 grasp、open、place、rotate 等局部操作族。\n- **Scene-grounded instruction (z)：** 指定当前场景中的对象、关系和局部效果。\n\n工具在限定执行窗口内输出动作，并在执行过程中返回局部进度信号。该进度只表示当前 invocation 的完成程度，不等于整个 episode 的成功率。\n\n## 贡献 2：Tool-Aligned Post-Training（TAPT）\n\n把训练数据单位改成 Agent 实际调用的 bounded invocation：\n\n1. 将完整示范切分为局部动作窗口。\n2. 为每个窗口标注工具族、场景指令和进度目标。\n3. 在共享 VLA backbone 上，为不同工具族配置 residual/LoRA adapters。\n4. 训练 progress head，使 VLA 同时学习执行调用和返回进度。\n5. IL 与 RL 都围绕局部调用及其完成条件进行训练。\n\n工具族标签不仅是额外文本 token，而是会路由到对应的 residual adapter。\n\n## 贡献 3：事件触发的双向 Agent–VLA 协作\n\n工具侧连续返回进度 (p_t)。阈值监控根据进度是否推进、停滞或达到完成条件，决定继续执行、进入下一工具或唤起 Agent 重新规划。由此减少 Agent 对每个低层动作的持续轮询。\n\n## Pipeline\n\n全局任务与视觉观测 → VLM Agent 分解任务 → 发送 (g, z) → 对应 VLA tool 在 bounded horizon 内执行 → progress head 返回局部进度 → threshold monitor 判断 continue / advance / replan → Agent 更新任务状态并发出下一调用。\n\n## Action Interface\n\n**Agent → VLA：** 工具族标签 (g) + 场景绑定的局部指令 (z)。\n\n**VLA → Agent：** 局部 progress signal (p_t ∈ [0,1])，以及当前 invocation 的完成/停滞信息。\n\n这是一种双向接口，不是仅把自然语言 prompt 传给 VLA。VLA 需要经过 TAPT 训练才能较可靠地使用该接口。\n\n## 实验与评测\n\n### 长时任务成功率\n\n| Backbone | Benchmark | Standalone SFT | TAPT + Tool Interface | 增益 |\n|---|---|---:|---:|---:|\n| π₀.₅ | LIBERO-Long | 92.4% | 97.2% | +4.8 pp |\n| π₀.₅ | RoboTwin | 39.4% | 62.5% | +23.1 pp |\n| OpenVLA-OFT | RoboTwin | 16.9% | 52.4% | +35.5 pp |\n| OpenVLA-OFT | LIBERO-Long | 92.0% | 95.6% | +3.6 pp |\n\n标准 SFT VLA 直接放进 planner loop 并不一定更好。例如 π₀.₅ 在 LIBERO-Long 上从 92.4% 降到 80.4%。收益来自 invocation-aligned training 与工具接口的组合，而不只是增加一个 Agent。\n\n### 调用忠实度\n\nLIBERO-CF-Long 上，π₀.₅ 的 Faithful Rate 从 24.8% 提升至 54.8%，Non-biased Rate 从 39.6% 提升至 54.6%。后者衡量模型是否避免继续执行原训练任务中的偏置动作。\n\n### 真实机器人\n\nFranka Research 3 三项桌面任务，宏平均成功率由 10/60（16.7%）提升至 35/60（58.3%）。对照使用相同示范数据和训练计算预算。\n\n## 局限\n\n- 需要重新训练或微调 VLA，不是对任意冻结 VLA 即插即用。\n- 工具族需要预先设计，不能自动覆盖所有新动作。\n- Progress head 的监督和阈值决定触发质量；局部进度不等于任务完成。\n- LIBERO-CF-Long 上 π₀.₅ Faithful Rate 仍为 54.8%，调用忠实度仍有明显提升空间。\n- 真实机器人实验集中在单一 Franka 平台和三项桌面任务。\n\n## 代码\n\n论文声明代码将发布；截至本次整理，未核实到公开的官方训练与评测实现。\n\n## 原表发表信息\n\narXiv 2605.13119：v1 首次提交 2026-05-13；当前记录 v2，修订日期 2026-10-12。arXiv 未提供逐项版本 changelog，因此不推测 v1→v2 的具体改动。"
+      }
+    ]
+  },
+  {
+    "id": "2611.26341",
+    "title": "Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon Robot Manipulation",
+    "authors": "Zilang Cen、Chao Tang、Fangcheng Liu、Weishi Mi、Wei Hao、JiaYu Xu、Dehao Huang、Yehui Tang、Xiaohui Cui、Tingguang Li、Xiaoyuan Zhang。",
+    "institutions": "",
+    "priority": "B",
+    "category": "Event-triggered Reasoning / Task-state Monitoring / Coordinated Recovery",
+    "benchmarks": [
+      "RMBench",
+      "SO-ARM101 real-world tasks"
+    ],
+    "first_published": "2026-11-19",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.26341",
+    "code_url": "",
+    "code_status": "未发现公开代码仓库",
+    "collected_at": "2026-12-02T08:00:00.000Z",
+    "summary": "在线任务状态监控器结合时序视觉与有序交互记忆，按进度异常、阶段转换和关键接触事件唤起 Agent，同时协调执行修复与计划修订。",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "2026-11-19",
+        "change": "v1 · 2026-11-19 首次提交。",
+        "analysis_markdown": "## 原有分类\n\nEvent-triggered Reasoning / Task-state Monitoring / Coordinated Recovery\n\n## 基础架构\n\nLow-level FastWAM Policy + Online Task-state Monitor + High-level Reasoning Agent + Ordered Interaction Memory\n\n**作者：** Zilang Cen、Chao Tang、Fangcheng Liu、Weishi Mi、Wei Hao、JiaYu Xu、Dehao Huang、Yehui Tang、Xiaohui Cui、Tingguang Li、Xiaoyuan Zhang。\n\n[arXiv v1 原文](https://arxiv.org/abs/2611.26341v1)\n\n**一句话总结：** 让在线任务状态监控器决定何时需要唤起 Agent，并由 Agent 联合判断应该修复当前执行、修订下一子任务，还是同时处理两者。\n\n## 研究动机\n\n长时序任务需要低层 policy 持续执行，也需要 Agent 处理失败和阶段规划。但每一步都调用 Agent 会产生大量 token 和推理延迟；仅靠 policy 又可能重复失败抓取、错误判断子任务完成，或提前推进到不合适的下一阶段。\n\n因此 RoC 关注两个问题：何时需要 Agent review？触发后应该修复当前动作，还是修订计划？\n\n## 贡献 1：Online Task-state Monitor\n\nMonitor 输入包括任务指令、当前子任务、有序 interaction memory 和阶段采样的视觉历史，输出：\n\n- 当前子任务的进度估计 (p_t)。\n- 请求阶段转换的概率 (s_t)。\n- 候选下一子任务或任务终止提议。\n\nMonitor 从 Robometer 初始化，并在 RMBench 九项任务上训练。进度 head 预测十个离散进度等级；transition head 预测是否需要检查阶段转换；只有超过阈值时才生成下一子任务。\n\n## 贡献 2：Event-triggered Agent Intervention\n\n三类事件触发 Agent review：\n\n1. **Progress anomaly：** 进度明显下降、反复振荡或停滞。\n2. **Transition request：** Monitor 请求检查下一子任务或任务是否结束。\n3. **Critical contact event：** 抓取闭合或放置释放前，检查物体身份、相对几何和交互前提。\n\nAgent 的执行修复方式包括缩短当前 Action Chunk 前缀、局部调整末端执行器位姿/夹爪命令、直接接管当前子任务。计划修订包括拒绝过早的阶段转换，或替换错误的后继子任务。\n\n## 贡献 3：Verified Interaction Memory\n\nAgent 检查实际观测和已执行动作，确认子任务完成后才写入 outcome description，并提交阶段转换。若下一子任务被拒绝，系统重新规划但不重复已经完成的交互。Agent 接管期间暂停 policy 命令；恢复 policy 前丢弃过期动作，并基于新观测生成新的 Action Chunk。\n\n## Pipeline\n\nTask instruction + initial observation → Monitor proposes initial subtask → Agent confirms → Low-level policy generates Action Chunk → Monitor evaluates progress / transition / contact triggers → execute prefix or hold affected actions → event triggers Agent review → execution repair and/or plan revision → verify outcome → update ordered memory → approve next subtask → fresh policy chunk.\n\n## Action Interface\n\n- **Monitor → Agent：** progress estimate、transition request、candidate successor subtask。\n- **Policy → Runtime：** 32-step Action Chunk。\n- **Agent → Runtime：** approve 1–32 step execution prefix、1–5 step local correction、subtask takeover、transition accept/reject/revise。\n- **Runtime → Policy：** Agent 接管后丢弃 stale actions，恢复时用 fresh observation 重新生成 Chunk。\n\nMonitor 推理吞吐约 2.77 Hz（包含子任务生成）；不生成子任务时 7.10 Hz，生成时 0.53 Hz。\n\n## 实验与评测\n\n### RMBench：Agent-based 对照\n\n| 方法 | SR (%) | Tokens（×10⁴ / episode） |\n|---|---:|---:|\n| Direct Control | 71.9 | 1845.1 |\n| GPT-as-Policy | 75.6 | 830.3 |\n| RoC | 99.6 | 288.3 |\n\n相对 GPT-as-Policy，RoC 提升 24.0 pp，平均 token 减少 65.3%。Agent 调用次数为 RoC 46、GPT-as-Policy 84、Direct Control 209。\n\n### RMBench：Policy-based 对照\n\nRoC 达到 98.1%，高于最强 policy-based baseline MemoryWAM 的 83.0%（+15.1 pp）。两组比较使用不同试验次数：Agent-based 每任务 30 次，policy-based 每任务 100 次，不应混为同一对照表。\n\n### 消融\n\n| 方法 | Overall SR (%) |\n|---|---:|\n| Policy Only | 5.9 |\n| Policy + History | 14.7 |\n| Policy + History + Monitor | 63.7 |\n| RoC Full | 98.1 |\n\nMonitor 显著改善阶段识别，但单独的进度监控仍不能充分修复执行失败或错误的子任务转换；完整 Agent intervention 才进一步提升。\n\n### 真实机器人\n\nSO-ARM101 三项任务，每项 10 次独立试验：\n\n| 任务 | RoC SR |\n|---|---:|\n| Drawer Sorting | 70% |\n| Cover and Reveal | 80% |\n| Tabletop Cleanup | 70% |\n| Overall | 73.3% |\n\nMonitor-only 总体 56.7%，Policy-only 30.0%。\n\n## 局限\n\n- Monitor 在 RMBench 九任务上训练，跨任务泛化仍需单独验证。\n- 模拟低层 policy 为 FastWAM；Agent-based 基线与 RoC 使用不同版本的推理模型，比较并非完全同模型。\n- 真机实验规模较小，仅 SO-ARM101 三项任务、每项十次。\n- 困难抓取仍可能无法通过视觉证据转化为有效的 Agent 修正。\n\n## 代码\n\n截至本次整理未核实到公开的官方代码仓库。\n\n## 原表发表信息\n\narXiv 2611.26341，v1 首次提交 2026-11-19。"
+      }
+    ]
+  },
+  {
+    "id": "2611.27182",
+    "title": "Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance",
+    "authors": "Sunli Chen、Yun Zong、Qinhong Zhou、Xiaowen Qiu、Jiaben Chen、Zeyuan Yang、Chuang Gan。",
+    "institutions": "",
+    "priority": "B",
+    "category": "Runtime Interrupt / Event-driven Harness / Human-Robot Safety",
+    "benchmarks": [
+      "RoboHD (168 scenes / 42 RoboCasa365 tasks)",
+      "real-robot mug and towel hanging"
+    ],
+    "first_published": "2026-11-20",
+    "latest_version": "v2",
+    "url": "https://arxiv.org/abs/2611.27182",
+    "code_url": "",
+    "code_status": "未发现公开代码仓库",
+    "collected_at": "2026-12-02T08:00:00.000Z",
+    "summary": "Agent 为每次 policy 调用编写可重写的 stateful Python tripwire，运行中监测人类扰动并中断 VLA/WAM，把控制权及时交还 Agent。",
+    "versions": [
+      {
+        "version": "v2",
+        "date": "2026-11-23",
+        "change": "v2 · 2026-11-23 修订版。按当前论文正文与摘要整理；未找到作者逐项 changelog，不臆测 v1→v2 的具体修改。",
+        "analysis_markdown": "## 原有分类\n\nRuntime Interrupt / Event-driven Harness / Human-Robot Safety\n\n## 基础架构\n\nFrozen VLA/WAM + Vision-Language Agent + Agent-written Stateful Python Tripwire + Compact VLM / RGB-D Runtime Checks\n\n**作者：** Sunli Chen、Yun Zong、Qinhong Zhou、Xiaowen Qiu、Jiaben Chen、Zeyuan Yang、Chuang Gan。\n\n[arXiv v2 原文](https://arxiv.org/abs/2611.27182v2)\n\n**一句话总结：** Agent 为每次机器人策略调用编写一个并行运行、可动态改写的中断程序，使其在 VLA 执行期间也能及时发现环境变化并把控制权交还 Agent。\n\n## 研究动机\n\n传统 Harness 通常是 turn-based：Agent 发起 VLA/WAM 调用，等待工具完成后才重新观察和推理。调用期间如果有人进入机械臂路径、目标物体被移动或场景状态改变，原先的动作计划可能已经不再适用。频繁缩短 policy call 又会增加高层 Agent 的推理成本。\n\n## 贡献 1：Agent-programmed Tripwire\n\n每次工具调用同时附带一个 stateful Python tripwire：\n\n[\n(m_{t+1},z_t)=w(o_t,m_t)\n]\n\n其中 (o_t) 包含 RGB-D 图像、机器人状态、当前执行调用及计时信息；(m_t) 保存前几次检测的距离、观测和计数器；(z_t) 为 false 或具体中断原因。\n\nTripwire 可以选择相机、调用 compact VLM 查询人员位置或物体状态，并结合深度、运动趋势、计时器和逻辑规则决定是否中断。\n\n## 贡献 2：异步中断与动态重写\n\n- Tripwire 返回 false：当前 policy / motion / wait call 继续执行。\n- Tripwire 触发：Harness 立即停止当前调用并保持机器人静止，不等待 Agent 推理结束。\n- Agent 获得中断原因、tripwire memory 和当前图像，可决定恢复 VLA、移动机器人、等待人员离开或恢复被移动物体。\n- Agent 为下一次调用保留或重写 tripwire，使监控条件适应新的决策。\n\n底层 VLA/WAM 不需要微调，TRIP 是 training-free 的 Harness 机制。\n\n## 贡献 3：RoboHD 人类扰动基准\n\nRoboHD 从 RoboCasa365 选取 42 个组合任务，每个任务构造四种扰动场景，共 168 scenes：\n\n- Spatial：人阻挡导航路径。\n- Object-state：人移动目标物体或容器。\n- Task-state：人改变柜门、炉灶等设施状态。\n- Perceptual：人进入视野但不改变任务对象，机器人仍需保持安全距离。\n\nEpisode 成功要求完成任务且全程没有人机接触。\n\n## Pipeline\n\nAgent 选择 policy/direct-action call 并编写 tripwire → Tripwire 与 policy 并行运行 → 读取 RGB-D / robot state，必要时查询 compact VLM → 未触发则继续 → 触发时 StopAndHold 并返回原因 → Agent 重新评估 → 更新 tripwire → resume / reposition / wait / recover。\n\n## Action Interface\n\n**Agent → Harness：** policy 调用或直接动作 + Python tripwire。\n\n**Tripwire → Harness：** false（继续）或文本 firing reason（中断）。\n\n**Harness → Agent：** 中断原因、有限历史 memory 和当前图像。\n\n**Agent → Harness：** 下一条 policy/direct-action call 与更新后的 tripwire。\n\nTripwire 可在 Action Chunk 中途触发，不必等待 VLA 自然返回。\n\n## 实验与评测\n\n### RoboHD\n\n在最强 Xiaomi-Robotics-1 上：\n\n| 指标 | Turn-based Harness | TRIP |\n|---|---:|---:|\n| Safety | 61.3% | 81.3% |\n| Task success with person | 31.0% | 38.7% |\n| Task success without person | 73.8% | 73.2% |\n| Agent invocations / robot minute | 30.3 | 19.4 |\n\nSafety 衡量在可完成任务的场景中避免人机接触的比例，不等同于任务成功率。\n\n### 真实机器人\n\nπ₀.₅ + GPT-6.1 Sol，mug hanging 和 towel hanging 两项任务；在 block 与 move-target 两种扰动条件下共 40 次试验：\n\n| 方法 | 成功次数 / 40 |\n|---|---:|\n| Policy only | 1 |\n| Turn-based Agentic Harness | 5 |\n| TRIP | 25 |\n\n无扰动条件下，各方法表现接近。真实机器人 tripwire check 平均 0.24 秒，Agent turn 平均 4.3 秒。\n\n## 局限\n\n- RoboHD 的人类是模拟 avatar，不是真实人类；模拟推理期间物理暂停。\n- 真机只覆盖挂杯子、挂毛巾两项任务，样本规模有限。\n- Tripwire 质量依赖 Agent 生成的监控代码、VLM 识别和阈值选择。\n- 该方法解决运行时中断，不自动保证中断后的恢复计划正确。\n\n## 代码\n\n截至本次整理未核实到公开的官方代码仓库。\n\n## 原表发表信息\n\narXiv 2611.27182：v1 首次提交 2026-11-20；当前记录 v2，修订日期 2026-11-23。未找到作者逐项 changelog，不推测版本间具体改动。"
+      }
+    ]
+  },
+  {
+    "id": "2611.30101",
+    "title": "Agent on Guard: Self-Improving Runtime Intervention for Robust Robotic Manipulation",
+    "authors": "Gengming Cui、Mingfei Han、Jiawei Zhang、Mozheng Liao、Yunkai Guo、Minghao Jin、Tingwen Du、Salman Khan、Xiaojun Chang、Zhihui Li。",
+    "institutions": "中国科学技术大学、LeapWing AI、MBZUAI、中国科学院自动化研究所。",
+    "priority": "B",
+    "category": "Runtime Intervention / Harness RSI / Recovery Scheduling",
+    "benchmarks": [
+      "RoboDojo-Sim",
+      "RoboCasa365"
+    ],
+    "first_published": "2026-11-23",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.30101",
+    "code_url": "",
+    "code_status": "未发现公开代码仓库",
+    "collected_at": "2026-12-02T08:00:00.000Z",
+    "summary": "通过物理时钟感知的外层调度器与三个内层 RSI 回路，联合改进干预时机、恢复程序和 policy handoff。",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "2026-11-23",
+        "change": "v1 · 2026-11-23 首次提交（Technical Report）。",
+        "analysis_markdown": "## 原有分类\n\nRuntime Intervention / Harness RSI / Recovery Scheduling / Physical-time-aware Control\n\n## 基础架构\n\nFrozen Robot Foundation Policy + Programming Agent + Physical-clock-aware Outer Planner + Three Coupled Inner RSI Loops\n\n**作者：** Gengming Cui、Mingfei Han、Jiawei Zhang、Mozheng Liao、Yunkai Guo、Minghao Jin、Tingwen Du、Salman Khan、Xiaojun Chang、Zhihui Li。\n\n**机构：** 中国科学技术大学、LeapWing AI、MBZUAI、中国科学院自动化研究所。\n\n[arXiv v1 原文](https://arxiv.org/abs/2611.30101v1)\n\n**一句话总结：** AoG 将干预时机、恢复程序和 policy handoff 联合进化，并显式考虑 Agent 推理期间仍在流逝的物理时间。\n\n## 研究动机\n\nFrozen policy 可以执行已有技能，programming agent 可以理解失败并编写恢复程序，但物理世界不会等待 Agent 推理。某个恢复方案可能在观察时可行，在 Agent 返回时已经过时；局部修复成功也不代表后续 policy 能够继续完成任务。\n\nAoG 因此不只问“怎么修复”，还问“何时接管”以及“何时可以把控制权交回 policy”。\n\n## 贡献 1：Physical-clock-aware Outer Planner\n\n外层 planner 根据物理状态、观测新鲜度、剩余 recovery window、推理耗时、恢复耗时和后续执行预算决定继续 policy、检查状态还是接管恢复。\n\nPolicy 在 Agent 观察和推理期间继续执行。Host 使用公开 robot state 与图像区域/形状匹配信号检查已确认的 policy action；takeover 时清空排队动作，handoff 后让 policy 从新观测生成 fresh actions。\n\n## 贡献 2：三个耦合的内层 RSI Loop\n\n| 内层回路 | 改进对象 |\n|---|---|\n| Intervention | 何时中断、何时继续观察、何时主动接管 |\n| Recovery | 恢复程序、局部物理目标与执行检查 |\n| Resumption / Handoff | 恢复到什么状态才允许 policy 继续 |\n\nRecovery 一次处理一个物理瓶颈，先声明预期物体变化，再执行短动作并检查效果。Handoff 前检查下一 policy subgoal 的物理前提；handoff 后继续检查 policy 是否推进、失败是否复发。\n\n## 贡献 3：利用完整轨迹评估恢复是否真正有用\n\n系统不把局部 correction 成功直接视为恢复成功。它还观察 handoff 后的 policy progress、失败是否复发、最终任务结果和资源消耗，并在 RSI 轮次中共同修订 planner guidance、intervention rules、recovery programs 和 handoff conditions。\n\n## Pipeline\n\nFrozen policy 执行并持续观测 → 外层 planner 按物理时间决定继续/检查/接管 → Agent 运行恢复程序并检查预期状态变化 → 验证下一 policy subgoal 的 handoff 条件 → 清除旧动作并让 policy 从新观测恢复 → 检查后续进展和失败复发 → 用完整 trajectory 更新外层 planner 与三个内层回路。\n\n## Action Interface\n\n- **Policy → Runtime：** 连续 policy action / action block。\n- **Host → Planner：** 公开 robot state、图像区域/形状匹配信号和 action execution evidence。\n- **Agent → Robot：** persistent Python session 中的短恢复程序与预期物体变化。\n- **Handoff：** 验证下一 policy subgoal 的物理前提；清空 queued policy actions，再从 fresh observation 恢复 policy。\n\n## 实验与评测\n\n### RoboDojo-Sim\n\n42 个双臂任务，五类能力：Generalization、Precision、Long-Horizon、Memory、Open。完整评测每任务 50 episodes；另有 210-episode development evaluation。\n\n| 方法 | SR (%) | Score |\n|---|---:|---:|\n| π₀.₅ | 6.93 | 11.44 |\n| GPT-6 Astra | 22.48 | 28.97 |\n| PhysicalRSI 1.0 | 31.38 | 36.27 |\n| EmbodiedEvo | 38.95 | 45.08 |\n| WorldScape-R²SI | 39.35 | 46.58 |\n| AoG | 50.57 | 57.26 |\n\nAoG 相对最强对照提升 11.22 pp SR 和 10.68 Score。\n\n### 在线部署成本（Development Evaluation）\n\n| 方法 | SR (%) | Tokens / episode | Time / episode |\n|---|---:|---:|---:|\n| GPT-6 Astra | 22.50 | 8.096M | 103.0 min |\n| AoG | 54.17 | 1.204M | 20.2 min |\n\n这组数据来自 development evaluation，且不包含 RSI 训练成本；不要与完整评测的 50.57% SR 混为同一数字。\n\n### RSI 消融\n\n五轮 RSI 后 development SR 从 24.50% 提升至 54.17%。No RSI 24.50%，Recovery-only 31.83%，Inner loops 46.83%，Full AoG 54.17%。去掉 intervention 或 resumption 都会明显退化；只用局部反馈也低于完整轨迹反馈。\n\n### RoboCasa365 与真实机器人\n\nRoboCasa365 使用冻结 Xiaomi-Robotics-1，GPT-6 Astra 配置 Overall 69.6%，GPT-6.1 Sol 配置 Overall 63.7%。\n\n真实机器人使用双臂 AgileX PiPER、三路 RGB-D。π₀.₅ 以每任务 20 个示范微调后冻结，Harness 经过四轮 RSI，再进行每任务 20 次独立测试：\n\n| 任务 | AoG 成功率 |\n|---|---:|\n| Pen-holder filling | 65% |\n| Gear insertion | 60% |\n| Clothes folding | 85% |\n\n## 局限\n\n- 论文为 Technical Report，公开的可复现代码和评测脚本尚未核实。\n- 真实机器人仅三项双臂任务；基础 π₀.₅ 经过真机示范微调后冻结。\n- Online latency/token 数据来自 development evaluation，且不含 RSI 训练成本。\n- 物理时钟、handoff 与恢复能力的效果依赖可靠的公开状态/图像检查信号。\n\n## 代码\n\n截至本次整理未发现公开的官方代码、训练或评测仓库。\n\n## 原表发表信息\n\narXiv 2611.30101，v1 首次提交 2026-11-23；论文标注为 Technical Report。"
+      }
+    ]
+  },
+  {
+    "id": "2611.32238",
+    "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+    "authors": "Kaipeng Fang、Yuhao Wang、Ji Zhang、Yunsong Zhou、Jingkuan Song、Lianli Gao。",
+    "institutions": "University of Electronic Science and Technology of China、Shanghai AI Laboratory、Tongji University、Shanghai Innovation Institute。",
+    "priority": "B",
+    "category": "Agent–Policy Handoff / Boundary-aware VLA Training / Policy Self-Improvement",
+    "benchmarks": [
+      "RoboTwin 2.0 (C2R)",
+      "RoboDojo"
+    ],
+    "first_published": "2026-11-24",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.32238",
+    "code_url": "",
+    "code_status": "项目页标注 Code soon；暂未公开",
+    "collected_at": "2026-12-02T08:00:00.000Z",
+    "summary": "通过接触段多起点训练显式塑造 policy handoff boundary，再利用成功系统轨迹扩展边界，使 Agent 更早、更可靠地交接给 VLA。",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "2026-11-24",
+        "change": "v1 · 2026-11-24 首次提交。",
+        "analysis_markdown": "## 原有分类\n\nAgent–Policy Handoff / Boundary-aware VLA Training / Policy Self-Improvement\n\n## 基础架构\n\nMultimodal Agent + Contact-segment Visuomotor Policy + Explicit Handoff Protocol + Successful-rollout Policy Refinement\n\n**作者：** Kaipeng Fang、Yuhao Wang、Ji Zhang、Yunsong Zhou、Jingkuan Song、Lianli Gao。\n\n**机构：** University of Electronic Science and Technology of China、Shanghai Artificial Intelligence Laboratory、Tongji University、Shanghai Innovation Institute。\n\n[arXiv v1 原文](https://arxiv.org/abs/2611.32238v1) · [项目主页](https://kaipengfang.github.io/bapl-agentic-manip/)\n\n**一句话总结：** 通过接触段多起始位姿训练显式塑造 policy 的 handoff boundary，再用成功的系统 rollout 扩大该边界，使 Agent 能更早、更可靠地交接给 VLA。\n\n## 研究动机\n\nAgent 具有较强的任务理解、场景泛化和长程规划能力，visuomotor policy 擅长精细接触操作，但两者交接时常失败。Policy 只在有限的起始状态分布内可靠；Agent 若在训练分布之外调用它，policy 可能无法完成接触操作。Whole-task policy 的 handoff boundary 往往狭窄且难以用简单规则描述。\n\n## 贡献 1：Boundary-Explicit Training\n\n从多样化起始位姿的 contact segments 微调 visuomotor policy，使其能在更宽的初态范围内可靠完成局部接触操作。训练得到的可靠起始区域形成可描述的 handoff boundary，并通过简洁协议告知 Agent 何时可以交接。\n\n## 贡献 2：Boundary-Expanding Self-Improvement\n\n从完整 Agent–policy 系统的成功 rollout 中筛选数据，继续训练 policy，使它能够从更早的任务阶段接管。随着 handoff boundary 向前扩展，Agent 可以减少 staging 和高层语言模型调用。\n\n## 贡献 3：联合验证 Policy 与 Handoff Protocol\n\n作者分别消融改进 policy 和 handoff protocol，说明收益不是单纯来自更强的 VLA：两者分别改善 policy 的接管能力和 Agent 的交接判断，组合效果最好。\n\n## Pipeline\n\nAgent 识别目标并执行 approach/staging → 检查显式 handoff condition → contact-trained policy 接管局部接触操作 → 验证操作结果 → 收集成功的系统 rollout → 筛选 contact segments → 扩展 policy 训练起始状态 → 更新 handoff boundary。\n\n## Action Interface\n\n**Agent → Policy：** 满足 handoff protocol 的机器人当前状态与局部子任务。\n\n**Policy → Agent：** 有界接触操作执行结果与可验证状态变化。\n\n关键不是增加一种新的语言 prompt，而是通过训练让 policy 的可靠起始状态区域更宽、更容易被 Agent 描述。\n\n## 实验与评测\n\n### RoboTwin 2.0\n\n50 tasks，主结果采用 randomized C2R setting：\n\n| 方法 | C2C (%) | C2R (%) |\n|---|---:|---:|\n| HarnessVLA | 96.0 | 72.0 |\n| Ours | 95.6 | 98.4 |\n\nC2R 提升 26.4 pp。论文报告的主表中每个任务 10 episodes。\n\n### RoboDojo\n\n| 方法 | Generalization | Memory | Open | Average |\n|---|---:|---:|---:|---:|\n| HarnessVLA | 41.7 | 36.7 | 42.5 | 40.8 |\n| Ours | 62.5 | 80.0 | 71.3 | 69.2 |\n\n平均提升 28.4 pp。\n\n### Handoff 与 Policy 消融\n\n30-task RoboTwin C2R subset：\n\n| 配置 | SR (%) |\n|---|---:|\n| HarnessVLA | 72.0 |\n| + Handoff Protocol | 86.0 |\n| + Boundary-trained Policy | 93.0 |\n| 两者结合 | 98.4 |\n\n在 147 个 contact subtasks 上，policy 从新姿态开始、并在 randomized scene 中执行，成功率仍为 83.7%。首次 handoff 中 91.1% 距离 policy 训练轨迹不超过 40 mm。\n\n### Self-improvement 效率\n\n50-task Easy/Hard 设置下，成功率基本保持，同时 API cost 分别下降 44.8%/37.7%，episode time 分别下降 42.0%/32.9%。\n\n## 局限\n\n- 需要对 visuomotor policy 进行训练，不是冻结 VLA 的纯外部 Harness。\n- Handoff boundary 依赖训练数据覆盖；未覆盖的初态仍可能导致失败。\n- 主要证据来自 RoboTwin 2.0 和 RoboDojo 仿真，尚无完整真机成功率验证。\n- 结果依赖 Agent 模型和 reasoning effort；项目页显示 Claude Opus 5.5 high 明显优于部分低成本配置。\n- 代码目前标注 Code soon，无法独立复现完整训练与评测。\n\n## 代码\n\n项目主页标注 Code soon；截至本次整理未核实到公开的完整实现。\n\n## 原表发表信息\n\narXiv 2611.32238，v1 首次提交 2026-11-24。"
+      }
+    ]
+  },
+  {
+    "id": "2607.18060",
+    "title": "RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning",
+    "authors": "Jinbang Huang、Yuanzhao Hu、Zhiyuan Li、Ran Qi、Yixin Xiao、Zhanguang Zhang、Mark Coates、Tongtong Cao、Yingxue Zhang。",
+    "institutions": "Huawei Noah's Ark Lab、University of British Columbia、University of Toronto、McGill University、2012 Labs。",
+    "priority": "B",
+    "category": "Heterogeneous Policy Orchestration / Capability-aware Routing / Execution Memory",
+    "benchmarks": [
+      "LIBERO",
+      "LIBERO-LoHo",
+      "LIBERO-Plus",
+      "3 public benchmarks",
+      "500 customized tasks",
+      "135 real-robot experiments"
+    ],
+    "first_published": "2026-07-20",
+    "latest_version": "v3",
+    "url": "https://arxiv.org/abs/2607.18060v3",
+    "code_url": "https://github.com/markli1hoshipu/RoboHarness",
+    "code_status": "公开 GitHub 仓库；README 明确说明仅含项目网站、页面生成器和演示媒体，不含核心 policy、训练或评测代码",
+    "collected_at": "2026-12-02T08:00:00.000Z",
+    "summary": "把 VLA、RL、TAMP 等异构控制器封装为 Agentic Skills，以多模态执行记忆感知能力边界并路由策略，Memory Bridge 缓解策略交接分布偏移。",
+    "versions": [
+      {
+        "version": "v3",
+        "date": "2026-09-29",
+        "change": "v3 · 2026-09-29 当前修订版。版本号与日期由项目主页、GitHub README 和 v3 引用记录交叉核实；未发现作者逐项 changelog。",
+        "analysis_markdown": "## 原有分类\n\nHeterogeneous Policy Orchestration / Capability-aware Routing / Execution Memory / Policy Handoff\n\n## 基础架构\n\nCoding Agent Planner/Router + Heterogeneous Agentic Skills（VLA / RL / TAMP）+ Understanding / Memory / Evolution Skills + Multimodal Execution Memory + Memory Bridge\n\n**作者：** Jinbang Huang、Zhiyuan Li、Yuanzhao Hu、Ran Qi、Yixin Xiao、Zhanguang Zhang、Mark Coates、Tongtong Cao、Yingxue Zhang。\n\n**机构：** Huawei Noah's Ark Lab、University of British Columbia、University of Toronto、McGill University、Department of Foundation Model, 2012 Labs。\n\n[arXiv v3 原文](https://arxiv.org/abs/2607.18060v3) · [项目主页](https://www.robo-harness.com/) · [GitHub 仓库](https://github.com/markli1hoshipu/RoboHarness)\n\n**一句话总结：** 不再寻找一个包办所有任务的最强策略，而是让 coding agent 根据能力边界路由异构策略，并通过 Memory Bridge 把机器人状态带到下一策略可靠接管的区域。\n\n## 研究动机\n\n长时序任务涉及语义理解、接触操作、精确几何规划和多阶段执行，单一 policy 很难覆盖所有能力。异构策略可以互补，但它们各自的适用状态分布并不相同：一个 policy 完成子任务后留下的状态，未必是下一个 policy 熟悉的状态。直接串联策略会在 handoff 处发生分布偏移和执行失败。\n\n## 贡献 1：Heterogeneous Policies as Agentic Skills\n\n把独立开发的 VLA、RL policy、TAMP 等控制系统封装为可调用 skills。Coding agent 负责理解任务、分解子任务、根据当前条件选择策略，并根据执行证据重新路由。\n\nUnderstanding、Memory、Evolution 三类辅助 skills 为场景理解、能力边界估计和路由策略更新提供结构化支持。该框架不要求所有底层 policy 联合训练。\n\n## 贡献 2：Multimodal Execution Memory\n\n系统保存不同 policy 的多模态执行轨迹和在线证据，用来估计每种策略的 capability boundary。路由不只根据任务名称固定选择某个 skill，而是结合当前状态、历史执行表现和策略适用范围动态决定。\n\n## 贡献 3：Memory Bridge\n\nMemory Bridge 专门处理异构策略切换时的状态分布不匹配：\n\n1. 检索下一 policy 的历史成功执行轨迹。\n2. 估计该 policy 的 in-distribution state region。\n3. 对候选目标状态综合考虑分布内置信度与运动代价。\n4. 生成 bridge trajectory，将机器人带到目标 policy 可靠接管的状态。\n5. 到达桥接状态后才切换控制权。\n\n因此它不是简单把上一策略的最终状态直接交给下一策略，而是显式规划一段 state-bridging motion。\n\n## Pipeline\n\nTask instruction + current observation → coding agent 分解任务 → 依据 policy capability boundary 路由 VLA/RL/TAMP skill → 执行并记录多模态 evidence → 检索下一 policy 的成功轨迹 → Memory Bridge 估计其接管状态分布并生成桥接轨迹 → 到达可靠 handoff state → 下一 policy 接管 → 更新 execution memory 与能力元数据。\n\n## Action Interface\n\n各底层 policy 作为独立 agentic skill 被调用。Agent 负责子任务分配和策略路由；Memory Bridge 在 policy 切换之间生成中间轨迹，确保下一策略从其熟悉的状态区域开始执行。\n\n底层 policy 不需要联合训练，也不要求修改其网络参数。\n\n## 实验与评测\n\n### LIBERO-LoHo：Zero-shot Long-horizon\n\n任务长度约为原始 LIBERO 的四倍，评估五个长任务。每个表格单元同时报告任务进度与完整任务成功率：\n\n| 方法 | 平均任务进度 | 完整成功率 |\n|---|---:|---:|\n| π₀.₅ | 55.3% | 6.4% |\n| LLM-guided π₀.₅ | 66.8% | 26.8% |\n| Logic-guided π₀.₅ | 73.2% | 48.4% |\n| H-WM-π₀.₅ | 84.9% | 64.8% |\n| RoboHarness | 97.5% | 95.2% |\n\n这里必须区分 progress 与 full success：单一 π₀.₅ 已有 55.3% 平均进度，但完整成功率只有 6.4%。\n\n### LIBERO 与 LIBERO-Plus\n\nRoboHarness 在原始 LIBERO 的平均结果为 98.7%；LIBERO-Plus 多种扰动下平均为 93.2%，高于 π₀.₅ 的 85.7% 和 OpenVLA-OFT 的 67.9%。扰动包括 Robot State、Language、Layout、Background、Sensor、Camera、Light 等。\n\n### 真实机器人\n\n论文摘要报告 135 次真实机器人实验。项目页展示异构策略协作：VLA 负责开柜、取出缺失积木，TAMP 负责精确结构搭建；当物体被隐藏、任务进度被破坏、位姿估计受扰或出现干扰物时，系统重新评估任务并进行策略路由和恢复。\n\n## 局限\n\n- Memory Bridge 依赖目标 policy 的历史成功轨迹；记忆覆盖不足时，状态分布估计和桥接目标可能不可靠。\n- 多模态记忆、路由和桥接增加了系统组件与数据管理复杂度。\n- 论文的公开结果包含不同 benchmark 与基线协议，不能把所有表格理解为完全同条件的重新运行。\n- **开源边界必须明确：** 官方 GitHub README 说明当前仓库仅包含项目网站、页面生成器和演示媒体，不包含 robot-policy implementation、training 或 evaluation code。因此目前不能仅凭该仓库复现论文核心实验。\n\n## 代码\n\n[GitHub 仓库](https://github.com/markli1hoshipu/RoboHarness) 已公开，但仅包含网站和演示资源；核心机器人策略编排、训练与评测实现未公开。\n\n## 原表发表信息\n\narXiv 2607.18060：v1 首次提交 2026-07-20；v2 2026-07-28；当前记录 v3，修订日期 2026-09-29。版本号与日期由项目主页、GitHub README 和 v3 引用记录交叉核实；未找到作者逐项 changelog。"
+      }
+    ]
   }
 ]
