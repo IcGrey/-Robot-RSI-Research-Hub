@@ -625,5 +625,86 @@
         "analysis_markdown": "## 原有分类\n\nHeterogeneous Policy Orchestration / Capability-aware Routing / Execution Memory / Policy Handoff\n\n## 基础架构\n\nCoding Agent Planner/Router + Heterogeneous Agentic Skills（VLA / RL / TAMP）+ Understanding / Memory / Evolution Skills + Multimodal Execution Memory + Memory Bridge\n\n**作者：** Jinbang Huang、Zhiyuan Li、Yuanzhao Hu、Ran Qi、Yixin Xiao、Zhanguang Zhang、Mark Coates、Tongtong Cao、Yingxue Zhang。\n\n**机构：** Huawei Noah's Ark Lab、University of British Columbia、University of Toronto、McGill University、Department of Foundation Model, 2012 Labs。\n\n[arXiv v3 原文](https://arxiv.org/abs/2607.18060v3) · [项目主页](https://www.robo-harness.com/) · [GitHub 仓库](https://github.com/markli1hoshipu/RoboHarness)\n\n**一句话总结：** 不再寻找一个包办所有任务的最强策略，而是让 coding agent 根据能力边界路由异构策略，并通过 Memory Bridge 把机器人状态带到下一策略可靠接管的区域。\n\n## 研究动机\n\n长时序任务涉及语义理解、接触操作、精确几何规划和多阶段执行，单一 policy 很难覆盖所有能力。异构策略可以互补，但它们各自的适用状态分布并不相同：一个 policy 完成子任务后留下的状态，未必是下一个 policy 熟悉的状态。直接串联策略会在 handoff 处发生分布偏移和执行失败。\n\n## 贡献 1：Heterogeneous Policies as Agentic Skills\n\n把独立开发的 VLA、RL policy、TAMP 等控制系统封装为可调用 skills。Coding agent 负责理解任务、分解子任务、根据当前条件选择策略，并根据执行证据重新路由。\n\nUnderstanding、Memory、Evolution 三类辅助 skills 为场景理解、能力边界估计和路由策略更新提供结构化支持。该框架不要求所有底层 policy 联合训练。\n\n## 贡献 2：Multimodal Execution Memory\n\n系统保存不同 policy 的多模态执行轨迹和在线证据，用来估计每种策略的 capability boundary。路由不只根据任务名称固定选择某个 skill，而是结合当前状态、历史执行表现和策略适用范围动态决定。\n\n## 贡献 3：Memory Bridge\n\nMemory Bridge 专门处理异构策略切换时的状态分布不匹配：\n\n1. 检索下一 policy 的历史成功执行轨迹。\n2. 估计该 policy 的 in-distribution state region。\n3. 对候选目标状态综合考虑分布内置信度与运动代价。\n4. 生成 bridge trajectory，将机器人带到目标 policy 可靠接管的状态。\n5. 到达桥接状态后才切换控制权。\n\n因此它不是简单把上一策略的最终状态直接交给下一策略，而是显式规划一段 state-bridging motion。\n\n## Pipeline\n\nTask instruction + current observation → coding agent 分解任务 → 依据 policy capability boundary 路由 VLA/RL/TAMP skill → 执行并记录多模态 evidence → 检索下一 policy 的成功轨迹 → Memory Bridge 估计其接管状态分布并生成桥接轨迹 → 到达可靠 handoff state → 下一 policy 接管 → 更新 execution memory 与能力元数据。\n\n## Action Interface\n\n各底层 policy 作为独立 agentic skill 被调用。Agent 负责子任务分配和策略路由；Memory Bridge 在 policy 切换之间生成中间轨迹，确保下一策略从其熟悉的状态区域开始执行。\n\n底层 policy 不需要联合训练，也不要求修改其网络参数。\n\n## 实验与评测\n\n### LIBERO-LoHo：Zero-shot Long-horizon\n\n任务长度约为原始 LIBERO 的四倍，评估五个长任务。每个表格单元同时报告任务进度与完整任务成功率：\n\n| 方法 | 平均任务进度 | 完整成功率 |\n|---|---:|---:|\n| π₀.₅ | 55.3% | 6.4% |\n| LLM-guided π₀.₅ | 66.8% | 26.8% |\n| Logic-guided π₀.₅ | 73.2% | 48.4% |\n| H-WM-π₀.₅ | 84.9% | 64.8% |\n| RoboHarness | 97.5% | 95.2% |\n\n这里必须区分 progress 与 full success：单一 π₀.₅ 已有 55.3% 平均进度，但完整成功率只有 6.4%。\n\n### LIBERO 与 LIBERO-Plus\n\nRoboHarness 在原始 LIBERO 的平均结果为 98.7%；LIBERO-Plus 多种扰动下平均为 93.2%，高于 π₀.₅ 的 85.7% 和 OpenVLA-OFT 的 67.9%。扰动包括 Robot State、Language、Layout、Background、Sensor、Camera、Light 等。\n\n### 真实机器人\n\n论文摘要报告 135 次真实机器人实验。项目页展示异构策略协作：VLA 负责开柜、取出缺失积木，TAMP 负责精确结构搭建；当物体被隐藏、任务进度被破坏、位姿估计受扰或出现干扰物时，系统重新评估任务并进行策略路由和恢复。\n\n## 局限\n\n- Memory Bridge 依赖目标 policy 的历史成功轨迹；记忆覆盖不足时，状态分布估计和桥接目标可能不可靠。\n- 多模态记忆、路由和桥接增加了系统组件与数据管理复杂度。\n- 论文的公开结果包含不同 benchmark 与基线协议，不能把所有表格理解为完全同条件的重新运行。\n- **开源边界必须明确：** 官方 GitHub README 说明当前仓库仅包含项目网站、页面生成器和演示媒体，不包含 robot-policy implementation、training 或 evaluation code。因此目前不能仅凭该仓库复现论文核心实验。\n\n## 代码\n\n[GitHub 仓库](https://github.com/markli1hoshipu/RoboHarness) 已公开，但仅包含网站和演示资源；核心机器人策略编排、训练与评测实现未公开。\n\n## 原表发表信息\n\narXiv 2607.18060：v1 首次提交 2026-07-20；v2 2026-07-28；当前记录 v3，修订日期 2026-09-29。版本号与日期由项目主页、GitHub README 和 v3 引用记录交叉核实；未找到作者逐项 changelog。"
       }
     ]
+  },
+  {
+    "id": "2612.06021",
+    "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+    "authors": "Yanjiang Guo、Haodong Yan、Zhide Zhong、Tun Ban、Xiang Ji、Chenxin Liu、Yichen Liu、Qingzhou Lu、Yibo Ma、Chengming Shi、Qingyuan Yang、Puzhen Yuan、Shunkai Zhou、Xiang Zhu、Haoang Li、Jianyu Chen",
+    "institutions": "RobotEra RUA Team",
+    "priority": "B",
+    "category": "Robot-use Agent / 3D 感知工具 / SFT 与在线 RL",
+    "benchmarks": [
+      "LIBERO",
+      "RoboLab",
+      "Franka FR3 真机"
+    ],
+    "first_published": "2026-12-03",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2612.06021",
+    "code_url": "https://github.com/roboterax/Fast-RUA",
+    "code_status": "已公开 Harness、SFT、在线 RL 和真机部署代码；仓库列出模型权重下载入口。",
+    "collected_at": "2026-12-06",
+    "summary": "用 3D 工具承担几何计算，再以精简专家轨迹和仿真奖励训练 Qwen，使模型能在一秒内生成工具调用。",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "2026-12-03",
+        "change": "首发版本。",
+        "analysis_markdown": "## 方法\nAgent 从当前观测和历史工具反馈生成下一组调用。专用感知工具负责定位与测量，Qwen 先学习精简专家推理，再通过 LIBERO 在线 GRPO 更新权重。\n\n## 实验与结果\nLIBERO 在线训练，RoboLab 零样本迁移；另以适配 FR3 的仿真训练配置做真机部署。\nLIBERO 的训练曲线在第 30 次 RL 更新达到 88.76%。RoboLab 配对零样本成功率由 SFT 的 42.1% 提升至 RL 后的 50.8%。\n\n## 与 Robot RSI 的关系\n训练反馈更新 Agent 权重；在留出的 RoboLab 上配对比较 SFT 与 SFT+RL。\n一秒以内指生成工具调用的延迟。真机使用专门的仿真任务适配。对 RSI 的参考价值在模型后训练和固定工具接口。"
+      }
+    ]
+  },
+  {
+    "id": "2611.16009",
+    "title": "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
+    "authors": "Zefan Wang、Yufan Dang、Xuanwei Shi、Mingqi Gao、Cheng Yin、SikYuen Tam、Hanyu Liu、Yasheng Wang、Yaxi Lu、Songyang Zhang、Xin Cong、Yuan Yao",
+    "institutions": "Tsinghua University、ModelBest、Huazhong University of Science and Technology、Peking University、Tencent",
+    "priority": "B",
+    "category": "Robot Harness / 受控消融 / 空间几何反馈",
+    "benchmarks": [
+      "RoboDojo-Sim（42 个任务，111 个 episodes）"
+    ],
+    "first_published": "2026-11-11",
+    "latest_version": "v1",
+    "url": "https://arxiv.org/abs/2611.16009",
+    "code_url": "https://github.com/ZefanW/JustRUA",
+    "code_status": "已公开最终 policy/JustRUA、运行说明及回放入口。",
+    "collected_at": "2026-12-06",
+    "summary": "在同一评测集逐项检验历史、动作接口、经验复用与场景几何；最终固定 Harness 将 RoboDojo Score 从 29.7 提高到 50.3。",
+    "versions": [
+      {
+        "version": "v1",
+        "date": "2026-11-11",
+        "change": "首发版本。",
+        "analysis_markdown": "## 方法\n从官方 L3 出发，保留完整 episode 历史，每次运动最多执行 20 个控制步；加入紧凑状态、RGB 预测深度和像素到三维坐标的代码求解，并移除决策次数上限。\n\n## 实验与结果\n论文的 RoboDojo 仿真评测子集含 111 个 episodes，覆盖全部 42 个任务。\n官方 L3 的 Score 为 29.7。保留完整历史并截短运动后为 38.0，最终为 50.3；最终 episode 成功率另报为 43.3%。\n\n## 与 Robot RSI 的关系\n作者用统一任务子集逐项消融，另比较 demonstrations 和自写技能库。最终配置由作者选定，可作为静态 Harness 对照。\n最终一步同时加入代码坐标求解并解除决策上限。跨 episode 经验的收益不稳定，最终配置未采用。"
+      }
+    ]
+  },
+  {
+    "id": "2611.01560",
+    "title": "Democratizing Robot-Use Agents: A Unified Harness with Open Models",
+    "authors": "Jiarui Yuan、Yuxin Zuo、Xiaoyu Huang、Wenbo Zhang、Kwanyoung Park、Junlin Yang、Tianxiang Zhang、Ruoqu Chen、Yutao Ouyang、Bingxiang He、Xingtai Lv、Hongjin Wu、Jiajun Liu、Jiahao Zhao、Tianwei Luo、Haozhan Li、Cheng Qian、Jiaxin Ge、Huan-ang Gao、Kaisen Yang、Jiaqi Deng、Qixin Xu、Siqiao Huang、Bowen Zhou、Mengdi Xu、Zhiyuan Liu、Pieter Abbeel、Ning Ding",
+    "institutions": "Tsinghua University、University of California, Berkeley",
+    "priority": "B",
+    "category": "Robot-use Agent / 开放权重模型 / 统一工具接口",
+    "benchmarks": [
+      "RoboDojo-Sim",
+      "19 个桌面真机任务"
+    ],
+    "first_published": "2026-11-01",
+    "latest_version": "v2",
+    "url": "https://arxiv.org/abs/2611.01560",
+    "code_url": "https://github.com/Open-RUA/uni-robot-agent",
+    "code_status": "已公开 uni-robot-agent Harness、工具接口、环境适配及运行文档。",
+    "collected_at": "2026-12-06",
+    "summary": "uni-robot-agent 统一仿真与真机的工具调用和反馈；直接使用 Qwen3.8-Flash-Next，在无特权输入的 RoboDojo 上取得 31.39 分。",
+    "versions": [
+      {
+        "version": "v2",
+        "date": "2026-11-03",
+        "change": "首发 v1 于 2026-11-01，当前收录 2026-11-03 的 v2。",
+        "analysis_markdown": "## 方法\n共享工具通过适配层调用各环境原生后端，返回统一反馈；运行时允许模型推理与工具执行重叠，同时保持共享资源的操作顺序。\n\n## 实验与结果\n使用现成开放权重模型测试 RoboDojo 仿真和 19 个真机桌面任务，另分析特权输入与执行效率。\nQwen3.8-Flash-Next 在 RoboDojo 仿真取得 31.39 分，论文引用的 GPT-6 Astra–RoboProbe 为 28.97 分；19 个真机任务的综合得分为 53.50。\n\n## 与 Robot RSI 的关系\n通过多模型比较与轨迹分析归纳视觉理解、空间定位、几何编程和具身推理四类能力。\nGPT-6 对照取自已发表结果；论文评估现成模型和统一 Harness，跨轮自动修订 Harness 的效果仍未测量。"
+      }
+    ]
   }
 ]
