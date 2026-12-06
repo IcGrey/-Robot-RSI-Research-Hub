@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "周末无新公告；无可核实新增或实质更新。",
+  "items": [],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-06（新加坡时间）\n\n## 1. 检索范围与结论\n\n检索窗口：12月5日03:04至12月6日15:04（SGT，36小时）。\n\n今日为星期日。实际读取 arXiv 官方公告，两个分类最新批次均为12月4日（星期五）。\n\n| 分类 | 最新公告 | 总条目 | 新投稿 |\n|---|---|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月4日 | 175 | 106 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月4日 | 419 | 113 |\n\n补充关键词检索未发现可核实的窗口内新公告或实质更新。A、B、C 类均无确认新增。该结论限于本次公告及关键词检索覆盖范围，不代表已逐一审计所有历史论文的版本和代码提交。\n\n## 2. 排除与去重\n\n[Evidence-Grounded Trajectory Diagnosis](https://arxiv.org/abs/2612.05648) 为12月3日提交、此前已分析的诊断工作；[EmbodiedRSI](https://arxiv.org/abs/2610.10498)、[RegenHarness](https://arxiv.org/abs/2609.27612)、[Embodied-Harness](https://arxiv.org/abs/2611.27689) 均为历史相关结果，本次未确认窗口内实质更新，不重复收录。普通 VLA、视频生成和非具身 RSI 不纳入。今日不额外回顾旧论文。\n\n## 3. 研究判断\n\n没有新增证据支持修改此前关于统一 Harness 晋升、任务级程序演化和在线恢复之间的分类判断。无新公告时不以旧论文填充新增数量，也不将未经验证的代码发布声明视为最终 Harness 已开源。\n\n## 4. 归档范围与限制\n\n远端索引在本次写入前最新日期为12月1日，12月2日至5日仍缺失。本次仅处理12月6日日报，不覆盖历史或自动补写其他日期。已读取精选库，包含23个论文 ID；未确认其中存在窗口内实质更新，不修改 data/papers.json。完整版本及开源状态审计仍有覆盖限制。\n\n[研究网站](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
