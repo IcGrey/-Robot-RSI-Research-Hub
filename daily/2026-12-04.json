@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "补档：Genie Master-Harness、TRACE、DrillMem、WMPSF；覆盖双向执行协议、在线失败检测、分层记忆检索和预测式安全过滤。",
+  "items": [
+    {
+      "id": "2612.06958",
+      "title": "Genie Master-Harness",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.06958"
+    },
+    {
+      "id": "2612.06941",
+      "title": "TRACE",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.06941"
+    },
+    {
+      "id": "2612.06747",
+      "title": "DrillMem",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.06747"
+    },
+    {
+      "id": "2612.06735",
+      "title": "World Model Predictive Safety Filtering",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.06735"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-04（新加坡时间）· 历史补档\n\n## 1. 检索范围与结论\n\n本日核对的相关新作集中在 Agent–Policy 双向接口、VLA 在线失败检测、长程任务记忆和世界模型预测安全过滤。最值得与 Robot Harness RSI 对照的是 Genie Master-Harness；TRACE、DrillMem 和 WMPSF 分别属于运行时检测、记忆检索和安全干预，不是跨轮 RSI。\n\n## 2. A级：持续 Harness 与跨轮任务方案修订\n\n### A1. Genie Master-Harness: An Embodied Continual Harness for Persistent Multi-Robot Work\n\n[论文](https://arxiv.org/abs/2612.06958) · [全文](https://arxiv.org/html/2612.06958v1)\n\n首次提交：2026-12-04。作者：JianHeng Song、Mingjie Pan、Yue Zhou、Sukai Wang、Runkun Ju、Xiaowei Cai、Shijie Wu、Shaowei Li、Long Zhang、Youlun Peng、Wangzheng Wang、JiangHan、Yifei Wei、Xiaoya Lu、Sen Chen、Zonghua Chen、Xindong He、Maoqing Yao、Guanghui Ren。机构：AGIBOT Innovation (Shanghai) Technology Co., Ltd.、Peking University、Beihang University、Shanghai Jiao Tong University、Tongji University。\n\n标签：Embodied Execution Protocol、bidirectional Agent–Policy interface、persistent task state、asynchronous reflection、candidate re-execution、multi-robot.\n\n**核心问题：** 普通工具调用无法保证物理目标完成；Agent 需要向策略提供可执行指导，也需要从真实物理状态获取反馈、恢复和持续工作。\n\n一句话总结：EEP 提供 Agent 与机器人能力之间的双向接口，并将空间提示、物体引用、任务连续性和异步经验整合纳入持续执行系统。\n\n**算法机制：**\n- EEP 支持能力调用、策略指导、物理反馈和任务连续性。\n- Agent 可提供空间 cue、object reference 和 DensePrompt 详细语言。\n- 保留任务状态以支持多机器人协调与中断恢复。\n- 异步 reflection/memory 汇总执行经验，服务后续指导、评估和恢复。\n- RoboDojo 中，Agent 根据执行证据修订 task solution，重新执行候选并保留有证据支持的改进。\n\n**改进对象与验收：** 至少在 RoboDojo 的任务解决方案层面存在“执行—诊断—修订—重执行—保留”链条，符合 RSI 的关键闭环特征。是否对统一 Harness 本身进行跨任务全局晋升，需要与任务特定程序改写区分。EEP 和 policy guidance 的性能收益也不能全部归因于 RSI。\n\n**实验与数值：**\n\n| 实验 | 报告值 |\n|---|---:|\n| 六项真实任务 Macro SR | 78.67% |\n| VLM-based Dual-system baseline | 38.83% |\n| 未见商品检索（1,000 SKU fine-tuning 后） | 92%（原为20%） |\n| LIBERO-Pro | 60.38% |\n| RoboDojo 五维平均成功率 | 56.42% |\n| RoboDojo overall score | 61.90 |\n\n未见商品检索涉及对1,000 SKU 的 fine-tuning，不能称为纯冻结策略零样本收益。\n\n**局限：** 完整系统同时包含接口共设计、策略训练输入改动、持久状态和异步记忆，组件贡献需要消融。RoboDojo 的 RSI 是 task solution 层面；还需核查是否有一个跨任务共享候选版本在固定 dev 集上统一对比 Best。\n\n**开源状态：** 本次确认论文全文及附录包含 EEP 实现、递归改进过程、任务级案例和实验配置章节；尚未核实可下载的完整代码仓库、所有最终程序和运行依赖。未确认完整权重包。\n\n## 3. B级：运行时检测、记忆与安全干预\n\n### B1. TRACE: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection\n\n[论文](https://arxiv.org/abs/2612.06941) · [全文](https://arxiv.org/html/2612.06941v1)\n\n首次提交：2026-12-04。作者：Mingxiang Shen、Tianhao Lyu、Yutong Fu、Yuting Chen、Qingchen Li、Guanglei Ding、Jiajia Chen、Yijia Zhang、Guanghui He、Ningyi Xu。作者机构未从当前可访问首页文本可靠确认。\n\n标签：action-to-action attention、intra/inter-chunk、online failure detection、π0/π0.5、RhinoVLA。\n\n**核心问题：** VLA 执行中会出现误抓、停滞或碰撞；外部 VLM 和重复采样成本高，压缩成单一向量又丢失 chunk 内部未来动作依赖。\n\n一句话总结：复用一次策略前向传播产生的 action-to-action attention map，建模 chunk 内部关系及跨重规划步的因果变化，在线检测执行异常。\n\n**算法机制：** 提取 intra-chunk attention 关系，使用 causal temporal model 追踪 successive replanning steps 的变化；将检测分数转换为报警触发。无需外部 VLM 或额外 action sampling。\n\n**改进对象与验收：** 改进对象是冻结 VLA 的在线监控器，不修改 VLA 权重，也不跨轮修订 Harness。验收是失败检测 AUC、balanced accuracy、timely warning 和实际部署开销。\n\n**实验与数值：**\n\n| 设置 | AUC | bACC | TWA |\n|---|---:|---:|---:|\n| π0.5，LIBERO-10，TRACE | 0.982 | 0.935 | 0.705 |\n| 同设置 Robometer | 0.968 | 0.895 | 0.651 |\n| RhinoVLA unseen | 0.966 | 0.859 | 0.629 |\n| 真实 AgiBot held-out 30条轨迹 | 0.995 | 0.988 | 0.688 |\n\n部署额外参数仅0.015%，GPU 内存增加21 MiB；策略执行频率25.1 Hz，对照策略单独运行25.2 Hz。指标 TWA 为论文定义的及时预警指标，不能与任务 SR 混用。\n\n**局限：** 报警并不自动等于成功恢复；真实轨迹数量为30。方法依赖可访问 action expert attention 的策略内部实现，不能直接用于任意黑盒 VLA API。\n\n**开源状态：** 本次未确认公开代码、检测器权重或数据下载链接。\n\n### B2. DrillMem: Progressive Retrieval over Hierarchical Memory for Long-Horizon Robotic Manipulation\n\n[论文](https://arxiv.org/abs/2612.06747) · [全文](https://arxiv.org/html/2612.06747v1)\n\n首次提交：2026-12-04。作者：Haoyue Zhang、Xuanzhi Feng、Hanyong Wang、Ruolan Jiao、Weiheng Gao、Yongjiang Liu、Xiaoyi Pang、Jingcai Guo、Jie Zhang、Song Guo。机构：Hong Kong University of Science and Technology、The Hong Kong Polytechnic University（论文首页列出）。\n\n标签：hierarchical episodic memory、progressive retrieval、frozen VLA、long-horizon manipulation。\n\n**核心问题：** 历史信息对不同决策所需粒度不同；完整上下文成本高，预先压缩关键帧又可能丢掉之后才需要的细节。\n\n一句话总结：把执行历史分成事件摘要、对象/动作记录与完整事件视频三层，由轻量 Memory Driller 根据当前未解决的信息需求逐级检索，够用即停止。\n\n**算法机制：** L1 事件摘要、L2 对象和动作记录/关键帧、L3 完整事件视频；working memory 维护尚未解决的信息需求，Memory Driller 逐层找证据并生成紧凑 evidence packet，交给 VLM Planner 一次规划，再由冻结 VLA 执行。\n\n**改进对象与验收：** 改进对象是外部历史记忆的组织和检索，不是策略权重或跨轮 Harness 晋升。验收包括长程任务 SR、累积子目标成功率和规划延迟。\n\n**实验与数值：**\n\n| 基准/设置 | 结果 |\n|---|---|\n| RoboMemArena，26项长程任务，5 seeds | 相比 Full Context / Direct Search，任务成功率提高5.4–11.6 pp |\n| RoboMemArena，GPT-6-luna | TSR 45.4%，CSR 65.9% |\n| RoboMemArena，gemini-3.8-flash | TSR 45.4%，CSR 66.3% |\n| RoboMME，Qwen3-VL-4B | overall 22.6%（181/800），Full Context 20.6% |\n| LIBERO-Pro-Long，GPT-6-luna | 50.0%（125/250） |\n| LIBERO-Pro-Long，gemini-3.8-flash | 50.4%（126/250） |\n\nRoboMemArena 规划延迟相对 Full Context 减少41.2–59.6%，相对 Direct Search-Tool Retrieval 减少21.7–64.5%。LIBERO-Pro-Long 与基线接近，说明收益主要出现在历史信息密集的长程任务。\n\n**局限：** 记忆检索改善不等于新技能学习或 RSI。短任务上收益有限；高层 Planner 和冻结 executor 仍是主要性能上限。\n\n**开源状态：** 论文附录列出实现细节、prompt/payload 和评测协议；本次未确认独立代码仓库及完整数据下载。\n\n### B3. World Model Predictive Safety Filtering\n\n[论文](https://arxiv.org/abs/2612.06735) · [全文](https://arxiv.org/html/2612.06735v1) · [项目主页](https://iaseai-2027-psf.github.io/)\n\n首次提交：2026-12-04。作者：Madison Bland、Albert Lin、Joseph Bruno、Somil Bansal、Jaime Fernández Fisac。机构：Princeton University、Stanford University、Temple University。\n\n标签：action-conditioned world model、predictive safety filter、fallback planning、runtime intervention。\n\n**核心问题：** 传统安全过滤器需要精确动力学模型或显式安全约束；潜在空间单值风险又难以解释，也难以评估不同 fallback 的作用。\n\n一句话总结：将生成式 action-conditioned world model 作为运行时模拟器，想象候选动作及其后的不同 fallback，预测是否会违反语义安全约束。\n\n**算法机制：** 每次决策对候选动作做 imagined rollout，再模拟 fallback library 中的备选行为；若预测下游失败则拦截，并给出可检查的预测轨迹解释。\n\n**改进对象与验收：** 改进对象是策略外部 safety filter，不修改策略权重，不跨轮修订 Harness。验收是碰撞、任务成功、失败检测和解释可读性。\n\n**实验与数值：**\n\n| 设置 | 相对未过滤策略 |\n|---|---:|\n| 仿真碰撞 | 减少约56% |\n| 仿真任务成功 | 相对提高超过80% |\n| 真机失败率 | 约减半 |\n| 真机任务成功 | 相对提高超过60% |\n\n实验包括平面车辆仿真及7-DoF机械臂瓶子处置任务。报告的是相对变化，不是绝对 SR 或百分点。\n\n**局限：** world model 预测误差可能造成误报/漏报；fallback library 与安全规格的覆盖决定干预有效性。推理预算和模型失配需在部署中验证。\n\n**开源状态：** 项目主页有视频和交互可视化入口；本次未确认代码、模型和完整数据集公开。\n\n## 4. 排除与研究判断\n\n普通 VLA 训练和视频生成不纳入。上述 TRACE、DrillMem、WMPSF 均是运行时模块，不应标成 RSI。\n\n**研究判断：** Genie Master-Harness 的 EEP 双向接口与经验反馈最接近 Agent–Policy runtime contract；但其策略引导部分包含训练输入共设计，需与纯冻结 VLA 接口分开。TRACE 可做轻量在线报警；DrillMem解决长程上下文证据获取；WMPSF解决候选动作的前瞻安全约束。它们都可以成为 Robot Harness 的组件，但单独并不构成跨轮保留。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
