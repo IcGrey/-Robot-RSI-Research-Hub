@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "补档：GigaEvo-Robotics、ActiveMoMa、Noise-Space Safety Corrector；分别属于程序/技能演化、经验证在线恢复蒸馏和运行时安全过滤。",
+  "items": [
+    {
+      "id": "2612.02290",
+      "title": "GigaEvo-Robotics",
+      "priority": "A",
+      "kind": "new-listing",
+      "version": "v1; v2 update on 2026-12-07",
+      "url": "https://arxiv.org/abs/2612.02290"
+    },
+    {
+      "id": "2612.03729",
+      "title": "ActiveMoMa",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.03729"
+    },
+    {
+      "id": "2612.03665",
+      "title": "Noise-Space Safety Corrector",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.03665"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-02（新加坡时间）· 历史补档\n\n## 1. 检索范围与日期口径\n\n本篇补齐12月2日 cs.RO 新论文批次的相关候选。按 arXiv 公告列表日期归档；注意 GigaEvo-Robotics 的 arXiv v1 首次提交时间为12月1日 17:38 UTC（新加坡时间12月2日01:38），故不是把首次提交日期写成12月2日。其后续 v2 更新另记于12月7日。普通 VLA 训练论文不纳入。\n\n## 2. A级：程序/技能跨轮演化候选\n\n### A1. GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots\n\n[arXiv v1/v2 与版本历史](https://arxiv.org/abs/2612.02290) · [v2 全文](https://arxiv.org/html/2612.02290v2) · [项目主页](https://gigaevo-robotics.com/)\n\n首次提交：2026-12-01；v2：2026-12-07。作者：Egor Cherepanov、Nikita Kachaev、Aleksandr Ermakov、Aleksei Staroverov、Anatoly Onishchenko、Damir Shodiev、Artem Pshenitsyn、Andrei Spiridonov、Konstantin Soshin、Alexander Krapukhin、Viktoriia Zinkovich、Victoria Smirnova、Vlad Shakhuro、Dmitry Yudin、Aleksandr I. Panov、Alexey K. Kovalev、Tatiana Zemskova。作者机构未从本次可访问的 arXiv 元数据完整确认，不猜测。\n\n标签：Coding Agent、rollout-driven program refinement、quality-diversity search、paired evaluation、persistent skill library、cross-task reuse。\n\n**核心问题：** 如何从失败 rollout 迭代改进长程机器人控制程序，并将有效技能迁移到后续任务，而不是每个任务从头搜索？\n\n一句话总结：Coding Agents 通过配对 rollout 和质量-多样性演化搜索闭环控制程序，将验证过的可执行技能、文字经验和完整 planner 保存在持久库中供后续搜索复用。\n\n**算法机制：**\n- 控制器是可执行闭环程序，输入 RGB/RGB-D 观测和本体状态。\n- 由 rollout 失败和局部进展驱动程序 mutation。\n- Parent 与 offspring 在相同 seed、layout、style 的 episode 上配对评测，显式计算改进与回归。\n- 仅完整评测的候选进入选择；按 success、verified fraction、next-subgoal progress 及容差规则执行 paired admission。\n- 维护 behavior-conditioned archive、任务内进化记忆及跨任务经验库；从部分成功中抽取技能，并在复用前验证和固定经验快照。\n\n**改进对象与验收：** 改进对象是可执行机器人 controller/planner 与技能库，不是基础模型权重。其 paired admission 和 regression-aware checks 是真实候选验收机制；技能在跨任务使用前另行验证。属于 A 级 RSI 候选，仍需区分“任务级程序演化”与“统一多任务 Harness 的全局晋升”。\n\n**实验与数值：**\n\n| 基准/任务 | 原文报告 |\n|---|---:|\n| BEHAVIOR-1K，14项长程家务任务 | mean task-level Q-score 0.689 |\n| BEHAVIOR-1K | 4项任务的 planner 解出全部10个开发 layout |\n| RoboCasa365，新厨房、冻结 planner | 90次试验中完成43次 |\n| MIKASA-Robo-VLA | 90项任务，98.36% |\n| RoboMME Original | 99.63% |\n\n98.36% 对应4,426/4,500；其中 memory-dependent tasks 为3,940/4,000（98.50%），reactive controls 为486/500（97.20%）。这些任务控制器是按目标任务开发的，不代表对未见任务零样本获取技能。论文还报告 RoboMME-Plus 和 SO-101 shell-game 实验，需按各自协议区分，不将不同基准合并成一个 SR。\n\n**局限：** 任务级程序开发和跨任务技能复用仍不等于统一 Harness 在固定多任务开发集上的整体晋升。搜索成本、人工/仿真环境支持和任务特定开发预算需纳入公平比较。论文报告的高成功率不能直接视为通用零样本能力。\n\n**开源状态：** 有项目主页；本次未核实可直接下载的完整运行代码、最终 controller archive、所有开发轨迹和可复现主表的完整脚本。模型权重不是其核心交付物。\n\n## 3. B级：在线恢复与运行时干预\n\n### B1. ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation\n\n[论文](https://arxiv.org/abs/2612.03729) · [全文](https://arxiv.org/html/2612.03729v1) · [代码](https://github.com/Gamma-Robot/ActiveMoMa) · [模型](https://huggingface.co/GammaRobotics/ActiveMoMa) · [数据](https://huggingface.co/datasets/GammaRobotics/ActiveMoMa-Data)\n\n首次提交：2026-12-02。作者：Lin Qian、Yuehao Huang、Xinhai Li、Xiaotao Zhang、Xuanrui Cui、Hujun Yin、Chenjia Bai、Xuelong Li。原文列出 TeleAI、中国电信人工智能研究院、University of Manchester、Zhejiang University、Shanghai Jiao Tong University、Gamma Robotics。\n\n标签：verified recovery、checkpoint continuation、retry-or-replan、distillation、mobile manipulation。\n\n**核心问题：** Teacher 给出的恢复建议未必经过执行验证；直接模仿 Teacher 会使 Student 在不可恢复状态下继续无效重试。\n\n一句话总结：从 Student 自身失败状态保存的仿真快照出发，执行 Teacher、Student 和参数网格提出的恢复候选，用真实执行结果监督“重试还是重规划”、技能参数和重规划目标。\n\n**算法机制：** 先采集 Student 失败状态；在相同 snapshot 恢复场景并执行候选；把可恢复性、可行参数和目标状态作为监督信号；蒸馏至8B Student。真实机器人通过共享技能接口部署，工具只报告测量到的结果。\n\n**改进对象与验收：** 改进对象是 Student 恢复决策模型权重，属于在线恢复能力蒸馏，不是冻结 Planner 的 Harness RSI。验收基于候选在保存 checkpoint 上的实际执行，而非 Teacher 的口头判断。\n\n**实验与数值：**\n\n| 指标 | ActiveMoMa | 对照 |\n|---|---:|---:|\n| 不可恢复失败中选择重规划 | 54% | Teacher 38%；未验证 Student 3% |\n| 可恢复失败中选择重规划 | 13% | Teacher 24%；未验证 Student 0% |\n| 六项未见家务任务平均成功率 | 72.4% | 无验证 Student 66.4%；Teacher 73.4% |\n| 决策速度 | 比 Teacher 快超过8倍 | — |\n| 失败后浪费调用 | 比无验证 Student 少约40% | — |\n\n基准为 BEHAVIOR-1K 仿真和真实移动机器人任务。72.4% 与 Teacher 的73.4%差异不显著，论文报告 ActiveMoMa 接近 Teacher，而不是超过 Teacher。\n\n**局限：** “不可恢复”仅相对于被测试的候选集合和预算成立；checkpoint 仿真恢复保真度影响标签质量。真实机器人任务数量有限。它解决失败后的恢复，不回答第一个物理动作前的整段任务可执行性预测。\n\n**开源状态：** 论文列出 GitHub、Hugging Face 模型与数据集入口；链接可定位，具体权重版本、数据完整度和端到端复现尚未在本次补档中实际下载验证。\n\n### B2. Noise-Space Safety Corrector for Vision-Language-Action Models\n\n[论文](https://arxiv.org/abs/2612.03665) · [全文](https://arxiv.org/html/2612.03665v1)\n\n首次提交：2026-12-02。作者：Dohyun Kim、Kyungyoon Jung、Hyeongyu Kang、Taeyoung Yun、Jaewoo Lee、Jeongmin Park、Kyuil Sim、Woocheol Shin、Jinkyoo Park。机构：KAIST；作者信息同时列出 MongooseAI、Omelet。\n\n标签：冻结 VLA、noise-space correction、control barrier function、action-chunk safety。\n\n**核心问题：** 采样后投影动作可能破坏预训练策略分布，逐动作安全修正又忽略 action chunk 内部依赖。\n\n一句话总结：在生成式 VLA 的噪声空间优化初始噪声，通过控制屏障函数约束最终动作 chunk，同时尽量保持策略原有动作分布。\n\n**算法机制：** 将 noise-to-action 的确定映射纳入优化，在 noise space 构造 CBF 约束并迭代求解具有闭式解的 QP；论文给出温和假设下有限步获得安全 action chunk 的理论保证。\n\n**改进对象与验收：** 改进对象是冻结 VLA 外部的 test-time safety filter；验收检查安全约束满足及任务成功，不涉及跨轮 Harness 版本保留。归为运行时干预，不是 RSI。\n\n**实验与数值：** 三个仿真环境及真实机器人任务；论文摘要报告相较基线同时改善任务成功率并满足安全约束，但本次未从主表提取可可靠复述的逐任务数值，因此不补写数字。理论分析包括连续/离散时间安全恢复及收敛条件。\n\n**局限：** 需要访问策略生成噪声及噪声到 action chunk 的映射，未必适用于黑盒 VLA API；安全保证依赖 CBF 建模和假设。额外 QP 计算成本及真实场景安全规格覆盖仍需审查。\n\n**开源状态：** 本次未核实公开代码、权重或完整评测配置。\n\n## 4. 排除与研究判断\n\n- [Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-Ω](https://arxiv.org/abs/2612.03699)：几何状态相似度工具，与 Harness RSI 的距离较远，不作为核心条目。\n- [Mixture of Policies](https://arxiv.org/abs/2612.00939)：BEHAVIOR-1K challenge 系统将 generalist、specialist 和 agent-improved policy 路由；其中 RSI 只覆盖15项任务，报告由11/150提升至81/150。其价值在于任务级代码包装冻结策略，但最终提交还混合了训练过的 generalist/specialists，不能把30.4%总成绩全归因于 RSI。列为边界案例，不列核心新增。\n- 普通 VLA 训练、动作表征学习和视频生成不收录。\n\n**研究判断：** GigaEvo-Robotics 的配对父子评测、回归感知准入、部分成功技能抽取及跨任务验证，是本批次最接近真实程序/技能 RSI 的方法。ActiveMoMa 的 checkpoint 实测标签更适合借鉴到在线恢复和 Teacher 蒸馏。Noise-Space Safety Corrector 是冻结策略运行时约束，不应与前两者混为一类。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
