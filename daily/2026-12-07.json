@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "新增 AOPSI 与 Context-Aware Failure Recovery；GigaEvo-Robotics 发布 v2，包含配对验收、技能复用与实验更新。",
+  "items": [
+    {
+      "id": "2612.07980",
+      "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.07980"
+    },
+    {
+      "id": "2612.02290",
+      "title": "GigaEvo-Robotics",
+      "priority": "A",
+      "kind": "update",
+      "version": "v2",
+      "url": "https://arxiv.org/abs/2612.02290"
+    },
+    {
+      "id": "2612.06597",
+      "title": "Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.06597"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-07（新加坡时间）· 历史补档\n\n## 1. 检索范围与结论\n\n[arXiv cs.RO 官方新投稿列表](https://arxiv.org/list/cs.RO/new) 显示12月7日批次共110项，其中61项新投稿；[cs.AI](https://arxiv.org/list/cs.AI/new) 共339项，其中89项新投稿。\n\n本日重点是 AOPSI 的 simulator-assisted on-policy 自我改进、GigaEvo-Robotics v2 的配对验收/跨任务技能库扩展，以及结构化长程任务恢复。必须区分：AOPSI 更新 WAM 权重；GigaEvo 演化可执行控制程序；Context-Aware Failure Recovery 是在线恢复模型。\n\n## 2. A级：跨轮或迭代能力改进\n\n### A1. AOPSI: Assisted On-Policy Self-Improvement for World Action Models\n\n[论文](https://arxiv.org/abs/2612.07980) · [全文](https://arxiv.org/html/2612.07980v1)\n\n12月7日 cs.RO 新投稿批次。作者：Jaden Park、Yiqun Mei、Yong Jae Lee、Shraman Pramanick。机构：Adobe Research、University of Wisconsin–Madison。\n\n标签：on-policy self-improvement、simulator-assisted recovery、composite tasks、WAM fine-tuning。\n\n**核心问题：** 示范训练的 World Action Model 有 action-exposure bias；闭环动作偏离专家轨迹后，访问状态逐渐偏离训练分布并累积失败，而组合任务缺少专家轨迹。\n\n一句话总结：在组合任务上迭代运行当前 WAM，利用 scene graph 诊断失败并触发仿真辅助动作，收集成功 on-policy rollout，逐轮扩展训练池并更新模型。\n\n**算法机制：**\n- 构建更密集物体布局和接触关系的 RoboCasa composite tasks。\n- 用 predicate-language scene graph 编码空间关系和物体状态，诊断语义失败。\n- 对失败尝试使用 simulator assistance（例如移开干扰物、将夹爪置于目标上方），然后恢复原任务指令重试。\n- 成功 rollout 加入训练池；历史成功轨迹在后续轮次保持固定。\n- 使用累计的失败和成功轨迹更新 WAM，再进行下一轮 on-policy collection。\n- simulator assistance 仅用于训练数据收集，正式评估时关闭。\n\n**改进对象与验收：** 改进对象是 WAM 模型参数及 on-policy training pool，不是冻结策略 Harness。它具有迭代数据收集和模型更新，但不是跨轮保留代码 Harness。属于 A 类 embodied self-improvement 的邻近方向，需与 Harness RSI 分开标注。\n\n**实验与数值：**\n\n| 指标 | AOPSI 相对同预算继续训练 |\n|---|---:|\n| RoboCasa 成功率 | +3.2 pp |\n| Composite 第一阶段任务 | +15.6 pp |\n| Full-composition success | 超过2倍 |\n| Future prediction PSNR | 最多 +3.56 dB |\n| 同样3次尝试的失败恢复 | 166 vs 无辅助91，约1.8倍 |\n\n基准为 RoboCasa 与由其构建的 composite tasks；正式评估关闭 simulator assistance。论文使用五次训练运行、25个 collection rounds，并按 RoboCasa validation success 选 checkpoint。\n\n**局限：** 训练阶段使用模拟器特权状态与辅助动作；测试时不能使用同样 assistance。收益同时来自 on-policy rollout accumulation 和 simulator assistance，需看消融拆分。WAM 权重更新不是 Harness 代码演化。\n\n**开源状态：** 论文声明将发布全部代码、数据和模型 checkpoint；本次尚未独立确认发布仓库和权重文件可下载。\n\n### A2. GigaEvo-Robotics v2：实质版本更新\n\n[论文版本记录](https://arxiv.org/abs/2612.02290) · [v2 全文](https://arxiv.org/html/2612.02290v2) · [项目主页](https://gigaevo-robotics.com/)\n\nv1 首次提交：12月1日；v2：12月7日。作者与机构以原始论文记录为准。\n\n标签：paired quality-diversity evolution、regression-aware admission、cross-task skill reuse、persistent archive。\n\n**更新意义：** v2 的正文明确呈现 paired admission、behavior-conditioned archives、intra-task evolutionary memory、cross-task experience accumulation/reuse、skill extraction from partial success、validation/executable reuse 和 asynchronous search/finalization 的完整机制。这不是仅更换摘要或格式的更新。\n\n**算法与验收：** child 与 parent 在相同 seed、layout、style 的 episode key 上配对；只有完整评测进入选择；按 success、verified fraction、next-subgoal progress 的词典序及容差比较，并检查 improvement/regression；技能从部分成功中抽取，验证后才可执行复用。它是任务程序/控制器演化，不是训练 VLA 权重。\n\n**实验与数值：**\n\n| 基准 | v2 报告 |\n|---|---:|\n| BEHAVIOR-1K，14项任务 mean task-level Q-score | 0.689 |\n| 四项任务 | 每项10个开发 layout 全部解决 |\n| RoboCasa365 新厨房 | 90次中完成43次 |\n| MIKASA-Robo-VLA | 4,426/4,500 = 98.36% |\n| RoboMME Original | 99.63% |\n\n注意：MIKASA 任务控制器按目标任务开发，不能解释为未见任务零样本技能学习；RoboCasa 新厨房的冻结 planner 43/90 是另一独立泛化测试。\n\n**局限：** 任务级演化与跨任务经验复用较强，但仍需检查跨任务统一候选是否在固定共享开发集上整体晋升。质量-多样性 archive 与单一 Best 的目标不同。大规模任务特定搜索成本也需要报告。\n\n**开源状态：** 有项目主页；完整代码、程序 archive、经验库及复现主表的下载状态未核实。v2 是实质版本更新，但不将项目主页等同于可复现最终 Harness。\n\n## 3. B级：结构化在线恢复\n\n### B1. Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution\n\n[论文](https://arxiv.org/abs/2612.06597) · [全文](https://arxiv.org/html/2612.06597v1)\n\n12月7日 cs.RO 新投稿批次。作者：Gyuree Kang、David Hyunchul Shim。机构：KAIST（按论文作者资料）。\n\n标签：failure recovery、strategy classification、corrective action、context-dependent parameter ranking、mobile manipulation。\n\n**核心问题：** 长程任务执行失败后，Agent 要判断修复当前计划、重新规划还是终止；恢复动作参数必须基于当前物理状态，而非自由生成或固定参数词表。\n\n一句话总结：把 planning failure 与 execution failure 统一编码为结构化上下文，由恢复模型联合预测策略、纠正动作和上下文条件参数。\n\n**算法机制：**\n1. VLM 负责高层任务规划。\n2. Symbolic plan validator 检查计划。\n3. Primitive executor 执行动作。\n4. Unified recovery model 输出 recovery strategy、corrective action 和 action-conditioned parameter ranking。\n\n**改进对象与验收：** 改进对象是在线恢复决策模型，不是跨轮 Harness。100个恢复样本上报告87.0% overall accuracy、单样本推理25 ms；集成系统在真实移动机器人三个任务验证，包括多楼层配送，并恢复规划违规与物理执行失败。\n\n**局限：** 87%是恢复决策准确率，不是端到端任务 SR；真机任务规模小。没有证据证明它会把成功恢复策略跨轮固化为可晋升 Harness 版本。\n\n**开源状态：** 本次未确认公开代码、权重和完整 benchmark 数据。\n\n## 4. 排除与研究判断\n\n普通 VLA 训练、世界模型视频生成和非具身 Coding/LLM RSI 不收录。Genie Master-Harness、TRACE、DrillMem、WMPSF 已在12月4日补档，不重复计为12月7日新增。\n\n**研究判断：** AOPSI 展示了“失败状态诊断—辅助恢复—成功 rollout 收集—模型再训练”的数据闭环，但改进对象是 WAM 权重；GigaEvo v2 的配对程序准入和跨任务可执行技能库更接近 Harness RSI。Context-Aware Recovery 适合作为 Robot Harness 的运行时恢复模块，但不能将恢复准确率当作跨轮能力保留。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
