@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-08",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "截至新加坡时间16:04，arXiv cs.RO/cs.AI new 页面最新批次仍为12月7日；未发现12月8日新公告。",
+  "items": [],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-08（新加坡时间）· 历史补档\n\n## 1. 检索范围与结论\n\n检索时点：2026-12-08 16:04 SGT。直接读取 [arXiv cs.RO new](https://arxiv.org/list/cs.RO/new) 与 [cs.AI new](https://arxiv.org/list/cs.AI/new)，页面最新批次仍显示 Monday, 7 December 2026；未出现12月8日新投稿批次。\n\n因此截至本次检查，A/B/C 类均无可确认的12月8日新公告论文。该结论仅表示公告尚未在当前页面出现，不推断当日稍后不会发布。\n\n## 2. 版本更新与去重\n\n本次未确认12月8日已有 Robot Harness / Embodied RSI 论文出现实质版本更新。12月7日的 GigaEvo-Robotics v2 已在12月7日日报记录；不重复列入今日新增。普通 VLA、视频生成、Coding/LLM RSI 和无创新固定 Harness 不收录。\n\n## 3. 研究判断\n\n本日不以历史论文填充新增。近期最值得继续跟踪的仍是 GigaEvo-Robotics 的 paired program admission、Genie Master-Harness 的双向 EEP 与任务方案重执行保留，以及 Evidence-Grounded Diagnosis 对 Research Agent 失败归因的支持。在线恢复、运行时安全过滤和跨轮 RSI 仍需分别报告。\n\n## 4. 归档说明\n\n本篇是截至16:04 SGT 的时间截面日报；若当日稍后 arXiv 公告页面更新，应在后续版本/次日检索中补充，不回写未经核实的结果。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
