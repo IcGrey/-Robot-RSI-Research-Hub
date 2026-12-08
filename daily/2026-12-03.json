@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "补档：Evidence-Grounded Trajectory Diagnosis 与 WAIT/Introspective Features；前者是 Harness 诊断工具，后者是 VLA 在线失败预测，不是 RSI。",
+  "items": [
+    {
+      "id": "2612.05648",
+      "title": "Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.05648"
+    },
+    {
+      "id": "2612.06308",
+      "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.06308"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-03（新加坡时间）· 历史补档\n\n## 1. 检索范围与结论\n\n按 arXiv cs.RO 新投稿列表及论文 v1 首次提交日期核对。今日重点是失败归因的证据可靠性，以及从 VLA 内部信号预测后续执行失败。两者作用不同：前者帮助 Research Agent 决定修什么，后者帮助 Robot Agent 决定是否停止、重试或求助。\n\n## 2. C级：Harness 诊断与证据工具\n\n### C1. Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement\n\n[论文](https://arxiv.org/abs/2612.05648) · [全文](https://arxiv.org/html/2612.05648v1) · [项目仓库](https://github.com/hesd10/trajectory-diagnosis)\n\n首次提交：2026-12-03。作者：Sida He、Lingxi Xie、Yunning Cao、Pengfei Chen、Kaiwen Duan、Jiannan Ge、Xinyue Huo、Jiacheng Shao、Qi Tian。机构：Huawei Inc., China。\n\n标签：failure attribution、evidence grounding、diagnostic workflow、RoboCasa365、Harness RSI support。\n\n**核心问题：** 仅凭 episode 成败标签无法知道失败发生在哪个物理阶段；如果诊断将遮挡误判为掉落、将未确认的 Planner 理解写成事实，Harness 修复就可能改错位置。\n\n一句话总结：将轨迹诊断拆成时间描述、事件/决策对齐、候选原因核验和原始证据复查四阶段，降低无证据断言并提高局部事件覆盖。\n\n**算法机制：**\n1. L1 Describe：按时间顺序描述完整执行。\n2. L2 Organize：将物理事件、任务进度和 Planner 决策对齐。\n3. L3 Explain：逐个候选原因对照可观察事实。\n4. L4 Verify：回查原始图像和执行记录，修正遗漏与过度断言。\n\n关键原则是分开记录“实际发生了什么”与“Planner 当时知道什么”，不能从结果反推模型必然理解了中间状态。\n\n**改进对象与验收：** 改进对象是 Research Agent 的诊断报告，不直接修改机器人策略或 Harness。论文通过盲评覆盖率、未支持断言数量和 held-out task 验证诊断质量；它是 RSI 的诊断基础设施，不是完整 RSI 闭环。\n\n**实验与数值：**\n\n| 设置 | MAIN coverage | LOCAL coverage |\n|---|---:|---:|\n| 本方法 | 94.52% | 88.05% |\n| Direct analysis | 90.52% | 79.87% |\n| REFLECT-adapted | 72.35% | 74.28% |\n\n数据为 RoboCasa365 44项任务、193条新收集失败轨迹；所有方法使用相同固定图像和执行记录。加入 L4 后，含无证据确定性断言的轨迹由8条降至3条。\n\n**局限：** AI Reviewer 评估的覆盖率不是因果归因准确率，也不是 Harness 修复后的 SR 增益。工作流通过 human-guided、agent-assisted iteration 开发，并在 held-out tasks 验证后冻结；没有证明它能自主跨轮改进自身诊断程序。\n\n**开源状态：** arXiv ancillary files 包含配置澄清、README、baseline rules、paired cases、paired reviews、development archive 等；论文列出项目仓库。可复核材料较充分，但不包含一个可直接复现机器人 Harness RSI 的完整系统。\n\n## 3. B级：VLA 内部失败预测\n\n### B1. Introspective Features for Failure Prediction in Vision-Language-Action Models\n\n[论文](https://arxiv.org/abs/2612.06308) · [全文](https://arxiv.org/html/2612.06308v1)\n\n首次提交：2026-12-03。作者：Ziyao Shangguan、Ann Song、Tesca Fitzgerald。机构：Yale University。\n\n标签：VLA introspection、WAIT features、temporal prediction、failure detection、unseen-task generalization。\n\n**核心问题：** 现有失败预测多从输入、输出或单个 hidden state 取特征，忽略 attention、value vectors、hidden states 之间关系及其随执行变化的模式。\n\n一句话总结：提出 WAIT 特征族，联合分析世界敏感性、注意力-归因一致性、内部协调和时间一致性，再以 episode 结果监督时序预测器。\n\n**算法机制：** WAIT = World Sensitivity、Attention–Attribution Agreement、Internal Coordination、Temporal Consistency。先从策略内部信号构造假设驱动的关系特征，再学习其时序变化，预测最终 episode outcome。论文覆盖三类策略家族及两个 LIBERO-based 设置。\n\n**改进对象与验收：** 改进对象是冻结 VLA 外部的失败预测器，不改变 VLA 权重，也不自动修改 Harness。验收关注预测准确性、首次检测时间及 unseen-task 泛化。它属于在线失败预测，不属于跨轮 RSI。\n\n**实验基准与数值：** 三个 policy families、两个 LIBERO-based task settings。论文报告较既有方法更早且更准确地预测失败，并能泛化到未见任务；本次未从主表提取可核实的逐模型数值，因此不转述未经核对的 AUROC 或提前量。\n\n**局限：** 预测器使用 episode-level outcome labels 训练，必须核查训练/测试任务隔离、策略版本迁移和阈值校准。提前报警不自动意味着 Agent 接管能提高 SR；需要单独的干预收益实验。\n\n**开源状态：** arXiv 页面未显示明确项目仓库；代码和数据发布状态未确认。\n\n## 4. 排除与研究判断\n\n普通 VLA 模型训练、单纯 action representation learning 和生成视频模型不收录。\n\n**研究判断：** 两篇工作可以组成 RSI 闭环中的不同模块：WAIT 在 Robot Agent 执行时提供风险信号；Evidence-Grounded Diagnosis 在 Research Agent 侧提供可审计的失败解释。但从“诊断准确”到“修复有效”仍必须经过局部实验、固定开发集配对评测及 Best 晋升，不能把诊断覆盖率当作机器人能力提升。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
