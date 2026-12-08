@@ -1,8 +1,38 @@
 [
   {
+    "date": "2026-12-08",
+    "summary": "截至16:04 SGT，官方 new 页面仍为12月7日；无12月8日新公告。",
+    "archive_status": "partial"
+  },
+  {
+    "date": "2026-12-07",
+    "summary": "AOPSI；GigaEvo-Robotics v2；Context-Aware Failure Recovery。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-06",
     "summary": "周末无新公告；无可核实新增或实质更新。",
     "archive_status": "full"
+  },
+  {
+    "date": "2026-12-05",
+    "summary": "周末无 cs.RO 新公告；无可核实新增或实质更新。",
+    "archive_status": "partial"
+  },
+  {
+    "date": "2026-12-04",
+    "summary": "Genie Master-Harness；TRACE；DrillMem；World Model Predictive Safety Filtering。",
+    "archive_status": "partial"
+  },
+  {
+    "date": "2026-12-03",
+    "summary": "Evidence-Grounded Trajectory Diagnosis；Introspective Features/WAIT。",
+    "archive_status": "partial"
+  },
+  {
+    "date": "2026-12-02",
+    "summary": "GigaEvo-Robotics；ActiveMoMa；Noise-Space Safety Corrector。",
+    "archive_status": "partial"
   },
   {
     "date": "2026-12-01",
