@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-05",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "周末无 cs.RO 新公告；无可核实新增或实质版本更新。",
+  "items": [],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-05（新加坡时间）· 历史补档\n\n## 1. 检索范围与结论\n\n12月5日为星期六。核查 [arXiv cs.RO new](https://arxiv.org/list/cs.RO/new)、[cs.AI new](https://arxiv.org/list/cs.AI/new) 后，最新可见的工作日新投稿批次为12月4日。未确认12月5日独立新公告，也未确认本窗口内已收录 Robot Harness / Embodied RSI 论文出现实质性版本更新。\n\n因此本日报不新增 A、B、C 类论文，也不把12月4日的 TRACE、Genie Master-Harness、DrillMem 或 WMPSF 重复计入今日新增。\n\n## 2. 排除与去重\n\n普通 VLA 训练、视频生成、通用 Coding/LLM RSI，以及没有新机制的固定 Harness 不纳入。没有可靠证据证明已有论文在12月5日出现新增版本或代码/权重实质更新，故不列版本更新。\n\n## 3. 研究判断\n\n周末没有新公告不代表研究领域没有进展；本日应保持空日报，而不是用旧论文制造新增。前一批最值得继续跟踪的仍是 Genie Master-Harness 的双向执行接口及其候选重执行保留机制，以及 GigaEvo 的 paired admission 和跨任务技能复用。\n\n## 4. 归档说明\n\n本篇为12月5日独立历史日报。12月6日已有正式日报，本次补档不覆盖它。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_status": "partial"
+}
