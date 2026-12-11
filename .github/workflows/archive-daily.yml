@@ -1,0 +1,75 @@
+name: Archive Robot RSI daily reports
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'inbox/**'
+      - 'scripts/archive-daily.cjs'
+      - '.github/workflows/archive-daily.yml'
+      - 'daily/**'
+      - 'data/**'
+      - 'assets/**'
+      - 'index.html'
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: robot-rsi-archive-main
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/archive-daily.cjs --test
+      - name: Publish and verify remote JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/archive-daily.cjs --publish
+      - name: Prepare public static site only
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -R index.html assets daily data "$RUNNER_TEMP/site/"
+          touch "$RUNNER_TEMP/site/.nojekyll"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: archive
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified archive
+        id: deployment
+        uses: actions/deploy-pages@v4
+  audit:
+    needs: archive
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check last seven due SGT reports
+        run: node scripts/archive-daily.cjs --audit

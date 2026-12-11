@@ -21,9 +21,4 @@ Historical research reports dated 2026-11-14 through 2026-11-21 and 2026-11-25 h
 
 ## New daily issue workflow
 
-1. Write a new `daily/YYYY-MM-DD.json` report with `body_markdown` containing the complete Chinese report (headings, tables, data, source URLs, conclusions), `archive_status: "full"`, `date`, `title`, `conclusion`, `items`, and `notes`. Do not omit analysis or numerical data.
-2. Prepend the date to `data/daily-index.json`.
-3. `data/papers.json` is a manually curated library. Never add new entries automatically. Only append verified new versions to already selected paper IDs; preserve prior versions.
-4. Commit to `main`. GitHub Pages publishes the static site.
-
-The site does not run searches itself. Automatic publication requires the existing ChatGPT scheduled research task with access to the GitHub connector.
+See [the deterministic archive guide](scripts/ARCHIVE.md). Submit the canonical report to `inbox/YYYY-MM-DD.json`. GitHub Actions owns daily JSON, date indexing, remote verification, Pages deployment, and the seven-day audit. The selected paper library remains manually curated.
