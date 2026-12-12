@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-12",
+    "summary": "周六无新公告批次；补核 FlashRUA v3 队列级训练实质变化，补读 Robot Daily Exam。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-09",
     "summary": "Robota-RSI、Kinex、CoEvoDAgger、Embodied Veto、PreFlight、PhysGuide、WorldTruth",
     "archive_status": "full"
