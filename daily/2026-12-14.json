@@ -81,5 +81,5 @@
     "历史补投稿：依据2026-12-14聊天日报恢复正文，将聊天专属链接及表格格式转换为标准 Markdown，保留全部论文分析与实验结果。没有重新执行论文检索，不声称与当时未成功提交的原始字符串逐字一致。此次投稿以恢复后的正文作为 canonical body_markdown；原先失败的投稿状态不属于研究正文。"
   ],
   "archive_source_sha256": "5c64b4310748ba7e1b98c041397de7b30e000cbbc6deedbdbd9f3bb2d0afecd8",
-  "archive_status": "partial"
+  "archive_status": "full"
 }
