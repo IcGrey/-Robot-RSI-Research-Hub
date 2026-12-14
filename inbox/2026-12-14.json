@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-14",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "RePract、CoGrow、Thinker-RSI；PLAMI、ReCaP、Lento；starRoboEval、CollaParte/Fermata；FailureSpot v2。8篇新论文及1篇实质版本更新。",
+  "items": [
+    {
+      "id": "2612.18043",
+      "title": "Practice to Recover, Learn to Practice: Recursive Self-Improvement of Assembly Recovery through Real-to-Sim Practice",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.18043"
+    },
+    {
+      "id": "2612.18192",
+      "title": "CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.18192"
+    },
+    {
+      "id": "2612.18668",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.18668"
+    },
+    {
+      "id": "2612.19034",
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.19034"
+    },
+    {
+      "id": "2612.17848",
+      "title": "ReCaP: Resumable Code as Policy with On-Demand LLM Recovery",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.17848"
+    },
+    {
+      "id": "2612.18627",
+      "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.18627"
+    },
+    {
+      "id": "2612.17522",
+      "title": "What Does GPT-6-Astra Score When Nothing Is Tailored to a Benchmark?",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.17522"
+    },
+    {
+      "id": "2612.17541",
+      "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.17541"
+    },
+    {
+      "id": "2609.04277",
+      "title": "FailureSpot: Label-Efficient Timestamp-Level Failure Detection for Vision-Language-Action Models",
+      "priority": "B",
+      "kind": "update",
+      "version": "v2",
+      "url": "https://arxiv.org/abs/2609.04277"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-14（新加坡时间）\n\n## 1. 检索范围与结论\n\n窗口：12月13日02:56至12月14日14:56 SGT。今日三个 arXiv 官方分类均已更新至12月14日公告。周末前提交、周一公告的论文按公告日期纳入，而不是按提交时间误排除。\n\n| 官方分类 | 公告日期 | 总条目 | 新投稿 |\n|---|---|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月14日 | 147 | 76 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月14日 | 381 | 117 |\n| [cs.LG](https://arxiv.org/list/cs.LG/new) | 12月14日 | 360 | 110 |\n\n重点关键词筛选及全文核查确认三篇 A 级、三篇 B 级新工作、两篇 C 级工作，以及一篇 B 级实质版本更新。跨分类去重；未穷尽所有公告条目和历史版本。今日最值得关注的是 RePract、PLAMI、Thinker-RSI 和 Lento：分别对应主动诊断场景生成、冻结 VLA 执行接口、双循环 RSI 和 RUA 蒸馏。\n\n## 2. A级：真实跨轮改进\n\n### A1. Practice to Recover, Learn to Practice: Recursive Self-Improvement of Assembly Recovery through Real-to-Sim Practice（RePract）\n\n2612.18043v1，12月11日提交，14日公告。Zhiling Chen、Jingzhan Ge、Guanxiang Jing、Ruimin Chen、Mohsen Imani、Farhad Imani；康涅狄格大学、加州大学欧文分校。\n\n[全文](https://arxiv.org/html/2612.18043v1) · [项目](https://repract.github.io/)\n\n标签：Adaptive Practice、Failure-Grounded Simulation、Recovery Program、Paired Validation。\n\n核心问题：真机失败如何决定下一轮仿真练习，而不是随机生成大量已经能解决的场景？一句话总结：冻结初始装配程序，联合演化恢复代码和失败驱动的练习分布。\n\n激光检测提供几何失败证据；搜索能复现对应失败类型的仿真参数；执行原程序产生恢复起点；优先选择现有恢复代码不能解决的状态。独立 Coding Agents 从相同旧程序出发迭代，保留已解决状态及正确装配状态防止退化；候选与旧程序在16个相同验证状态上比较，只有成功数严格增加才晋升。仿真收益和真实部署失败频率共同更新下一轮练习生成器。\n\n| 六项装配任务，独立50布局/任务 | SR |\n|---|---:|\n| CaP-Agent0 / Opus 5.5 | 30.0% |\n| ASPIRE / Opus 5.5 | 45.0% |\n| ASPIRE + Direct Recovery | 52.3% |\n| RePract R3 | 71.7% |\n\nR0–R3 SR 为45.0%、63.0%、66.0%、71.7%；每轮10个部署反馈 episode，最终300个 held-out 布局不参与演化。真机一轮后齿轮插入8/10、双轴盖板10/10，对照 ASPIRE 为2/10、1/10。属于真实跨轮验收，但主要演化任务恢复程序和场景生成器，不是统一通用 Harness。接触失败是主要适用范围，物体跌落等复杂失败和自动真机复位仍未解决。项目可访问，最终恢复程序及完整生成器代码未核实。\n\n### A2. CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks\n\n2612.18192v1，12月11日提交，14日公告。Kaichen He、Siyuan Cao、Zihao Wang、Yitao Liang、Zilong Zheng、Yiwu Zhong；北京大学、北京通用人工智能研究院。\n\n[论文](https://arxiv.org/abs/2612.18192) · [PDF](https://arxiv.org/pdf/2612.18192) · [代码](https://github.com/PKU-VaLuE-Lab/CoGrow)\n\n标签：Planner–Controller Co-Evolution、Skill Tree、Bottleneck RL。\n\n核心问题：当 Planner 划分的技能超出 Controller 能力时，应训练控制器还是重新划分技能？一句话总结：先训练瓶颈技能，学习停滞后修改任务树，再训练受影响控制器，并以匹配的完整任务 rollout 决定是否接受联合修改。\n\n可执行技能树与策略训练状态共同维护；从真实执行中提取技能入口状态供局部 PPO；修订可将粗粒度技能拆成子技能或条件分支；新旧树及相应策略通过匹配评测比较，结果保留在研究记忆中。\n\n| 环境 | 最强对照 | CoGrow |\n|---|---:|---:|\n| Minecraft 30任务 | 53.6% | 58.6% |\n| Craftax 4目标 | 22.68% | 40.13% |\n| RoboCasa 9任务 | 59.62% | 72.36% |\n\nRoboCasa 数值为最终训练成功率，增益12.74 pp（相对21.4%），不可视为独立 held-out 泛化；使用88维特权状态及12维连续动作，而非纯视觉冻结 VLA。属于技能树与模型权重共同演化的 A 级，不是冻结模型统一 Harness RSI。仓库已提供 robocasa、experiments/robocasa_paper、scripts 等目录及实验说明；最终每个任务树、权重和完整 seed 对应尚未逐项验证。\n\n### A3. Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot\n\n2612.18668v1，12月11日提交，14日公告。UBTECH Thinker Team（Peng Gao、Jichao Jiao、Wenhao Li、Chen Liao、Daqin Luo、Baiyu Pan、Xiao Ren、Jiyuan Wang、Yiming Wang、Xiongwei Zhao、Yu Zheng）。\n\n[全文](https://arxiv.org/html/2612.18668v1)\n\n标签：Harness RSI、Policy RSI、Action-Conditioned World Model、Historical Memory Reuse。\n\n核心问题：如何让人形机器人执行前审查动作结果，并从实际执行积累可复用经验？一句话总结：S2 审查 S1 生成的候选动作及 WAM 预测，S0 执行获准前缀；跨 episode 分别更新历史经验和模型权重。\n\nHMR 记录任务特定策略、跨任务规则和经过验证的子任务片段。新增或修订条目需至少两个布局支持，独立 episode 中支持多于反例；每批评测冻结记忆版本。Policy RSI 另行训练 VLA 和 WAM，候选需组件指标和闭环任务指标同时改善。执行前预测的是候选动作的未来观测，由 S2 选择动作或缩短前缀，不是 VLA 内部直接输出调用成功概率。\n\n| RoboDojo，10任务×10试验 | SR |\n|---|---:|\n| VLA alone | 25% |\n| S2 + VLA | 29% |\n| + RGB WAM | 33% |\n| + RGB-D WAM | 45% |\n\n在叠碗及倒球两个任务（各10次）上，RGB-D 基线60%，加入 Harness RSI 后80%，再加入 Policy RSI 后90%。成功 episode 的 S2 调用从27.42降至21.00；不能推广为全部10任务的90%。RoboColiseum 五任务共50次中，RGB WAM 32%；HMR 选择性保留高分 rerun 后过程分44.13升至48.53，但成功数仍为16，不能解释为新独立测试集 SR 提升。\n\nA 级依据是经验修订具有验收和保留规则，而非仅检索历史；其粒度主要是记忆条目及策略 checkpoint，不等同于整套统一 Harness 晋升。完整最终 HMR、权重、运行框架和评测 seed 未核实。\n\n## 3. B级：重要 Agentic Robot\n\n### B1. PLAMI: Efficient Robot Agents for Long-Horizon Manipulation\n\n2612.19034v1，12月11日提交，14日公告。Sara Pieri、Paul Pacaud、Josef Sivic、Shizhe Chen、Cordelia Schmid；Inria、ENS、CNRS、PSL、捷克理工大学。\n\n[全文](https://arxiv.org/html/2612.19034v1) · [项目](https://www.di.ens.fr/willow/research/plami/) · [代码仓库](https://github.com/sarapieri/plami)\n\n标签：Frozen VLA、Structured Execution Feedback、Selective Intervention。\n\n核心问题：如何在不依赖仿真真值的前提下，让高层 Agent 低成本利用 VLA 并恢复失败？一句话总结：规划子目标和步数、获取结构化执行报告与视觉摘要、失败时重试或直接接管，再交还 VLA。\n\nVLA 调用在预算耗尽或连续无运动时返回；Agent 根据传感器证据判断是否推进。失败允许再重试两次，仍失败则可用深度定位、IK 可达检查和直接控制完成局部目标。执行期间不暴露特权状态及成功谓词。每 episode 新会话，未进行跨轮 Harness 演化。\n\n| RoboCasa365 50任务×10次 | Atomic | Seen | Unseen | Overall |\n|---|---:|---:|---:|---:|\n| Xiaomi-Robotics-1 | 81.1 | 53.8 | 23.1 | 53.8 |\n| π0.5 | 43.3 | 5.0 | 1.9 | 17.8 |\n| Harness VLA（引用结果） | 92.2 | 61.3 | 13.8 | 57.2 |\n| PLAMI | 88.9 | 68.8 | 54.4 | 71.4 |\n\n15任务消融（每任务10次）中，完整方法80.0%、基础工具 Agent 63.3%、单独 VLA 41.3%；推理成本分别为2.16美元、7.75美元、无 Agent 成本。换 π0.5 后从6.7%升至76.0%（仅该15任务子集）。RoboVoLo 12.6%→55.6%，真机 UR5 五任务12%→94%，使用已微调后冻结的 π0.5；真机运动需独立安全检查与人工批准。不同论文对照的 seed 和特权反馈条件不完全一致。\n\nB 级在线运行时而非 RSI。已检查 GitHub：仅 README、assets 和 LICENSE，明确 Code coming soon，完整 Harness 尚未公开。\n\n### B2. ReCaP: Resumable Code as Policy with On-Demand LLM Recovery\n\n2612.17848v1，12月11日提交，14日公告。Sreevatsank Kadaveru、Ushasi Ghosh、Dinesh Bharadia；加州大学圣迭戈分校。\n\n[全文](https://arxiv.org/html/2612.17848v1)\n\n标签：Code-as-Monitor、Resumable Policy、Handback、Runtime Contract。\n\n核心问题：如何使编译后的机器人程序在异常时恢复，而不让 LLM 接管全部任务？一句话总结：无在线 token 的代码监控器触发局部恢复，恢复后从显式程序阶段继续执行。\n\nRCS 将程序状态外置并规定阶段恢复接口；扩展 ASPIRE 分别发现执行、监控和干预技能，监控按匹配的未干预结果计算 TPR−FPR，恢复优化 Rescue−Harm。显式 handback 约束防止重写整个程序或长时间接管。\n\n| roboSEUBench（38种扰动） | 结果 |\n|---|---:|\n| 单事件扰动 Hybrid SR | 62% |\n| Direct Agent SR | 83% |\n| 恢复调用后中途交还 | 80% |\n| 原本失败案例救回 | 45% |\n| 误触发且原本成功案例受损 | 3% |\n\n正常执行输出 token 相对 Direct Agent 减少11.5倍；物理 xArm7 验证了12种扰动。离线技能发现有实际评测，但在线运行时主要是固定恢复协议，没有证明跨部署自动晋升通用 Harness，归 B 级。误报和漏报依赖监控覆盖，成功率仍低于直接 Agent；完整 RCS 程序、监控代码及 benchmark 下载未核实。\n\n### B3. Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces\n\n2612.18627v1，12月11日提交，14日公告。Yixian Zhang、Yi Nie、Zuojun Li 等；清华大学、Striding AI、Infinigence、中关村学院。\n\n[全文](https://arxiv.org/html/2612.18627v1) · [项目](https://lento-1.github.io/) · [RPent](https://github.com/RLinf/RPent)\n\n标签：Minimal-Complete ARI、Closed-Loop SFT、CoT-Free、RUAInfer。\n\n核心问题：小型 RUA 的瓶颈究竟是模型能力还是动作接口过于复杂？一句话总结：将接口限制在足够表达任务的最小工具集，用真实失败到恢复的闭环教师轨迹监督短 Python cells，避免显式长 CoT。\n\n6,584条仿真轨迹、108,251个监督 Python cells，教师包含 Astra 与 Opus 5.5；Qwen3.8-27B 冻结视觉编码器并用 rank-64 LoRA 训练语言注意力层5 epochs，不使用 RL 或真机训练数据。运行时通过精简历史视觉、结构化回执及并发观察器实现运动中断和闭环纠错。\n\n| 三 seed 评测（原文表1） | Base Qwen | Astra | Lento |\n|---|---:|---:|---:|\n| LIBERO SR | 5.38% | 80.00% | 84.87% |\n| RoboTwin SR | 1.33% | 54.00% | 64.00% |\n| LIBERO-Pro SR（未见） | 6.41% | 84.00% | 76.67% |\n| RoboCasa-Unseen SR | 0% | 4.17% | 8.33% |\n| 十个 split 综合指标 | 7.04% | 54.40% | 52.44% |\n\n综合指标混合 SR、IoU 和过程分，不是统一任务 SR；Astra 使用 unrestricted coding，而 Lento 使用 Min ARI。报告真机不含网络的延迟0.89秒，不能理解为整个 episode 仅0.89秒。属于接口创新与模型训练，不是 RSI。RPent 仓库可访问，但项目页面未获取，尚未核实 Lento checkpoint、SFT 数据及专用运行入口。\n\n## 4. C级：评测与诊断\n\n### C1. What Does GPT-6-Astra Score When Nothing Is Tailored to a Benchmark?（starRoboEval）\n\n2612.17522v1，12月10日提交，14日公告；StarVLA Community。论文内部报告日期为11月10日，区别于 arXiv 公告。\n\n[全文](https://arxiv.org/html/2612.17522v1) · [项目](https://starvla.github.io/blogs/starRoboEval/) · [代码](https://github.com/starVLA/starRoboEval)\n\n标签：Evaluation-as-a-Service、Uniform Native Agent、Unprivileged Evaluation。\n\n核心问题：不针对 benchmark 定制 Harness 时通用模型的原始表现是什么？一句话总结：把14个仿真 benchmark 封装为统一服务协议，以同一 Agent prompt 和决策循环直接产生原生动作，环境独立评估成功。\n\n| 基准 | 评测范围 | SR |\n|---|---|---:|\n| LIBERO | 40任务×5初态 | 34.50% |\n| RoboDojo | 42任务×5布局 | 20.00% |\n| RoboCasa365 | 50任务×5试验 | 22.80% |\n| RoboTwin | 50任务×5试验 | 17.20% |\n| LIBERO-Plus | 1,396案例 | 42.84% |\n\n无示范、任务特定提示和额外 MPC，最多每次模型请求生成5个原生控制；同 episode 保留会话。不同 benchmark 原生动作与预算仍不一致，参考文献结果也非严格同条件，不应作为 RUA/RSI 公平主表对照。公开仓库已有 AgentPolicies、benchkit、benchmarks、docs 和运行说明；尚未运行其服务或核对完整 replay。C 级评测工具，不是 RSI。\n\n### C2. Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners（CollaParte / Fermata）\n\n2612.17541v1，12月11日公告前提交（具体提交日未独立核实），14日公告。Hyeongmin Lee、Seonghu Jeon、Sunghwan Hong、Jaeyoon Jung、Suhwan Choi、Jin Hyeon Kim、Seungryong Kim、Yunsung Lee。\n\n[全文](https://arxiv.org/html/2612.17541v1)\n\n标签：Timing Shift、Action Leakage、Frozen VLA Gate。\n\n核心问题：机器人能否等待另一只自主机械臂的实际就绪信号，而非按示范中的固定时机行动？一句话总结：构造配对时间扰动测试，发现动作块把等待后的离开动作提前泄漏，并用训练修正或外部等待门控降低失败。\n\n10项双臂任务，各50个测试场景，在原时间及暂停、速度改变条件下重复使用。π0.5 原条件46.4%，长暂停9.8%；Fermata-gate 长暂停34.2%，原条件48.8%；特权 oracle gate 长暂停46.4%。外部门控保留原策略权重，用视觉、任务和关节状态判定等待；另外两种方案修改训练监督。真机8秒暂停时 Fermata-hold 从22%升至50%。适用范围主要为时间同步错误，不覆盖一般操作失败；无跨轮晋升，归 C 级诊断评测（含 B 级门控机制）。代码及完整场景发布未核实。\n\n## 5. 已有论文实质更新\n\n### B4. FailureSpot: Label-Efficient Timestamp-Level Failure Detection for Vision-Language-Action Models\n\n2609.04277v2，9月3日首次提交，12月11日修订，14日 replacement 公告。Jie Ma、Zongxi Liu、Yi Zhu；Wayne State University。\n\n[v1 全文](https://arxiv.org/html/2609.04277v1) · [v2 全文](https://arxiv.org/html/2609.04277v2)\n\n标签：Timestamp-Level Failure Detection、Weak Supervision、Active Learning。\n\n核心问题是整条失败轨迹的标签会把失败前的正常动作也标成失败。方法用动作块一致性和异常运动构造弱监督，再主动选择不确定轨迹进行时间戳标注；本轮已确认 v2 新增真机实验及补充材料，而非只修改文字。\n\n| 真机 π0，AUROC（表4） | Trajectory unseen | Timestamp unseen |\n|---|---:|---:|\n| SAFE-MLP | 75.7% | 83.4% |\n| FailureSpot-MLP | 84.2% | 90.1% |\n\nWidowX 四任务，每任务100条轨迹，前两项 seen、后两项 unseen。改进对象是检测器权重，非底层策略或跨轮 Harness；并未证明检测后能有效恢复，更不是调用前成功概率预测。代码及标注数据未核实。\n\nRoboVerify v3（[v2](https://arxiv.org/html/2611.40769v2)、[v3](https://arxiv.org/html/2611.40769v3)）也在 replacement 列表。已核对标题从 Framework 改为 Harness，核心机制及章节结构仍一致；未完成主表逐项比较，不将其认定为实质更新。\n\n## 6. 排除、去重及研究判断\n\n普通策略训练（如 [DexGS](https://arxiv.org/abs/2612.18062)）不纳入；视频规划与动作模型融合的 VTA 为边界候选，本次不作核心收录。ZETA-NAV 的不确定性触发查询及 LiveSpace 的持续空间记忆主要针对导航或空间问答，暂不列操作 Harness 核心。12月9日至13日已分析的 Robota-RSI、FlashRUA、R²SI 等未重复计为新增。\n\nRePract 与 Red Queen 的 ADP 最直接相关：前者根据失败分布更新仿真参数和练习样本，并以严格配对成功数验收恢复程序；后者关注统一 Harness 的通用能力边界。应区分练习生成器自身的进化与恢复程序的进化，并检查原本成功状态是否受到损伤。\n\nPLAMI 是冻结 VLA 接口的强对照；Thinker-RSI 用 WAM 预测及外层 Agent 审查候选动作，和冻结 π0.5 内部轻量执行前成功概率读出不同。FailureSpot 检测执行中异常，ReCaP 的 Rescue/Harm 则提供干预净收益指标。三者不应混为同一种预警目标。\n\nLento 对学生纠错蒸馏尤其重要：已有纯仿真闭环 SFT、紧凑工具调用及保留失败恢复片段的实证。新的研究贡献需要明确区分教师成功轨迹中的恢复片段与在 Student 自身失败状态 checkpoint 上生成的针对性教师分支，使用同等数据量和同一接口进行对照。\n\n本次限制：未完成全部 replacement 差异及最终开源产物逐项核验。精选库仅允许在读取已有 ID 与 SHA 后追加核实版本，不自动新增；本次未确认远端库可访问，不修改 papers.json。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "notes": [
+    "历史补投稿：依据2026-12-14聊天日报恢复正文，将聊天专属链接及表格格式转换为标准 Markdown，保留全部论文分析与实验结果。没有重新执行论文检索，不声称与当时未成功提交的原始字符串逐字一致。此次投稿以恢复后的正文作为 canonical body_markdown；原先失败的投稿状态不属于研究正文。"
+  ]
+}
