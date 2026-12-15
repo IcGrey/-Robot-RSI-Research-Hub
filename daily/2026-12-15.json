@@ -17,5 +17,5 @@
     "检索覆盖不完整：未获取12月15日公告批次；full仅代表正文归档完整，不代表检索覆盖完整。"
   ],
   "archive_source_sha256": "0860bc01cd82abf0cd3168e7c076c5d9ed54b9a64de75657a69f05eb9eca76ea",
-  "archive_status": "partial"
+  "archive_status": "full"
 }
