@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-16",
+    "summary": "12月15日公告补核5篇B级论文（AtomHarness、APXInf-RACE、SPAR、Re-Frame、Emerge-Harness）；12月16日公告覆盖不完整，A/C级候选待核。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-15",
     "summary": "12月15日公告获取不完整，新增数量未知；补读12月14日 VTA 的语义规划摊销、KV压缩和真机执行加速。",
     "archive_status": "full"
