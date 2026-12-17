@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-17",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "ARISE执行前动作审查与共享技能树验收；SkillGEM、RoboMME Harness、XR-Harness、FMSA、TrustIntervene；TwinTrial与Narcissus。7篇当日新公告及1篇昨日补漏。",
+  "items": [
+    {
+      "id": "2612.24235",
+      "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.24235"
+    },
+    {
+      "id": "2612.25417",
+      "title": "SkillGEM: Agentic Skill Discovery through Action-Effect Mining - A Case Study on Real-World Robot Garment Manipulation",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.25417"
+    },
+    {
+      "id": "2612.26742",
+      "title": "Can Astra Guide a VLA to Solve RoboMME? A Self-Evolving Harness for Memory-Dependent Manipulation",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.26742"
+    },
+    {
+      "id": "2612.26417",
+      "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.26417"
+    },
+    {
+      "id": "2612.26338",
+      "title": "Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.26338"
+    },
+    {
+      "id": "2612.26920",
+      "title": "TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.26920"
+    },
+    {
+      "id": "2612.26425",
+      "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.26425"
+    },
+    {
+      "id": "2612.26114",
+      "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.26114"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-17（新加坡时间）\n\n## 1. 检索范围与结论\n\n窗口：12月16日02:55至12月17日14:55 SGT（36小时）。今天三个官方公告页面均恢复为当日批次，不再沿用昨日的陈旧缓存。\n\n| 官方来源 | 公告日期 | 总条目 | 新投稿 |\n|---|---|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月17日 | 140 | 82 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月17日 | 359 | 74 |\n| [cs.LG](https://arxiv.org/list/cs.LG/new) | 12月17日 | 394 | 124 |\n\n通过官方公告关键词定位、近期列表及补充索引，核查7篇今日新公告与1篇昨日遗漏的严格A级论文。合计A级1篇、B级5篇、C级2篇。尚未穷尽全部公告及 replacement 的版本差异；此为确认收录数，不是全部相关论文数量。最重要的是 ARISE：执行前直接审查冻结 VLA 的动作块，离线进化共享技能树，并通过源任务和哨兵任务的真实仿真评测验收。\n\n## 2. A级：ARISE（12月16日批次补漏）\n\n### ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree\n\n2612.24235v1，12月15日提交；[补充公告索引](https://arxivsignals.io/papers/2612.24235)标为12月16日。作者 Mu Huang、Yubin Hu、Liangjun Xing、Kerui Ren、Tao Lu、Bo Dai、Yinghao Xu；复旦大学、蚂蚁集团 Robbyant、上海交通大学、布朗大学、香港大学、香港科技大学。\n\n[原文](https://arxiv.org/html/2612.24235v1)\n\n标签：Pre-execution Rehearsal、Frozen VLA、Shared Stage Modules、Selective Gating。\n\n核心问题：能否在物理动作造成不可逆错误之前修订策略提案，并将纠错知识跨轮保留？一句话总结：外层 VLM 审查 TCP 轨迹，离线将失败原因转化为阶段规则，以实际执行结果筛选共享技能树的更新。\n\n在线使用图像、动作轨迹和按需3D定位，按当前阶段的约束检查、修改或放行动作。离线依次进行 episode 归因、任务规则修订、跨任务模块合并。任务专属修改须提高该任务开发成功率；共享模块修改须提高来源任务表现且不降低任何抽查的哨兵任务。使用新开发初态，而非仅对历史文本反思。进化对象同时包含任务专属规则与共享模块，并非单一通用候选每轮全量晋升。\n\n| 评测（表I） | 原策略 | ARISE |\n|---|---:|---:|\n| RoboTwin Hard，π0.5 | 76.8% | 94.2% |\n| RoboTwin Hard，LingBot-VLA2 | 92.8% | 96.0% |\n| RoboDojo，InternW0-Δ | 24.0% | 58.1% |\n\n50项 RoboTwin、42项 RoboDojo，每任务5个开发 seed、10个独立测试 seed；在线与离线均使用 GPT-6.2 Astra high。RoboTwin 上同 VLA 与 VLM 的 Harness VLA 为84.6%、Spotter 为71.8%；平均耗时分别8.3、7.1分钟，ARISE 为6.7分钟，但单独 π0.5 仅3.1分钟。三轮进化相对初始化树的测试增益为7.0和11.4 pp，不应将相对原策略的全部收益归为 RSI。10任务×10 seed 消融中，移除执行前审查使 SR 从90%降至75%，决策次数8.94增至13.37。真机两任务各5次，直接 Astra 3/10、迁移技能后10/10。\n\n共享模块降低存储文字冗余，选择性验收只复评46/92任务；并不保证所有未抽查任务无回归。局限是外部 VLM 的审查延迟及准静态场景假设。尚未核实公开完整技能树、代码及最终配置。\n\n## 3. B级：Agentic Robot 机制\n\n### B1. SkillGEM: Agentic Skill Discovery through Action-Effect Mining - A Case Study on Real-World Robot Garment Manipulation\n\n2612.25417v1，12月15日提交，17日官方公告。Jieao Shi、Yudi Lin、Chongkai Gao、Yoonchang Sung、Lin Shao；NUS、NTU、RoboScience。\n\n[原文](https://arxiv.org/html/2612.25417v1) · [项目](https://whiteeurya.github.io/SkillGEM/) · [代码](https://github.com/WhiteEurya/SkillGEM)\n\n标签：Action-Effect Mining、Skill Discovery、Real Robot、Failure-Guided Consolidation。\n\n核心问题：如何从原意之外的有益物理效果发现可复用技能？先在一件衣物上探索，记录动作预期和真实结果，再离线寻找有助于解决反复失败状态的意外效果，将其写成基于可见衣物结构的适用条件、动作规则和终止条件。冻结技能库后在新衣物上部署，底层控制器和 Astra high 不变。\n\n| 真机展开评测 | 原 Agent | SkillGEM |\n|---|---:|---:|\n| 来源衣物 | 13/15 | 15/15 |\n| 七件未见衣物 | 55/105 | 98/105 |\n| 未见衣物困难人工初态 | 10/35 | 30/35 |\n\n未见衣物每件10个自动复位和5个人工复位案例。主要贡献是技能获取与独立迁移验证；历史证据筛选并不等于每次新技能均经过配对执行晋升，故保守列B级而非严格A级。公开仓库实际有 prompts、skills、assets，论文附录也给出四类技能；完整控制与评测运行链未复现。范围局限于衣物展开。\n\n### B2. Can Astra Guide a VLA to Solve RoboMME? A Self-Evolving Harness for Memory-Dependent Manipulation\n\n2612.26742v1，12月16日提交，17日公告。Xingping Chen、Zihao Mo、Yimin Chen、Yu Lu、Zhanghui Kuang、Guanbin Li；中山大学、TengenX。\n\n[原文](https://arxiv.org/html/2612.26742v1)\n\n标签：Adaptive Delegation、Grounded Subgoal、Cross-Episode Memory、Frozen VLA。\n\n核心问题：如何减少高层审查而保留记忆依赖任务的控制能力？Astra 查询历史图像，生成接地子目标，为冻结 GroundSG π0.5 分配预算并配置可提前触发审查的监控器。执行后新增或修订经验，包括预算建议和时序目标判断。\n\n| RoboMME（16任务×50试验） | SR |\n|---|---:|\n| SimpleMemVLA（引用） | 88.3% |\n| 直接 Astra（引用） | 92.1% |\n| Three-tier Astra（引用） | 79.1% |\n| 本方法 | 97.1%（777/800） |\n\n54.93%的控制步无需额外审查。在10个匹配 StopCube seed、冻结同份经验的消融中，逐块审查10/10成功，委托执行9/10；共同成功的9个 seed 平均耗时513.2降至285.6秒，全部10次试验的总输入 token 30.63M降至12.05M。\n\n重要协议差异：每任务前5个官方测试 episode 可根据成败更新经验，后45个仅在失败时更新，全部计入97.1%。经验入库是结构、适用条件和证据检查，不是独立候选性能验收。故归B级测试时跨轮适应，不认定严格A级或冻结 held-out SR。未核实完整 Harness、最终经验库及评测入口公开状态。\n\n### B3. XR-Harness: Unified Embodiment Primitives for Physical Foundation Models\n\n2612.26417v1，12月16日提交，17日公告。X Square Robot Team，详细作者见[原文](https://arxiv.org/abs/2612.26417)。\n\n[全文](https://arxiv.org/html/2612.26417v1) · [项目](https://x2robot.com/pages/xr-harness) · [代码](https://github.com/X-Square-Robot/xr-harness)\n\n标签：Robot Agent Protocol、Asynchronous Runtime、Measured State、Concurrent Control。\n\n核心问题：跨机器人接入与异步推理如何避免陈旧观测和控制冲突？RAP 提供运行时可发现的能力接口，将真实测量与命令状态分离；不同频率的规划、监控、执行及人工接管通过原子状态检查和控制权约束协调。修改对象是统一运行时与物理接口，而非跨轮自动晋升。\n\n| 桌面机器人冷启动（每组10次） | 无RAP | 有RAP |\n|---|---:|---:|\n| 首动作成功 | 9/10 | 10/10 |\n| Token | 3.09M | 1.13M |\n| 首动作时间 | 513.3s | 154.7s |\n\nRoboDojo 42任务，Astra 四维平均 Score 75.5、SR 69.3%；DeepSeek-V4.1-Flash-1214 为45.9、37.7%。四维 Score 与 SR 不可混用；冷启动加速也不是每个 episode 的生成加速。真实并发日志展示热修改与竞争拒绝，但不是 RSI 候选保留。仓库已见 rap-runtime、xr-brain、xr-cerebellum、deploy 和部署说明；未复现主表或核验全部运行依赖。\n\n### B4. Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO\n\n2612.26338v1，12月16日提交，17日公告。Chen Chen、Jiawei An、Jun Ma、Jinming Ma、Haiyi Liu、Shiyi Chen、Haiyan Mao、Chun Zhang、Minglei Li；清华大学、北京航空航天大学、Simple AI。\n\n[原文](https://arxiv.org/html/2612.26338v1)\n\n标签：Phase-Aware Monitoring、On-demand Recovery、GRPO。\n\n核心问题：如何在代码连续执行期间减少高层验证调用？阶段条件化监控器读取至多3秒的因果双视角窗口，输出简短描述和异常布尔值；异常时暂停脚本交由 Agent 决定恢复或继续。训练动态优先采样判断困难的窗口；不修改原控制策略。\n\n| Qwen3.5-9B 离线测试 | 基础模型 | 训练后 |\n|---|---:|---:|\n| 异常召回 | 19.82% | 96.40% |\n| 误报率 | 3.77% | 0.26% |\n\n训练78轨迹、独立测试20轨迹607窗口、泛化35轨迹1606窗口；泛化召回98.31%、误报2.80%。每窗口独立采样8次并按响应计分，不能解释为在线 episode 的误报率。动态分层训练335.91 GPU-hours，对照均匀采样961.52。ASPIRE 的27B监控器有恢复成功示例，但没有充分端到端 SR 与延迟对照。归B级运行时检测及权重训练，不属于跨轮 Harness RSI；代码和最终权重未核实。\n\n### B5. TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning\n\n2612.26920v1，12月16日提交，17日公告。Zeyi Liu、Kexian Li、Yicong Ye、Yudong Lin、Haoyuan Deng、Hongye Cao、Chunhua Yang、Weihua Gui、Keke Huang、Ziwei Wang；机构未核实。\n\n[原文](https://arxiv.org/html/2612.26920v1)\n\n标签：Pre-execution Intervention Review、RoleWorld、Progress Prediction、Real-Robot RL。\n\n核心问题：自动恢复动作如果本身不可靠，是否会污染真机 RL 数据？先由分层纠错技能生成动作，再以 RoleWorld 预测任务角色掩码、深度及进展，过滤预计损伤当前进度的恢复提案。\n\n| 六项真机任务（表中均值） | UniIntervene | TrustIntervene |\n|---|---:|---:|\n| 人类干预步比例 | 22.6% | 13.6% |\n\n最终平均 SR 报告93.8%；每任务30条示范用于世界模型和早期RL。改进对象包括干预运行时与学习策略；这里的预测审查并非形式化安全保证，也不等于冻结 VLA 对自身完整调用的成功概率判断。未核实最终模型、独立测试次数与代码发布。\n\n## 4. C级：评测与研究工具\n\n### C1. Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators（TwinTrial）\n\n2612.26425v1，12月16日提交，17日公告。Qin Zhao、Haobo Li、Yanhong Zeng、Xinyang Wang、Zeyu Lou、Yujun Shen、Bo Dai；机构未核实。\n\n[原文](https://arxiv.org/html/2612.26425v1)\n\n标签：Paired Evaluation、World Model Reliability、False Failure。\n\n核心问题：世界模型给出正确的策略总体排名，能否替代真实候选验收？TwinTrial 以同一批419条真实 Franka 试验的初始帧对齐开环动作重放和闭环生成评测，包含三种策略并使用经真人标签校准的判定器。\n\n| 指标 | 结果 |\n|---|---:|\n| 真人与真实视频判定器一致率 | 97.1% |\n| 开环世界模型与真实单次结果一致率 | 39–61% |\n| 闭环世界模型与真实结果一致率 | 48–52% |\n| 真实重复试验一致率 | 71% |\n\nEgo-100k 即使策略排名完全正确，仍有46%个体判定错误、SR低估43 pp。错误主要是将真实成功误判为失败。世界模型不能仅凭总体相关性作为严格晋升裁判；需要配对可靠性及拒判校准。该工作属于评测而非机器人 Harness 演化，完整数据与评测器发布未核实。\n\n### C2. Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution\n\n2612.26114v1，12月16日提交，17日公告。Jin Cao、Wenkun He、Shixun Huang、Haonan Ge、Yunze Liu、Jing Wang、Yunong Liu、Peter Yichen Chen、Zhen Dong、Yuke Zhu、Linxi Jim Fan、Song Han、Han Cai；NVIDIA。\n\n[原文](https://arxiv.org/html/2612.26114v1) · [项目与代码入口](https://jin-cao-tma.github.io/narcissus/)\n\n标签：Digital Twin、Hardware Stress、Failure-Driven Rule Evolution、Real Feedback。\n\n核心问题：视觉逼真的数字孪生是否能支持真实硬件上可靠的 Agent 迭代？将物理仿真和离线高质量渲染解耦，配置硬件扰动与恢复，利用真实日志校准场景并修订任务执行规则。\n\n| 评测 | 结果 |\n|---|---|\n| 仿真120块拼图 | 51→120块，五条失败驱动规则 |\n| 真机35块 Cat | 校准后35/35，一次试验；两种基线各0/3成功 |\n| 真机迁移 | 五个未见布局，无安全停机或人工复位 |\n\n覆盖24种机器人平台，但并非24种均有定量策略泛化结果。拼图块数不等于 episode SR。存在固定权重的任务程序迭代，尚未核实明确候选晋升门槛与通用 Harness 跨任务回归，暂归C级基础设施及A级边界。作者提供代码入口，但未核实最终规则、完整孪生资产及运行链。\n\n## 5. 更新、排除与研究判断\n\nLento 1.0 于12月16日修订为[v2](https://arxiv.org/html/2612.18627v2)，17日列入 replacement。已打开[v1](https://arxiv.org/html/2612.18627v1)及v2，尚未完成实验表、训练数据和开源差异核验，不认定为实质更新。精选库远端读取未发现其已有 arXiv ID，不新增条目。\n\n昨日待核 RTGR、AGenCode 已取得全文，尚未完成完整机制及产物验收核查；今日 RoboQuiz、MOSAIC、Cardea、LLM²RBTP 等亦为后续候选，不冒充完成分析。排除 RSIGraph（非具身推理）、普通 VLA 训练及 EtherWM 等独立世界模型生成。12月16日已归档的 AtomHarness、APXInf-RACE、SPAR、Re-Frame、Emerge-Harness 不重复计数。\n\n研究判断：ARISE 与冻结 VLA 执行前自评最接近，但其外部 Astra 每动作块进行几何审查，直接修改轨迹；轻量内部成功概率头的区别应落在预测整次调用、低额外延迟和向上层提出指令修订，而非仅强调执行前判断。建议使用相同冻结策略和动作候选，将外部审查与内部读出分别评估，报告误拒绝、进展损伤及端到端收益。\n\nARISE 的源任务加哨兵验收是 Red Queen 局部实验与全开发集晋升的重要对照；RoboMME 的测试时经验更新则需与冻结独立验证严格分开。FMSA 与 SkillGEM 可分别启发 Student 失败窗口触发和基于真实效果的教师纠错，但不可直接将离线窗口召回或历史证据筛选当作实际恢复成功。TwinTrial 进一步提示，以世界模型代替真实执行来验收局部候选，需要先验证单案例判定一致性。\n\n本次限制：三类公告均可读取，但未逐篇筛完全部条目及 replacement；昨日补漏尚未完全结束，公开代码与模型没有实际复现。本次未确认精选库中任何已有ID的实质版本变化，不修改 data/papers.json。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)"
+}
