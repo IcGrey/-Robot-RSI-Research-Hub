@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-18",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "COHERE、PEAR-Go、Native-RUA、WorldRUA、ToyBlocks；HexaShell v4 跨基准蒸馏实质更新。",
+  "items": [
+    {
+      "id": "2612.27471",
+      "title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.27471"
+    },
+    {
+      "id": "2612.29072",
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.29072"
+    },
+    {
+      "id": "2612.28879",
+      "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.28879"
+    },
+    {
+      "id": "2612.29099",
+      "title": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.29099"
+    },
+    {
+      "id": "2612.27334",
+      "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.27334"
+    },
+    {
+      "id": "2610.23479",
+      "title": "HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World",
+      "priority": "B",
+      "kind": "update",
+      "version": "v4",
+      "url": "https://arxiv.org/abs/2610.23479"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-18（新加坡时间）\n\n## 1. 检索范围与新增结论\n\n窗口：12月17日03:00至12月18日15:00 SGT（36小时）。本次三个 arXiv 官方公告页面均显示12月18日批次。\n\n| 官方分类 | 公告日期 | 总条目 | 新投稿 |\n|---|---|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月18日 | 150 | 85 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月18日 | 480 | 129 |\n| [cs.LG](https://arxiv.org/list/cs.LG/new) | 12月18日 | 480 | 157 |\n\n通过官方公告关键词筛选、补充搜索及单篇 HTML 原文，完成5篇新论文重点分析及1篇实质版本更新。严格A级尚无确认收录，COHERE 是最接近的边界工作：真实跨轮共享技能库演化已成立，但每项修改在晋升前的物理收益验收不足。B级4篇新论文、C级1篇新论文，另有B级更新1篇。尚未穷尽所有公告和 replacement，不将已确认数量视为全部新增数量。\n\n今日重点：COHERE 的无人真机异步演化，PEAR-Go 的分轮推理长度奖励及上下文裁剪，Native-RUA 的低延迟解码与闭环训练，WorldRUA 的执行前几何检查，以及 HexaShell 新增的跨基准蒸馏实证。\n\n## 2. B级：COHERE（A级边界）\n\n### Scaling Unattended Evolution of Robot-Use Agents in the Real World\n\n2612.27471v1；12月16日首次提交，12月18日官方公告。Ting Mao、Bin Qiu、Kai Cheng、Hao Shi、Yiming Meng、Yanming Shao、Yao Mu、Ping Luo；浙江大学、Kinetix AI、东南大学、香港大学、上海交通大学。\n\n[全文](https://arxiv.org/html/2612.27471v1) · [项目](https://hydrofoooil.github.io/COHERE/)\n\n标签：Unattended RSI、Asynchronous Evolution、Shared Skill Library、Real Robot、Action Pipelining。\n\n核心问题：如何避免真机自我改进被人工复位、串行反思和机器人等待模型推理所限制？一句话总结：执行和复位共享低层 Agent，后台 Writer 与 Reviewer 同步演化跨本体技能库，机器人不必等待研究过程结束。\n\nExecutor 与 Resetter 各有高层规划器，低层 Agent 接收匿名化子目标并回报进展。后台 Writer 读取完整跨层轨迹，把重复操作固化为 Python 工具或 Markdown 技能；工具需通过沙箱单元测试，Reviewer 审核通用性、安全性及证据，获准修改在下一 episode 边界合并至 Git 管理的共享库。各机器人的本体差异由 IK 与碰撞模型适配。运动入队后立即返回，队列清空或出错才传回图像。\n\n| 原文第IV节 | 结果 |\n|---|---:|\n| 真机运行规模 | 5台双臂站、200.6 robot-hours、311 episodes |\n| 人工干预 | 0 |\n| 获准修改 | 137次 |\n| 初始/最终工具数 | 4 / 37 |\n| 初始/最终技能数 | 2 / 53 |\n| 两个冻结库快照，10项任务 | 初始完成2项，最终完成10项 |\n| 跨本体使用新增技能/工具 | 44/51、29/33 |\n| 机械臂运动时间与推理重叠比例 | 93.9% |\n\n这里的2/10→10/10是完成任务数，不是多初态重复试验估计的稳定 SR；93.9%也不是整体推理延迟降幅。各主要 Agent 使用 GPT-6.3 Astra，推荐器使用 Claude Haiku 5.5。库可跨部署保留并由新会话使用，说明不是单 episode 记忆。\n\n验收边界：论文算法1明确提供单元测试、人工设计的 Reviewer 审核准则、版本保留和随后真实执行；但没有规定每个新技能必须先做新旧候选配对物理试验，或对独立开发集回归检查后才能合并。因此保守归 B 级、A级边界，而非否认其真实跨轮演化。未核实10项任务的完整初态清单与独立未见任务重复试验；高速动态操作仍受推理延迟约束。项目页有真机演示，未核实完整代码、最终库及137次更新记录的公开下载。\n\n## 3. B级：RUA 加速与执行接口\n\n### B2. PEAR-Go: Learning to Use Robots Efficiently\n\n2612.29072v1；12月17日提交，18日公告。Zigeng Chen、Zhenxiong Tan、Ruonan Yu、Xinchao Wang；新加坡国立大学。\n\n[全文](https://arxiv.org/html/2612.29072v1) · [代码](https://github.com/czg1225/PEAR-Go) · [模型](https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO) · [原子任务数据](https://huggingface.co/datasets/Zigeng/LIBERO-Atomic)\n\n标签：Thinking Allowance Reward、Atomic-Task RL、Context Dropping、Inference Efficiency。\n\n核心问题：二值终止奖励既无法区分部分进展，也不鼓励短推理。方法从 Qwen3.8-27B 开始纯 RL，先练短原子任务，再训练短完整任务及全部任务；首轮允许3500个 thinking tokens，后续每轮1000个，成功奖励仅按超出部分折扣，失败仍为0。这样不会因多一次必要的纠错而直接惩罚整轮决策数。推理侧 ACD 保留首轮、最近一次夹爪动作及其后的推理与图像，保留全部动作和机器人状态。\n\n| 基准（表2及第4节） | PEAR SR | PEAR-Go SR | 输出 token/episode：PEAR → PEAR-Go |\n|---|---:|---:|---:|\n| LIBERO，2000次 | 73.4% | 76.5% | 58.8k → 13.0k |\n| LIBERO-PRO，8000次 | 61.8% | 63.3% | 72.0k → 14.4k |\n| LIBERO-Plus，10030次 | 60.7% | 64.8% | 77.6k → 14.2k |\n| RoboLab-120，1200次 | 20.4% | 26.8% | 195.8k → 38.6k |\n\nACD 单独用于原 PEAR 时，LIBERO 每轮上下文44.9k→26.9k，SR仅下降0.4 pp；PEAR-Go 加 ACD 在 RoboLab 的上下文72.1k→22.3k，但输出38.6k→50.7k，SR由26.8%降至24.9%。不能假定上下文压缩没有代价。图9按单B200每生成 token 11.3 ms 报告平均动作延迟加速6–11倍，并非完整真机 episode 加速。\n\n训练约3000 B200 GPU-hours，对照约33000 H100 GPU-hours，不是同硬件精确计算成本对照。标准 LIBERO 训练与评测使用相同任务和初态，未见扰动基准的证据更重要；Spatial 和 Long 的标准 SR 并未全面提升。改进对象是模型权重与推理上下文策略，最优 checkpoint 根据训练 rollout 选取，不属于 Harness RSI。\n\n开源核查：仓库明确给出三阶段训练、评测入口及 ACD 独立模块；HF 模型页与 LIBERO-Atomic 数据页均可访问，数据含12492个短任务。模型文件列表读取失败，未实际下载完整权重或复跑。该工作对减少 RUA 输出 token 的奖励设计和长上下文管理都有直接参考价值。\n\n### B3. Native-RUA: Learning to Use Robots Beyond Action Policies\n\n2612.28879v1；12月17日提交，18日公告。Zidong Wang、Bolun Wang、Zile Wang、Runjia Qian 等21位作者；Riemann Dynamics、香港中文大学、上海交通大学、清华大学、南洋理工大学。\n\n[全文](https://arxiv.org/html/2612.28879v1) · [代码](https://github.com/WZDTHU/NativeRUA) · [模型与数据](https://huggingface.co/collections/Good-Fellow/nativerua)\n\n标签：Native Code Agent、Event-Bounded Execution、Recovery-Preserving SFT、Speculative Decoding。\n\n核心问题：如何同时获得准确3D定位、可恢复的多动作执行和实时推理？一句话总结：9B VLM 直接生成以物体为锚点的 Python 子目标，运行时按物理事件反馈，使用专项训练的草稿模型提高解码速度。\n\n模型在纯 RGB 图像定位2D点，利用标定几何获得3D锚点；运动代码按物体相对位姿表达，异常立即中断并刷新相关观测。状态版本管理避免重复使用失效坐标。CPT、SFT、在线 RL 与新成功轨迹的 consolidation SFT 交替；失败后有效的纠错监督可保留，RL 对失败轨迹的早期正确定位不一律施加负奖励。\n\n| 基准（分别训练的9B checkpoint） | SR |\n|---|---:|\n| RoboDojo，42任务、3 seed、6300次 | 51.3% |\n| RoboTwin，50任务、100初态/条件，clean | 70.8% |\n| RoboTwin，随机场景 | 55.6% |\n| LIBERO，2000次 | 95.8% |\n| LIBERO-PRO，7900次 | 74.2% |\n| LIBERO-Plus，10030次 | 83.3% |\n\nRoboTwin 训练仅 clean；LIBERO 训练包含自行生成的扰动，但不使用官方 PRO/Plus 测试拆分。不是一个 checkpoint 同时取得上表所有结果。\n\n| 单 RTX 5090，LIBERO 专项速度评测 | 解码 tok/s | 每次调用 |\n|---|---:|---:|\n| 无缓存 BF16 | 91.8 | 4.96 s |\n| 前缀缓存 + 专项 speculative decoding | 341.4 | 1.43 s |\n| FP8 | 810.0 | 0.88 s |\n| 混合 FP4/FP8 | 1009.7 | 0.75 s |\n\n专项草稿模型使用6862条训练池生成调用，4张 A800 训练28分钟；每8 token 验证平均接受7.22 token。输出约380 tokens/调用。混合精度速度测试在1200个 held-out episodes 中 SR 为92.8%；量化配置不应与不同引擎的完整主表直接相减。完整 episode 耗时29.5秒降至12.9–13.4秒，动作执行成为主要瓶颈。这是提高 decode throughput 的路线，不是仅减少输出长度。\n\n改进对象是模型权重、训练和执行接口；真实 RL rollout 不等于统一 Harness 候选晋升。动态、可变形物体和真机在线 RL 仍有限。GitHub 已列训练脚本、部署配置和4个 BF16 checkpoint；HF 集合实际有4个模型与1个数据条目，未逐一核验权重分片及加速引擎完整复现。\n\n### B4. HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks\n\n2612.29099v1；12月17日提交，18日公告。Baorui Ma、Qihao Sun、Jiahui Yang、Zhiqiang Wang、Zheyuan Jiang、Chen Yu；原文部分作者署名 ScalaBot。\n\n[全文](https://arxiv.org/html/2612.29099v1)\n\n标签：Explicit Physical State、Dry Run、Contact Reflex、Task-Agnostic Interface。\n\n核心问题：Agent 的任务专属经验是否在掩盖执行器对几何和接触状态的缺乏建模？方法使用冻结 Astra，在机器人运动前构建显式几何和在手物体状态，执行零环境步的轨迹检查，并以腕部视觉及接触反馈纠正实际状态。任务层仅提供成功标准及可选的无数值定性提示，不保存任务专属程序。\n\n| RoboDojo，2100 episodes（seed0/1/2） | 五维平均 SR |\n|---|---:|\n| Q0-Preview（引用榜单） | 68.87% |\n| WorldRUA，无提示 | 71.74% |\n| WorldRUA，有提示 | 74.44% |\n| 无提示、移除 dry run | 67.31% |\n| 无提示、移除腕部感知与反射 | 63.68% |\n\nRoboVoLo 126个未见任务，关闭任务层并替换本体模型后 SR 89.7%，VoLoAgent 完整版引用值41.8%。RoboDojo 无提示仍有任务成功标准，不是完全无任务先验；有提示版本在34项非Open任务使用定性提示。不同榜单模型与协议不完全相同，主表是作者评测，尚未独立复现。无跨轮候选晋升，属固定但有创新的执行机制。论文表示将发布代码，未核实完整最终 Harness 的公开文件。\n\n## 4. C级：ToyBlocks\n\n### ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation\n\n2612.27334v1；12月16日提交，18日公告。Naman Shah、Yejin Kim、Rohun Tripathi、Sumeet Batra 等；Allen Institute for AI 主导，完整合作机构见原文。\n\n[全文](https://arxiv.org/html/2612.27334v1) · [代码](https://github.com/allenai/ToyBlocks) · [项目](https://allenai.github.io/ToyBlocks) · [数据](https://huggingface.co/datasets/allenai/toyblocks-v2-1M-data) · [模型](https://huggingface.co/collections/allenai/toyblocks)\n\n标签：Controlled Scene Generation、Failure Attribution、Oracle Substitution、Counterfactual Evaluation。\n\n核心问题：如何分别控制任务难度、布局和执行器能力，以诊断失败原因？方法将符号任务规范用于自动生成初态、技能序列、示范和谓词验收。可将分层策略的某一级替换为 oracle，从而区分规划及执行瓶颈；也支持从失败状态继续生成数据。\n\n| 原文表4，未见积木的三字母堆叠 | Easy SR | Medium SR | Hard SR |\n|---|---:|---:|---:|\n| 端到端微调 π0.5 | 0.5% | 0% | 0% |\n| Molmo2-4B + ManiFlow | 57.0% | 32.5% | 17.5% |\n| Molmo2-4B + 低层 oracle | 83.0% | 42.5% | 26.0% |\n\n训练用32k Easy、22k Medium、23k Hard 示范，保留6种字母、2种数字、4种颜色积木作为未见对象。真机堆叠中，两种仿真训练策略在分布内区域均7/10；未见区域随机初态训练6/10、固定初态训练0/10。oracle 是研究诊断而非可部署 Agent 的额外输入，不能将其成绩当作普通方法 SR。适用范围主要是积木操作，并非通用家务。公开仓库可见 src/toyblocks、scripts、tests，数据及模型集合可访问，未复跑完整数据生成和主表。没有自主修订与候选晋升，归C级。\n\n## 5. 已有论文实质更新\n\n### B级更新：HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World\n\n2610.23479v4；10月16日首次提交，12月17日修订，18日 replacement。Hongcheng Gao、Jianshu Zeng、Alex Zhou 等；HexaFuture。\n\n[v3](https://arxiv.org/html/2610.23479v3) · [v4](https://arxiv.org/html/2610.23479v4) · [代码](https://github.com/HexaFuture/HexaShell)\n\n对比 v3/v4 目录、正文与新增表6、表7，确认 v4 增加 HexaRUA-27B 的跨基准 SFT、RL 和真实机器人迁移实验；v3 未包含 HexaRUA。这不是简单更换标题。共享 API 将不同仿真器中的完整代码执行轨迹转成同一训练格式，汇集10698条成功轨迹（RoboDojo 4486、RoboCasa365 2371、RoboTwin 3841），冻结视觉编码器，对 Qwen3.8-27B 做两轮 SFT。\n\n| 表6，未参与训练的测试 episodes，无技能 | RoboDojo | RoboCasa365 | RoboTwin |\n|---|---:|---:|---:|\n| 原 Qwen | 16.5% | 5.3% | 43.2% |\n| 仅 RoboDojo SFT | 28.1% | 14.4% | 52.3% |\n| 三基准联合 SFT | 31.5% | 20.4% | 69.2% |\n\n进一步 RL 将 RoboDojo SR 提至39.6%；真机六任务、每任务5次，原模型3/30、纯仿真 SFT 21/30、真机数据 SFT 23/30，由 Astra 根据观测判断结果。以上是权重迁移证据，不是失败状态局部教师纠正的独立消融，也不是统一 Harness 进化的收益。更新版还包含更强模型与新版 Harness 的榜单评测，不能将跨版本总成绩差额只归因于 Harness。公开代码仓库可访问，但未找到 HexaRUA 最终权重、全部训练轨迹及新实验的明确发布记录。\n\n## 6. 待核、排除、去重与研究判断\n\nCaPtain v3（[v2](https://arxiv.org/html/2610.40799v2)、[v3](https://arxiv.org/html/2610.40799v3)）已打开，两版章节结构基本一致，尚未完成指标和产物差异审计，不认定实质更新。Uni-MapX v2（[arXiv](https://arxiv.org/abs/2612.22483)）也在 replacement，待比较。VTA v2（[arXiv](https://arxiv.org/abs/2612.19032)）公告说明修改作者与机构，不据此认定机制更新。COOK-E、RAC-Nav 为协作与实时导航评测候选，未完成全文分析；ContrastFlow 属冻结策略内部引导的边界工作，暂不正式收录。排除普通策略适配 URA、独立 WAM SpikeWAM 等非目标工作。\n\n已回读12月15–17日归档条目，今日6条均未在这三份日报中以同一ID/版本出现；ARISE、XR-Harness、AtomHarness 等不重复计数。更早历史及昨日全部待核项未穷尽检索。精选库暂未定位可安全追加的已存在对应记录，不自动新增或覆盖。\n\n对统一 Harness RSI：COHERE 的复位 Agent、共享跨本体库和非阻塞 Writer–Reviewer 值得借鉴；需要补上 Red Queen 的真实候选局部配对实验与完整开发集晋升，区分软件审核通过和行为收益通过。ToyBlocks 的 oracle 替换与受控未见布局可用于诊断能力瓶颈及 ADP 场景生成。\n\n对 Agent–VLA 双向接口和执行前自评：WorldRUA 的几何 dry run 检验候选动作是否满足可达/碰撞条件，并不是整次冻结 VLA 调用成败预测。可将几何检查作为低成本对照，在同一初态、指令、预算下测量误拒绝与真实进展损伤。\n\n对 RUA 蒸馏及实时化：PEAR-Go 的逐轮 allowance 不惩罚必要的额外纠错轮，适合与 Student 失败分支上的教师监督联合研究。建议在相同纠错动作及数据量下对比短监督、长监督和按轮长度奖励，并同时报告恢复率、输出 token 和端到端延迟。Native-RUA 说明即使输出长度不变，专项草稿模型也可能显著降低延迟；应将模型 decode 吞吐、输出长度及调用次数分开消融。HexaShell 则提供成功轨迹联合 SFT 对照，不能替代 Student 自己造成的失败状态纠错实验。\n\n本次限制：三个公告可访问，但未完成全部条目及版本差异核查；开源检查到仓库、模型/数据发布页和运行说明层级，未实际执行训练、下载全部权重或复跑机器人。日期按 arXiv 原文标记的提交日及官方列表公告日分别记录。今日正文的确认收录数量不代表全部相关新增。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_source_sha256": "be80b8ec5e84af1c1c5ba9b49c4185b269fc2efc7f6774c6ca95441a784d0a42",
+  "archive_status": "partial"
+}
