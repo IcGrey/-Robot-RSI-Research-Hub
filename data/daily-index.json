@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-19",
+    "summary": "周末无新常规公告；补核 AGenCode 的任务级闭环代码演化与 RTGR 的人类辅助技能验收，均不计为今日新增。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-18",
     "summary": "COHERE、PEAR-Go、Native-RUA、WorldRUA、ToyBlocks；HexaShell v4 跨基准蒸馏实质更新。",
     "archive_status": "full"
