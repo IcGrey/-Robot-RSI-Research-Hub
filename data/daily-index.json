@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-22",
+    "summary": "12月22日公告覆盖不完整；补读 The Evaluator Within 与 DexSkydive，分别关注VLA内部风险评分和高低频实时控制接口。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-21",
     "summary": "AuroRUA失败轮反思回放、EdgeRunner技能图、PFO执行前筛查、RelVerify进展监控、持续RUA、InterHarness及DiMuRe v2实质更新。",
     "archive_status": "full"
