@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-23",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "EvoDex共享能力验收、RoboNemesis主动反例生成、RUA-Arena冻结迁移评测；Datum与AsyncRUA提供4B纠错训练及纯调度加速对照。",
+  "items": [
+    {
+      "id": "2612.32395",
+      "title": "EvoDex: Unlocking Complex Dexterous Manipulation with Self-Evolving Agents",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.32395"
+    },
+    {
+      "id": "2612.35234",
+      "title": "Keep Moving, Robot",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.35234"
+    },
+    {
+      "id": "2612.35146",
+      "title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.35146"
+    },
+    {
+      "id": "2612.36391",
+      "title": "ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.36391"
+    },
+    {
+      "id": "2612.36158",
+      "title": "LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.36158"
+    },
+    {
+      "id": "2612.37516",
+      "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.37516"
+    },
+    {
+      "id": "2612.35259",
+      "title": "RoboNemesis: Active Testing of Agentic Robotics",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.35259"
+    },
+    {
+      "id": "2612.24820",
+      "title": "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention",
+      "priority": "B",
+      "kind": "update",
+      "version": "v2",
+      "url": "https://arxiv.org/abs/2612.24820"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-23（新加坡时间）\n\n## 1. 检索范围与结论\n\n窗口：12月22日02:59至12月23日14:59 SGT（36小时）。\n\n| 官方分类 | 最新公告 | 总条目 | 新投稿 |\n|---|---:|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月23日 | 161 | 84 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月23日 | 492 | 119 |\n| [cs.LG](https://arxiv.org/list/cs.LG/new) | 12月23日 | 455 | 129 |\n\n今日三个官方列表恢复当日批次，cs.RO recent 也确认22日有公告。结合昨日遗漏的第三方 [Embodied AI Radar](https://embodied-ai-radar.com/feed.html) 和关键词检索，重点收录7篇新论文及1篇实质版本变化补核。A级1篇、B级4篇、C级2篇，另有B级更新1篇。22日公告仍在36小时窗口内，补入未正式收录的工作。RoboNemesis、EvoDex 和 RUA-Arena 对统一 Harness RSI 与 ADP 最重要；Datum 对4B学生纠错训练尤为直接。尚未穷尽所有条目及 replacements。\n\n## 2. A级：EvoDex\n\n### EvoDex: Unlocking Complex Dexterous Manipulation with Self-Evolving Agents\n\n2612.32395v1；12月19日首次提交，22日公告（补充索引）。Jiadong Pan、Juncheng Mu、Boyi Li；香港中文大学、清华大学。\n\n[全文](https://arxiv.org/html/2612.32395v1) · [项目](https://matrix0721.github.io/Evodex_page/)\n\n标签：Capability Discovery、Targeted Practice、Regression-Gated Evolution、Dexterous Manipulation。\n\n核心问题：如何让灵巧操作 Agent 通过自主实践补足能力缺口，同时保留既有技能？一句话总结：将接触误差归因为能力缺口，执行专门练习，更新共享能力状态，再依据独立开发实例上的新旧能力成绩决定保留。\n\n方法结合多指接触推理和物理动作预测；从接触异常、物体运动误差、阶段切换失败中提取所需接触模式、期望效果及适用条件。针对缺口实际执行练习，修订技能和物理知识，并在线拟合动作预测修正模型。式16要求目标能力增益大于阈值、旧能力下降不超过容忍量，方可替换持久化能力状态，否则保留旧状态。属于跨任务共享技能与知识演化，不是每轮只改一个任务程序，也不是纯冻结全部内部参数的系统；基础大模型不做权重微调。\n\n| DexJoCo Rand-Full（表I、V） | SR |\n|---|---:|\n| π0.5 | 40.3% |\n| PyRUA-Dex + GPT-6 Astra | 81.0% |\n| GPT-6.1 Sol Base Agent | 74.5% |\n| EvoDex + GPT-6.1 Sol | 81.8% |\n| DeepSeek-V4.1-Flash Base Agent | 27.3% |\n| EvoDex + DeepSeek-V4.1-Flash | 65.5% |\n\nDexJoCo 11任务，另测 Bench2Dex 的26项双手任务、12种手本体及 HandsOn。16轮探索后报告上述成绩；Base Agent 本身保留 Harness 层修复与验证机制，因而38.2 pp差额不是纯粹的跨轮验收消融。Bench2Dex 通过1481次局部探测、71份探索历史积累80条技能。三项真机任务各20次，成功47/60（78.3%）。\n\n公平性与限制：未限制额外推理时间和 token，使用人类灵巧操作先验；阈值具体数值、每轮验收初态清单及是否全部旧任务回归尚未核实。跨任务能力库验收不等于统一完整 Harness 的全开发集晋升。项目页有演示和结果，尚未定位公开最终技能库、完整训练与评测代码。\n\n## 3. B级：Agentic Robot 机制\n\n### B1. Keep Moving, Robot（AsyncRUA）\n\n2612.35234v1；12月21日提交，22日公告（补充索引）。Shihua Zhang、Zhenxiong Tan、Shizun Wang、Qiuhong Shen、Xinchao Wang；NUS xML Lab。\n\n[全文](https://arxiv.org/html/2612.35234v1) · [项目](https://suhzhang.github.io/AsyncRUA/) · [代码](https://github.com/SuhZhang/AsyncRUA)\n\n标签：Asynchronous Execution、Speculative Forecasting、Command Correction、Motion Blending。\n\n核心问题：原生 RUA 能否在机器人运动期间完成下一次推理，消除动作间等待？在执行当前动作时预测下一指令；新观测到达后用预测指令作为 speculative decoding 草稿，必要时修正已开始执行的动作；相邻方向接近时提前平滑切换目标。冻结 SPAR-9B-RL-LIBERO-Fast，greedy decoding，每推理引擎一张 H100，20Hz控制。改进对象是调度与运动衔接，无跨轮候选晋升。\n\n| 同初态配对基准 | 同步 SR | 异步 SR | 同步/异步平均耗时 | 加速 |\n|---|---:|---:|---:|---:|\n| LIBERO，2000对 | 99.45% | 99.30% | 11.47/7.92 s | 1.45倍 |\n| LIBERO-Plus，10030对 | 90.15% | 90.50% | 12.91/9.51 s | 1.36倍 |\n| LIBERO-PRO，8000对 | 77.85% | 79.40% | 14.86/11.59 s | 1.28倍 |\n\nPRO使用40任务、4种扰动、每种50初态，不是仅8套件各10 seed的协议。时间包含失败例，不能将加速归因于输出 token 缩短。实验证据主要来自仿真及短输出指令模型，长代码、强接触任务和预测错误的真实物理代价尚需验证。公开仓库提供 setup.sh、demo.py、evaluate.py、模型及测试数据下载指引；未实际下载全部权重或复跑。\n\n### B2. Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents\n\n2612.35146v1；12月21日提交，22日公告（补充索引）。Chubin Zhang、Zhibin Wang、He Zhu、Xingrui Yu、Yikai Zhao、Yuhan Chen、Bo An、Lingkai Kong；香港大学、NTU、北京大学、A*STAR、中山大学。\n\n[全文](https://arxiv.org/html/2612.35146v1) · [代码](https://github.com/bennidict23/Datum-4B) · [项目](https://bennidict23.github.io/Datum-4B/)\n\n标签：Small RUA、Scripted Demonstrations、Recovery Augmentation、SFT、RL。\n\n核心问题：4B学生无法靠稀疏成功奖励启动 RL，能否不用强教师模型获得有效监督？以仿真真值脚本生成动作和解释，变换动作坐标表达，并实际注入早闭夹爪、抬升中断等错误，再由脚本从错误后的状态生成恢复监督。部署只读取普通观测。2543布局生成69177个决策，平衡后扩成98832条机器人训练记录，混入通用问答 replay；随后进行在线 RL。改进的是权重，而非 Harness RSI。\n\n| LIBERO四套件，2000次 | SR | H100等效训练 GPU-h | GPU-s/episode |\n|---|---:|---:|---:|\n| PEAR-27B（引用） | 74.4% | 约33000 | 948 |\n| Datum-4B-SFT | 74.3% | 37.5 | 86 |\n| Datum-4B-SFT+RL | 80.6% | 130.1 | 84 |\n\n基础4B直接 RL 仅4/1952成功。追加40次RL更新比SFT提高6.3 pp；30次更新时1622/2000成功，40次为1612/2000，并非单调提高。真机不同构型机器人零样本15/20。算力比1/880来自硬件峰值吞吐换算和对PEAR训练成本的估算，不含415 CPU core-hours数据生成及脚本开发；GPU秒也不是单次真实墙钟延迟。人工设计的真值脚本无法保证覆盖学生实际错误分布。仓库实际提供生成、SFT、RL及评测入口，并明确RL发布代码的GPU验证仍待完成；[SFT权重目录](https://huggingface.co/benni23/Datum-4B-SFT/tree/main) 本次访问失败，未核实全部分片。通用 replay 包含 MMLU-Pro 测试样本，该项不适合作独立泛化证据。\n\n### B3. ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting\n\n2612.36391v1；12月22日提交，23日官方公告。Wangyu Sun、Shuai Li、Yuhua Zheng、Naimeng Cang、Suoquan Wu、Yihong Zhao；国科大杭州高等研究院（原文署名）。\n\n[全文](https://arxiv.org/html/2612.36391v1)\n\n标签：Full Duplex、In-Generation Interleaving、Revocable Contract、Force Feedback。\n\n核心问题：如何让机器人在运动及接触过程中接收新指令，而非等本轮生成结束？冻结 VLM 的上下文在解码期间接收输入；高层目标采用带版本、作用范围和租期的可撤销命令。预编译场景动作嵌入，由2.6MB力条件指针头选择，低层接触求解器将卡住、不可行等证据回传，触发退回及重入。改进对象是运行时、接口和小型动作选择头，无跨轮 Harness 验收。\n\n| MuJoCo，432个配对输入 | 完成率 |\n|---|---:|\n| SceneDSL半双工 | 38.9% |\n| SceneDSL全双工 | 72.5% |\n| 简单导纳对照 | 49.3% |\n| 完整 ForceDuplex | 90.0%（389/432） |\n\n九类条件各48例，三组仿真 seed。完整方法恢复48/48卡住插入，处理中途修改96/96；撤销命令中位数4ms，对半双工2422ms。注意4ms是低层停止命令而非 VLM 完成新规划的时间；实时生成示例的新目标接纳耗时162–271ms。真机 UR5 只有监督部署演示，不是统计评测。尚未定位可下载的完整解码实现、指针头及物理接口。\n\n### B4. LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents\n\n2612.36158v1；23日官方公告，首次提交日期未单独核实。Dongping Liu、Wei Xiong、Chao Hua、Fei Huang；机构未核实。\n\n[全文](https://arxiv.org/html/2612.36158v1)\n\n标签：Runtime Contract、Motion-Versioned Evidence、Contact Servo、Compositional Control。\n\n核心问题：怎样避免自由代码 Agent 在空抓、陈旧观测或不确定支撑条件下继续执行？HostCustodyLedger 在移动或接触后使旧观测失效，三值逻辑区分失败、未知、确认。结合可选支撑几何约束、多视角腕部三角测量和25Hz接触伺服；上层仍可自由编写局部程序。固定创新 Harness，不是自主跨轮演化。\n\n| RoboDojo四维 Agent Track，1700例单seed | 等维 SR | pooled SR | 等维 Score |\n|---|---:|---:|---:|\n| GPT-6.2 Sol high | 69.10% | 66.29% | 74.44 |\n| GPT-6.2 Sol xhigh | 71.33% | 68.59% | 76.17 |\n| GPT-6.3 Astra high | 88.27% | 87.18% | 90.43 |\n\n主成绩是作者本地结果，Open维度不参与，官方验证尚未确认。Astra 提交配置默认关闭 guard，不能将高 SR 归因于强制守卫；Sol 上选择性而非强制路由为167/240 vs 105/240。模型代际、推理设置及部分运行配置同时变化，不是纯 Harness 增益。尚未核实主表对应完整运行代码与配置公开。\n\n## 4. C级：评测与研究基础设施\n\n### C1. RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents\n\n2612.37516v1；12月22日提交，23日官方公告。Xingwu Zhang、Jingyi Zhang、Yuxi Wei、Fan Feng、Duanyang Du、Changxu Wei、Zhiyu Zheng、Dongzhou Cheng、Xiaojuan Qi、Jiangning Zhang、Jiaxing Huang；香港理工、NTU、香港大学、香港中文大学、阿伯丁大学、上海创智学院、浙江大学。\n\n[全文](https://arxiv.org/html/2612.37516v1) · [榜单](https://xwzhang221.github.io/RUA-Arena/) · [代码](https://github.com/xwzhang221/RUA-Arena)\n\n标签：Harness-Centric Benchmark、Practice-Freeze-Transfer、OOD、Time-Aware Evaluation。\n\n核心问题：不同 RSI Harness 在相同基础模型和接口下学得的能力能否迁移？30个任务家族，每家族至多6次开发练习，通过两个不同开发 seed 后提前结束；冻结代码、技能、记忆并哈希，只读挂载到正式评测。每个组合30个Dev、180个OOD，覆盖场景、物体、任务规则、指令、本体与组合变化。共7种 Harness、3种模型、4种机器人、8个场景，4410评测 episodes。RGB和本体观测，无真值状态或深度；独立验证器另检查轨迹物理有效性。\n\n| Harness（表2） | Astra OOD SR | Neon OOD SR | Astra AT-SR(600) |\n|---|---:|---:|---:|\n| Zero-Shot | 13.3% | 24.4% | 10.9 |\n| RPent | 67.2% | 41.1% | 46.5 |\n| ENPIRE | 56.7% | 48.3% | 36.2 |\n| ASPIRE | 37.2% | 18.3% | 21.6 |\n| EmbodiedEvo | 68.9% | 43.3% | 42.3 |\n| RoboRSI | 50.0% | 46.1% | 8.5 |\n| SEEK | 20.6% | 12.8% | 15.8 |\n\n均为 medium 推理；Astra 下两个领先方法统计上不可区分，RPent 的时效指标更高。GPT-6-Luna 全部方法最高仅2.2%。AT-SR 是成功按耗时线性折扣的分数，不是限时成功率。六个OOD轴各30例，指令轴仅普通改述，不能等同于任意复杂指令泛化。实践主要按任务家族进行，不自动等于统一全任务候选晋升；本论文主要提供评测，归C级。\n\n开源核查：仓库列出隔离服务器、runner、六个外部 Harness adapter、539实例 manifest、4410主评测和546消融记录及离线表格复现入口。OpenUSD场景、本体和物体资产包仍标为待公开，外部 Harness 依赖需另配置；离线复现表格不等于完整运行全部实验。未确认所有最终进化产物公开。\n\n### C2. RoboNemesis: Active Testing of Agentic Robotics\n\n2612.35259v1；12月21日提交，22日公告（补充索引）。Cunjun Yu、Yuyao Liu、Anxing Xiao、Yiqing Xu、David Hsu；NVIDIA Research、Stanford。\n\n[全文](https://arxiv.org/html/2612.35259v1) · [项目与案例](https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/)\n\n标签：Active Testing、Counterexample Generation、Solvability Validation、Capability Boundary。\n\n核心问题：固定基准达到100%之后，能否主动发现程序仍依赖的错误物理假设？Nemesis 读取冻结程序及 rollout，在规定参数范围内生成使之失败的新初态；独立 Validator 在相同物理条件下实际求解，只有确认可解的失败才计入反例。比较反例发现率、预算和跨程序迁移，不自动修改待测程序。\n\n| 表I，32项饱和任务 | 数值 |\n|---|---:|\n| 被测试程序 | 794 |\n| 原被动测试100%程序 | 490 |\n| 被至少一个 Nemesis 找到有效反例 | 366/490（约75%） |\n| Opus / Astra 单轮平均 break rate | 46% / 50% |\n| 跨程序反例迁移平均比例 | 10% |\n\n10项 LIBERO-Plus spatial 与22个 KinDER 家族；KinDER 使用100个未见 seed，LIBERO-Plus 使用强化布局扰动。两种 Nemesis 各进行5次测试。被测程序读取真值物体状态；作者重实现 RAPID、ASPIRE，并非原始完整系统。反例搜索效率也取决于攻击者与 Validator 能力，不可把未发现失败理解为证明鲁棒。项目页公开代码片段和具体反例动画，尚未定位完整生成器、Validator 和全部日志下载。该工作是主动诊断工具，不是 RSI 晋升机制。\n\n## 5. B级实质版本变化补核：ReSET\n\n### Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention\n\n2612.24820；12月15日首次提交，v2于12月20日、v3于12月22日修订，23日官方 replacement。Guiyi Wu、Zicheng Zhu、Siyuan Xu；浙江大学、香港中文大学（深圳）。\n\n[v1](https://arxiv.org/html/2612.24820v1) · [v2](https://arxiv.org/html/2612.24820v2) · [v3](https://arxiv.org/html/2612.24820v3)\n\n标签：Frozen VLA、Sequential Failure Detection、Paired Takeover、Handback。\n\n从有序动作块特征学习因果风险，用可自复位的序贯统计量触发上层 RUA 接管，恢复后交回冻结π0.5。训练只需 episode 二值标签，校准按未见任务划分。v1仅对4任务的报警子集做780步配对恢复；v2新增全部10任务200配对初态、严格共享520步预算以及等20%接管预算对照，v3保留这些结果。已核实相对v1的实质变化，但未确认v3相对v2又有新的实质机制或实验；本次以v2记录实质更新，不把v3重复计为第二次更新。\n\n| v2/v3表3，全200例 | SR | 接管比例 | 总 token |\n|---|---:|---:|---:|\n| 原π0.5 | 77.5% | 0% | 0 |\n| Hide-and-Seek | 72.0% | 62.0% | 176.9M |\n| SAFE-MLP | 79.5% | 39.5% | 124.8M |\n| ReSET-RUA | 82.5% | 18.5% | 50.9M |\n\n12条救回、2条破坏，净增5 pp；12条救回中4条在交回VLA后完成。等20%预算下ReSET 79.0%、随机74.5%、固定76.0%。这比v1报警子集上的18.2或26 pp更接近真正部署收益。七个检测数据 cohort 共20500 rollout；上层采用无特权 Fast-RUA 接口。仍属执行中监控，不是首个动作之前整次调用的成功概率预测，亦无跨轮 Harness 晋升。未核实最终检测权重和接管实现的公开下载。\n\n## 6. 待核、排除与去重\n\n今日还定位到 [HiPhys-RSI](https://arxiv.org/html/2612.35965v1)（BEHAVIOR冠军报告，人工辅助任务流水线修订）、[SIMON](https://arxiv.org/abs/2612.35514)（HTML访问失败，未读完全文）、[SHINE](https://arxiv.org/html/2612.37610v1)（非复位目标切换与VLA数据优化）、[TouchICL](https://arxiv.org/abs/2612.37035)（触觉技能库）及 [StreamingRUA](https://arxiv.org/abs/2612.37232)（保持可逆物理选择）。这些高度相关候选未完成全部实验和开源审计，不计正式收录。排除 Scaling Reinforcement Learning in World Models for Generalist Embodied Agents（主要为VLA权重训练）、FOVI-Dex（感知策略学习）及非具身 MiniSkydive。尚未穷尽其他版本差异。\n\n已回读12月16日至22日七份归档，均为full，今日正式收录的ID/版本均未出现在这些items中。精选库已读，未找到ReSET对应ID，故不自动新增。较早日报未穷尽。\n\n## 7. 研究判断\n\n对 Red Queen / ADP：RoboNemesis 是直接竞争与对照。其关键不是随机产生更困难样本，而是依据待测程序的具体隐含假设构造反例，并用独立求解器排除不可解实例。ADP 应突出反例如何转化为 Harness 修订证据、配对局部实验以及统一开发集晋升，而不是仅强调主动生成。EvoDex 已明确采用目标收益和旧能力回归门槛，需对比共享技能状态与完整统一 Harness 的候选粒度。RUA-Arena 的冻结迁移协议适合作为额外泛化基准，但当前资产发布状态可能阻碍直接复跑。\n\n对 VLA 自评与双向接口：ReSET 的全任务、同预算、救回/破坏配对统计值得直接采用；与首块动作前的内部预测头不同，它利用执行过程中累积风险。可比较首块拒绝、序贯接管及组合机制，报告拒绝率、净救回和交回后成功。ForceDuplex 则表明真正生成中输入与低层可撤销命令是两个层次，不宜用4ms撤销数字替代高层推理延迟。\n\n对 RUA 蒸馏：Datum 是不用强教师的4B监督对照。建议将脚本注入错误、学生真实错误后教师纠正、学生反思引导回放分别匹配数据量，并控制工具接口及训练算力；测条件恢复率和全任务SR。AsyncRUA 提供同权重纯调度加速对照，应将输出长度、推理吞吐、运动重叠与调用次数分开归因。\n\n证据边界：今日正式公告已恢复，但未逐篇审计两天全部列表；22日论文公告日期依据补充索引，未逐条重新定位昨日官方历史列表。重点论文已读原文相关方法和实验，并核查可访问的项目或代码；没有实际复现训练、下载全部权重或运行机器人。以上数量为已确认收录，不是穷尽统计。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_source_sha256": "e2a2990095e872bb87c429d566c37b08d235721899777221886135f0570c4284",
+  "archive_status": "partial"
+}
