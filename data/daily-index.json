@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-24",
+    "summary": "CoCo共享代码库配对晋升；Robo-Pi运行接口、WorldRUA几何预演、JevBot零输出token、WAM-Guard内部风险监控。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-23",
     "summary": "EvoDex共享能力验收、RoboNemesis主动反例生成、RUA-Arena冻结迁移评测；Datum与AsyncRUA提供4B纠错训练及纯调度加速对照。",
     "archive_status": "full"
