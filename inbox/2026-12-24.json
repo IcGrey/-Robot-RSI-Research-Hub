@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-24",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "CoCo共享代码库配对晋升；Robo-Pi运行接口、WorldRUA几何预演、JevBot零输出token、WAM-Guard内部风险监控。",
+  "items": [
+    {
+      "id": "2612.38342",
+      "title": "Code of Conduct: Code-Only Policies for Embodied Urban Navigation",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.38342"
+    },
+    {
+      "id": "2612.38661",
+      "title": "What Makes a Good Harness for Robot-Use Agents?",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.38661"
+    },
+    {
+      "id": "2612.38306",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.38306"
+    },
+    {
+      "id": "2612.38446",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.38446"
+    },
+    {
+      "id": "2612.38068",
+      "title": "WAM-Guard: Three Weak Signals Make a Stronger Failure Monitor for World Action Models",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "url": "https://arxiv.org/abs/2612.38068"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-24（新加坡时间）\n\n## 1. 检索范围与结论\n\n窗口：12月23日03:01至12月24日15:01 SGT（36小时）。\n\n| 官方分类 | 公告日期 | 总条目 | 新投稿 |\n|---|---|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月24日 | 155 | 79 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月24日 | 453 | 99 |\n| [cs.LG](https://arxiv.org/list/cs.LG/new) | 12月24日 | 429 | 131 |\n\n三个官方列表均取得当日批次。结合关键词定位、补充搜索及原文方法与实验核查，正式收录A级1篇、B级4篇，暂未完成C级新论文及其他版本更新的全面审计。今日重点为CoCo的零回归预算共享代码库晋升、Robo-Pi的控制与推理解耦、WorldRUA的执行前主动感知与几何预演，以及JevBot完全取消自回归文本生成的决策接口。\n\n## 2. A级：CoCo\n\n### Code of Conduct: Code-Only Policies for Embodied Urban Navigation\n\n2612.38342v1；12月23日首次提交，24日公告。Alan Liang、Mengyang Li、Shengmin Song、Youquan Liu、Minghao Wang、Yu Yang、Dongyue Lu、Wei Chow、Yue Liao、Lingdong Kong、Runnan Chen；上海创智学院、浙江大学、NUS。\n\n[全文](https://arxiv.org/html/2612.38342v1) · [项目](https://sii-esilab.github.io/coco) · [代码](https://github.com/SII-ESILab/CoCo)\n\n标签：Shared Code Library、Paired Replay、Regression Gate、Offline RSI。\n\n核心问题：能否在离线研究阶段迭代通用导航代码，使部署时无需在线LLM？方法将导航规则写成带触发条件和优先级的Python技能，在10Hz控制循环组合约束与局部规划。Qwen3-14B读取实际执行轨迹、技能触发记录和失败原因，每次修改一个技能；使用相同初态与seed配对执行，综合分至少增加0.25且不得丢失原成功案例才晋升。拒绝记录供下一轮参考。\n\n附录E.2使用6条训练路线、8条晋升路线及8条保留路线，训练环境seed为1730–1733，配对评估为1729，四轮搜索。完整32技能库的提案全部拒绝；缩减至25技能的库接受一次遮挡路口规则修订，其余提案拒绝。155/157条额外配对路线的控制命令发生变化，但成功净增仅1条。\n\n| 评测 | 原方案 | 新方案 |\n|---|---:|---:|\n| 缩减库，晋升集综合分 | 68.903 | 83.254 |\n| 晋升集安全抵达 | 5/8 | 5/8 |\n| 额外157条路线安全抵达 | 25/157 | 26/157 |\n| CityNav完整方法 vs Qwen3.8-27B Plan，500条测试路线SR | 16.0% | 33.6% |\n| 同上，每控制决策耗时 | 258.83 ms | 69.69 ms |\n\n严格区分最后两行的完整架构比较与单次自动代码晋升。完整方法相对较早控制器在500条测试路线新增92条成功、损失31条；并不满足测试集零回归。单次自动修订在8条保留路线也发生成功案例交换，且一次过早碰撞使暴露时间指标虚假改善。CityNav按地区拆分2000/300/500条训练、验证及测试路线。归A级共享导航策略演化，而非任务专属程序或通用机械臂Harness；实际自动晋升证据规模较小。\n\n公开仓库实际包含coco、citynav、evaluation、scripts、tests及运行示例，技能文档列有Python技能库。仓库README称34个技能，与论文32技能起点不完全相同；尚未确认主表精确commit、自动修订前后快照和全部配对日志是否公开，未复跑。\n\n## 3. B级：Agentic Robot\n\n### B1. What Makes a Good Harness for Robot-Use Agents?\n\n2612.38661v1；12月23日提交，24日公告。Hengyi Liu、Jiawei Gu、Linjie Li、Benlin Liu、Kangrui Wang、Yiming Liu、Xiang Fan、Manling Li、Ranjay Krishna；华盛顿大学、西北大学、清华大学。\n\n[全文](https://arxiv.org/html/2612.38661v1)\n\n标签：Robo-Pi、Persistent REPL、Concurrent Control、Pre-motion Verification、Token Efficiency。\n\n核心问题：什么应当由模型决定，什么必须由Harness在两次推理之间完成？Robo-Pi基于Pi coding harness，维护持久Python环境、代码和观测；程序可在高层推理期间运行传感反馈控制，用深度和相机标定检查难以撤销的运动，并注册技能或学习策略工具。修改的是固定运行接口，不是跨轮自动晋升。\n\n| EFE配对比较 | Robo-Pi | Codex |\n|---|---:|---:|\n| Sol high，481任务成功 | 160/481 | 163/481 |\n| Sol medium，79任务成功 | 26/79 | 26/79 |\n| medium估算API费用/试验 | $0.75 | $3.73 |\n\nhigh模式平均输入token减少48.8%；但medium模式17个共同成功任务的输入token减少70.6%时，耗时仅减少1.7%。180项任务的同Harness模型对比中，Astra 6.3 medium达到68.3%，Sol medium为38.3%。涉及RoboDojo、RoboCasa365、HumanCLAW与HumanoidBench；部分Codex结果来自公开榜单日志而非同步重跑，缓存、模型路由、图像数量也影响比较。不能将输入token减少等同于输出压缩或执行加速。论文给出实现接口和附录使用方式，未定位可确认的Robo-Pi完整作者仓库及主表配置。\n\n### B2. WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model\n\n2612.38306v1；12月23日提交，24日公告。Guangyang Wu、Zhibin Qin、Wenting Luan、Xiufeng Song、Wenzhen Li、Xinchao Wang、Yongbin Zheng、Xiaohong Liu；上海交通大学、NUS、国防科技大学、上海创智学院。\n\n[全文](https://arxiv.org/html/2612.38306v1) · [项目](https://wuro-ai.github.io/WorldRUA/) · [代码](https://github.com/WURO-AI/WorldRUA)\n\n标签：Geometric Rehearsal、Active Perception、Plan Sufficiency、Persistent Scene Memory。\n\n核心问题：能否将原本发生在物理环境中的试错移到Agent自行建立的几何模型中？每个程序先进行可行性预演；若物体表面不确定性使间隙无法验证，则主动移动相机精细重建相关区域。接触后扩大几何不确定性、重新观测以校正。跨任务保留场景模型、真实关节范围和文字笔记，但无新旧通用Harness候选的独立绩效晋升。\n\n| 同模型比较（原文表1–2） | ORA | WorldRUA |\n|---|---:|---:|\n| RoboTwin，Opus 5.5，SR | 85.0% | 90.6% |\n| 同上，平均episode时间 | 12.7 min | 8.0 min |\n| RoboTwin，DeepSeek，SR | 73.4% | 77.0% |\n| LIBERO-PRO Long Swap，DeepSeek，SR | 66.4% | 71.4% |\n| 同上，环境步数/episode | 2533 | 1061 |\n\nRoboTwin为50任务、clean/random各5个固定seed，共500例；LIBERO-PRO仅Long位置扰动10任务×50例，非全8套件。主实验每episode清空模型和笔记，使用统一manual及RGB-D。真机三项任务各4次，WorldRUA 8/12，ORA 5/12，但模型不同；分阶段失败后复位统计的43/48不能视为完整任务SR。几何预演不提供接触结果的形式化保证。项目与GitHub入口均可访问，未核实完整主表运行依赖及最终配置，未复跑。与12月18日收录的HERON-WorldRUA-Preview不是同一arXiv ID。\n\n### B3. JevBot: Embodied Decision Models as Efficient Robot-Use Agents\n\n2612.38446v1；12月23日提交，24日公告。Tianshan Zhang、Arsh Chawla、Akira Zhao、Yue Yang、Hao Tang、Zeyu Zhang；北京大学、Maincode Research。\n\n[全文](https://arxiv.org/html/2612.38446v1) · [代码](https://github.com/AIGeeksGroup/JevBot) · [模型](https://huggingface.co/AIGeeksGroup/JevBot)\n\n标签：Non-autoregressive Decision Model、Zero Output Tokens、Keyframe Policy、RL。\n\n核心问题：RUA是否必须先生成文本才能操作？Matilda Decision模型从当前视觉输入一次前向读取末端关键帧的8个离散量（位置、旋转、夹爪及碰撞选项），交由运动规划器执行。每任务1000条脚本示范关键帧进行BC，再用二值任务奖励进行40次GRPO/DAPO式更新。属于改变决策接口和权重的实时化方法，非Harness RSI；从功能上更接近结构化关键帧策略，而非保留任意Python工具组合能力的通用RUA。\n\n| RLBench-18 | SR |\n|---|---:|\n| BC | 53.6% |\n| BC + RURL | 59.1% ± 1.6% |\n| 部分3D输入VLA（引用） | 88.2–91.8% |\n\n| 单A800推理（表中报告值） | 输出token/轮 | 每轮时间 |\n|---|---:|---:|\n| PEAR xhigh | 2445 | 217 s |\n| Fast-RUA | 54 | 8.21 s |\n| JevBot | 0 | 0.331 s |\n\n最终评测18任务×25例×4次，seed offset为0/100/200/300，采用独立初态。RM75数字孪生适配后真机100/120成功；19次五轮真机试验的中位完整耗时仍为52.4秒。不同模型、输入长度、接口与精度不可作为单因素推理速度消融。插孔、叠杯等精细操作仅0–2%成功，缺少任意代码表达是重要局限。\n\nGitHub实际提供关键帧采集、BC、RL及评测脚本，HF模型页列出BC和RL各阶段LoRA、readout与关键帧头的加载顺序；最终权重子目录本次读取失败，尚未核实所有文件及复现结果。\n\n### B4. WAM-Guard: Three Weak Signals Make a Stronger Failure Monitor for World Action Models\n\n2612.38068v1；12月22日提交，24日公告。Tsung-Lung Yang；National University（原文署名）。\n\n[全文](https://arxiv.org/html/2612.38068v1)\n\n标签：Intrinsic Monitoring、Value Progress、Feature Probe、Noise Control。\n\n核心问题：WAM已有输出中的风险信息能否互补？将价值增长、预测视觉变化及内部特征probe标准化后等权合并；使用成功轨迹校准报警阈值，若改变推理配置造成probe分布漂移，则用无标签数据重新对齐。无需额外策略前向，但probe及校准仍有成本。\n\n| Cosmos Policy，LIBERO-10，七种配置平均 | 最强单信号 | WAM-Guard |\n|---|---:|---:|\n| 主分析AUROC | 0.725 | 0.795 |\n| 10%误报下失败召回 | 37% | 51% |\n| 扩展分析AUROC | 0.740 | 0.827 |\n\n探索每配置300例；确认每配置200新初态，一半用于漂移检查，另一半为主分析。只统计第16次查询时尚未终止的episode。第三视角相机偏移16.5cm以增加失败样本。主分析召回差的95%区间跨零；仅扩大分析后有明确证据。单策略、单套件、仿真结果，未验证报警触发恢复后的SR，也非首次物理动作前的调用成功预测。纯风险监控，无Harness跨轮晋升；未核实作者公开实现或权重。\n\n## 4. 版本更新、待核与排除\n\n[RUA-Arena v2](https://arxiv.org/html/2612.37516v2)列在今日replacement；已与[v1](https://arxiv.org/html/2612.37516v1)比较核心结果和章节结构，Astra下EmbodiedEvo 68.9%、RPent 67.2%及已检查的分项结果不变，尚未确认实质更新，不重复入库。KARD、BennuFork及SHINE的replacement仍待逐项差异核查。\n\n今日还定位到[NUDGE](https://arxiv.org/abs/2612.38437)（延迟下结构化动作纠正）、[DexGauge](https://arxiv.org/abs/2612.38303)（触觉与过程约束评测）、[Agent-Guided Reinforcement Learning for Robot Policy Improvement](https://arxiv.org/abs/2612.38679)，尚未完成全文与开源审计，暂不正式纳入。昨日遗留StreamingRUA等也未完成。排除以普通策略训练为主的Multimodal Context Understanding for Safe and Adaptive Autonomous Decision-Making，以及非具身Production Engineering Benchmark；F4R replacement主要修订对象为VLA权重，不作为Harness RSI认定。\n\n已回读12月17–23日七份归档，均为full，今日五个ID未与这些日报重复；更早历史未穷尽。精选库已读，无已核实的实质更新需要追加，不修改data/papers.json。\n\n## 5. 研究判断\n\n对Red Queen：CoCo是今日最直接的配对晋升对照。其零旧成功损失约束比仅比较净SR更严格，但独立保留路线仍发生回归。可在统一开发集晋升之外增加gain/loss矩阵及ADP新反例，避免把固定seed零回归理解为全分布无回归。其单规则触发条件消融也支持把触发范围与行为参数分开研究。\n\n对Agent–VLA接口及执行前自评：WorldRUA的几何预演可作为执行前检查对照，WAM-Guard可作为执行中监控对照。二者均不能替代冻结π0.5首块动作前的调用级成功概率。应区分输入几何可行性、策略内部风险及真实执行结果，并在同初态控制随机噪声、报告误拒和实际净救回。Robo-Pi提供程序自主纠正与模型决策之间的分工基线。\n\n对RUA蒸馏：JevBot说明可以不生成任何文本，但代价是放弃通用代码表达并面临精细操作瓶颈。建议将其视为结构化决策接口对照，而不是证明纯代码学生仍能保留原有工具能力。学生纠错SFT应在固定接口下对比输出长度、失败分支恢复率和全任务SR，再单独考察取消自回归解码的收益。\n\n证据边界：今日三个官方公告正常取得，但只进行了关键词筛选和五篇重点全文核查，未穷尽全部条目及replacement。开源核查没有实际下载全部模型、执行代码或复现机器人主表；所有数字为论文报告值。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)"
+}
