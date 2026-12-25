@@ -5,6 +5,7 @@ on:
     paths:
       - 'inbox/**'
       - 'scripts/archive-daily.cjs'
+      - 'scripts/test-paper-library.cjs'
       - '.github/workflows/archive-daily.yml'
       - 'daily/**'
       - 'data/**'
@@ -34,6 +35,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/archive-daily.cjs --test
+      - run: node scripts/test-paper-library.cjs
       - name: Publish and verify remote JSON
         run: |
           git config user.name "github-actions[bot]"
