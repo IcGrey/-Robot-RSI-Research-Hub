@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-25",
+    "summary": "Auriga-Atom直接覆盖动作显式VLA执行前自评；LoopRUA、Obs2Act及STARS*提供实际候选验收和跨轮保留证据。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-24",
     "summary": "CoCo共享代码库配对晋升；Robo-Pi运行接口、WorldRUA几何预演、JevBot零输出token、WAM-Guard内部风险监控。",
     "archive_status": "full"
