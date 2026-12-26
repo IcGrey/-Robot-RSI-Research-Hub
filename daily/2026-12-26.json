@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-26",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "周六无更新公告批次；补核The Harness配对经验晋升、RUA-R1跨仿真器纯RL、ETA0闭环SFT、ProDigi任务前工具构造与COLD真机轨迹修订。",
+  "items": [
+    {
+      "id": "2612.39739",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "priority": "A",
+      "kind": "review",
+      "version": "v1",
+      "first_published": "2026-12-23",
+      "version_date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.39739"
+    },
+    {
+      "id": "2612.41437",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-24",
+      "version_date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41437"
+    },
+    {
+      "id": "2612.40976",
+      "title": "ETA0: On the Emergence of Robot Use Capabilities in Agentic Models",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-24",
+      "version_date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.40976"
+    },
+    {
+      "id": "2612.41434",
+      "title": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-24",
+      "version_date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41434"
+    },
+    {
+      "id": "2612.41132",
+      "title": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-24",
+      "version_date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41132"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-26（新加坡时间）\n\n## 1. 检索范围与结论\n\n窗口：12月25日03:00至12月26日15:00 SGT（36小时）。今天是周六，三类官方列表当前仍显示12月25日公告，并未发现更新的公告批次。\n\n| 官方分类 | 最新公告 | 总条目 | 新投稿 |\n|---|---|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月25日 | 134 | 72 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月25日 | 401 | 119 |\n| [cs.LG](https://arxiv.org/list/cs.LG/new) | 12月25日 | 365 | 97 |\n\n结合[补充索引](https://hu-zlatan.github.io/embodied-ai-radar/feed/2026-12-25.html)和论文全文，本期重点完成昨日五个待核候选：The Harness 的配对记忆晋升、RUA-R1 的跨仿真器纯RL、ETA0 的闭环轨迹蒸馏、ProDigi 的任务前工具构造，以及COLD的人类反馈真机轨迹修订。四篇来自25日公告；The Harness 为此前待核补读，首次公告具体日期本次未确认。它们均不是26日新发表的论文。\n\n最值得关注的是 RUA-R1 和 ETA0：前者提供不依赖教师轨迹的后训练对照，后者提供保留教师失败恢复片段的SFT对照；The Harness 则确有小规模跨轮验收实验。\n\n## 2. A级：真实跨轮改进（边界与补读）\n\n### The Harness: One Agent Harness for Anything that Acts\n\n2612.39739v1；12月23日首次提交，公告日期未独立确认。Sihan Xu、Zilin Wang、Hui Shen、Zhengjie Xu、Weiyang Jin等；密歇根大学、LMMs-Lab、NTU、EPFL等。\n\n[全文](https://arxiv.org/html/2612.39739v1) · [平台代码](https://github.com/EvolvingLMMs-Lab/the-harness)\n\n标签：Code-first Control、Bounded Policy Handoff、Reactive Guard、Paired Library Promotion。\n\n核心问题：能否统一不同模型和本体的运行时，并让可复用执行经验经过验证后进入持久库？机制按程序、学习策略、高层模型组织控制；守卫在控制循环内响应，固定检查器限制命令。重点是第4.6节与附录O，而不是跨域平台本身。\n\n从删减经验的 Fast Harness 出发，每任务三轮，每轮四个探索布局、最多验证两个候选。候选可为提示笔记、记忆、技能或守卫，必须在六个与父版本配对的布局上增加至少两个成功案例。最终冻结库，在另一组20个未见布局上评估。18个候选仅保留一条关于尽早委托插入类任务的笔记，没有接纳新的可执行技能。\n\n| 冻结库实验（表10，过程分） | Weak | + Library | Full Fast |\n|---|---:|---:|---:|\n| make_toast | 16.2 | 52.5 | 57.5 |\n| press_by_number | 0.0 | 0.0 | 100.0 |\n| general_pickup | 60.0 | 70.0 | 70.0 |\n| 平均 | 25.4 | 40.8 | 75.8 |\n\n从完整Fast出发的35布局配对实验只有37.4→37.6，5例改善、7例退化。主表Fast覆盖42任务，39.59 Score、33.54% SR；Max使用固定程序、SAM 3与关节控制，在34个非Open任务seed 3上达到72.12 Score、64.58% SR，零运行时LLM调用。Max不是上述RSI的产物，且作者明确不主张已满足官方Agent Track规则；API成本亦不包含全部本地服务成本。\n\n归A级小规模经验晋升证据：实际候选执行、明确晋升条件及冻结后的独立布局验证均存在，但只证明有限的笔记学习，不能等同统一多任务Harness代码持续演化。主仓库已核实2196项文件，含src/harness、测试、技能及经验文档；未确认主表Max程序包、准确评测commit及完整候选日志均可下载，未复现。\n\n## 3. B级：RUA后训练与运行时机制\n\n### RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents\n\n2612.41437v1；12月24日首次提交，25日公告。Zhexuan Xu、Yuchen Yan、Zuojun Li、Ke Cheng等；通讯作者署名清华大学，其余机构未逐一核实。\n\n[全文](https://arxiv.org/html/2612.41437v1) · [代码分支](https://github.com/RLinf/RLinf/tree/reproduce/rua-r1) · [模型](https://huggingface.co/RLinf/RUA-R1) · [项目](https://rua-r1.github.io/)\n\n标签：Pure Online RL、Cross-Simulator Training、DAGPO、Action Chunking、Context Compaction。\n\n核心问题：训练环境的多样性是否比单纯增加同一仿真器交互次数更能提升RUA泛化？一句话总结：统一几何感知、坐标及执行接口，再从Qwen3.8-27B直接进行跨仿真器在线RL，不使用教师SFT轨迹。\n\n训练涵盖13890场景、7个仿真器、5类物理引擎和10种机器人本体。Harness提供统一3D查询、单轮单工具约束及最多4个动作的执行块；历史仅在达到阈值时压缩，保留初始任务与近期信息。DAGPO处理感知和执行的联合信用分配及异步旧策略校正。前65次更新使用5个仿真器，后续至200次更新扩展至7个并按难度选择仍有学习信号的任务。\n\n| 主表（SR，%） | 未训练Qwen，同Harness | Stage 1 | Stage 2 |\n|---|---:|---:|---:|\n| LIBERO | 13.0 | 82.5 | 89.0 |\n| LIBERO-PRO | 15.0 | 78.5 | 88.3 |\n| RoboLab | 25.4 | 67.9 | 66.7 |\n| RoboTwin | 26.1 | 54.2 | 75.9 |\n| RoboDojo | 3.0 | 12.2 | 13.7 |\n\nLIBERO-PRO采用156个有效任务变体、seed 40–44，共780例，不是仅Task/Swap八套件的800例协议；RoboTwin为50任务×5随机初态，其中RUA-R1排除1例基础设施超时。RoboLab在第二阶段略有退化。论文表2混用自跑与引用结果，不能直接据此判断与Lento等方法的公平排名。\n\n| LIBERO-PRO（表6） | 平均轮次 | 平均输出token/轮 | 平均输出token/episode |\n|---|---:|---:|---:|\n| 未训练Qwen，同Harness | 25.6 | 1597 | 40.8k |\n| Stage 1 | 33.3 | 360 | 12.0k |\n| Stage 2 | 22.9 | 442 | 10.1k |\n\n同一最终checkpoint在最多1动作/调用时SR为78.3%，4动作、128k上下文及100轮预算时为88.3%；4动作、64k及40轮预算时为74.0%。因此不能把全部收益归因于动作块，也不能把输出token压缩直接解释为相同倍数的端到端加速。\n\n改进对象主要是Agent权重，Harness和基础设施服务于训练，并无统一Harness候选晋升。GitHub指定分支已通过文件树核实存在，含RPent的5环境与7环境训练配置；HF文件列表显示54.7GB、18个safetensors分片及索引。未下载权重、审计完整训练语料或复跑实验。归B级RUA训练及效率机制。\n\n### ETA0: On the Emergence of Robot Use Capabilities in Agentic Models\n\n2612.40976v1；12月24日首次提交，25日公告。Yifei Zhang、Zezheng Huai、Jinhao Wu、Yitong Chen等；OpenETA Team。\n\n[全文](https://arxiv.org/html/2612.40976v1) · [Harness](https://github.com/OpenMOSS/OpenETA) · [模型与数据集合](https://huggingface.co/collections/OpenMOSS-Team/openeta)\n\n标签：Agentic SFT、Closed-Loop Teacher Trajectory、Minimal JSON Interface、Sim-to-Real。\n\n核心问题：仅通过仿真中的闭环教师交互，能否学到跨环境的观测、操作与恢复能力？OpenETA在仿真和真机共享mark_point、bbox、move_to、motion_traj及finish等指令；测量与控制以实际观测为基准，拒绝过期观测ID。\n\n完整模型先用17个来源的约392万样本进行具身继续预训练，再用Kimi K3.1 Pro在38个LIBERO任务生成的2083条成功episode监督训练。保留完整CoT与JSON动作，包括最终成功episode内部的失败及恢复。数据拆成2279个片段、55076轮教师交互，两遍训练。另直接从Qwen Base做Stage 2 only，以隔离继续预训练的作用。\n\n| 表3（SR，%） | LIBERO | LIBERO-Pro | RoboCasa |\n|---|---:|---:|---:|\n| Qwen Base | 18.0 | 17.2 | 25.0 |\n| Stage 1 | 68.3 | 64.3 | 35.0 |\n| Stage 2 only | 85.5 | 79.9 | 50.4 |\n| 完整ETA0 | 88.5 | 82.0 | 53.3 |\n\n评测分别为400、1000和240个固定初态试验；LIBERO-Pro含五类扰动而不是常见Task/Swap子集，Stage 1还含617条LIBERO-Pro记录。每试验最长一小时，外部模型及VLA对照预算有差异。\n\n| 613个共同成功LIBERO-Pro试验（表5） | Stage 1 | 完整ETA0 |\n|---|---:|---:|\n| 平均耗时 | 13.83 min | 5.98 min |\n| 模型调用 | 37.59 | 26.12 |\n| 生成token | 95470 | 19620 |\n\n相同初态下新增207个成功、损失30个旧成功。仅仿真SFT模型在5次真机目标移位试验全部成功，完整模型在Franka的30次试验成功29次。不能从成功子集耗时推断全量试验加速，也没有证明学生自身失败状态上的教师直接纠错更优。\n\n公开仓库实际有eta0/harness.py、hierarchy.py、LIBERO评测适配等文件，HF集合列有ETA0-27B及ETA0-PostTraining-Data入口；完整权重、数据与主表复现尚未下载核验。该论文是不同ID的新模型研究，不是旧ETA论文2608.03924的新版本；改进对象为模型权重，归B级。\n\n### ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies\n\n2612.41434v1；12月24日首次提交，25日公告。Sooyoung Kim、Nicolas Dickenmann、Sai Haneesh Allu、Daniel Wu、Jack Xu、Ankit Goyal；Proception AI。\n\n[全文](https://arxiv.org/html/2612.41434v1) · [仓库](https://github.com/Proception-AI/pro-digi)\n\n标签：Task-Agnostic Tool Construction、Bimanual Dexterity、Code-as-Policy、Motion Verification。\n\n核心问题：通用模型能否在尚未看到任务时为新的复杂机器人构造可复用操作软件？Agent先根据机器人模型、标定、关节限制与基础检查工具生成并测试Python感知、规划及抓取代码；部署时读取相机及关节反馈，控制57个关节。准备耗时8分40秒，之后每个测试任务从同一准备快照重新开始，不能积累前一个episode的经验。\n\n| RoboLab-Dex（120任务） | SR |\n|---|---:|\n| 原始评分 | 91.7% |\n| 作者修正三个评分后 | 94.2% |\n| 去掉准备阶段，保留完整工具 | 75.8% |\n| 减少预置工具但保留准备 | 90.8% |\n| 固定腰部 | 57.5% |\n\n默认Astra 6.3 medium，15步一轮、四个历史观测；消融表采用修正评分口径。真机五任务各3次，12/15成功。RoboLab-Dex替换了原RoboLab的机器人，不能直接声称超过原单臂榜单。仿真接触模型存在异常，真机推理等待仍限制动态响应。属于一次性本体适配和通用工具构造，而非跨轮RSI；具体评测随机种子未独立核实。\n\n开源实查：作者仓库目前只有README及展示资产，README仍标注Code coming soon；完整Harness、准备生成的代码与RoboLab-Dex未确认发布。归B级。\n\n### COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback\n\n2612.41132v1；12月24日首次提交，25日公告。Xing Liu、Jun Wan、Haochen Liu、Zhenyu Zou、Yunlong Dong；华中科技大学、Principia AI。\n\n[全文](https://arxiv.org/html/2612.41132v1) · [项目](https://prevalenter.github.io/COLD/)\n\n标签：Real-Robot Correction、Human-in-the-Loop、Trajectory Revision、Local Verification。\n\n核心问题：如何修复从仿真迁移到真机时出现的细小接触误差，又不重新训练原策略？先用Isaac Lab中的PPO策略得到一条成功轨迹，在真机重复执行当前版本；操作者提供失败描述，Coding Agent读取同步RGB-D、关节测量和电流，编写分析工具定位误差，再通过局部偏移、时间修改及动作追加修订轨迹。确定性程序检查运动约束，合格后继续实机验证。\n\n| 关键版本（同一装配任务） | 插入结果 |\n|---|---:|\n| v2 | 0/5 |\n| v3 | 2/4 |\n| v4 | 3/3 |\n\n以上v2/v3/v4是轨迹候选编号，不是arXiv版本。经过7次轨迹编辑与40次真机运行，最终首次完成约52秒的完整装配，历时2小时24分钟。最终完整成功不是独立批量测试SR，不能据此推断一般化效果。操作者选择错误及下一个目标阶段，任务随迭代逐步延长；无统一Harness晋升、独立测试布局或无人监督证据。属于单任务、人类指导的轨迹优化，归B级A级边界。项目页面有视频，未确认完整修订程序、轨迹及评测代码公开。\n\n## 4. C级、版本更新与排除\n\n本次没有新增完成核查的C级独立条目，也没有在已检查的replacement中确认需要另行收录的实质更新；不代表穷尽了全部替换论文。AgentAssemble v2（2611.40798）公告标注修正作者，且研究主体是3D资产组装而非物理机器人控制。SuTaR主要训练触觉残差适配器；MoRA-World主要研究神经仿真；RIO是云运维Agent，均不列Robot Harness RSI核心。MF-OPD为流模型VLA蒸馏，暂不作RUA学生纠错蒸馏的直接证据。SkydivetoLab、NetScribe等尚未完成全文及产物审计，保留待核而不计为正式条目。\n\n已回读12月18–25日八份归档，均标记full。上述五个ID/版本没有出现在这些日报的正式items中；昨日已经提及但未正式分析的候选本次补核，不重复收录昨日八个正式条目。更早历史及所有replacement尚未穷尽核对。\n\n## 5. 研究判断\n\n对统一Harness RSI：The Harness的弱起点实验很值得作为对照。虽然它具备真实候选配对验收，却从18个候选仅保留一条路由笔记；完整起点上的边际收益也很小。应比较相同候选在全部开发案例上的净SR与gain/loss，而不能用Max固定任务程序的成绩证明通用自我进化。COLD则提示局部实机纠错必须保留正确动作前缀，并将局部改进与完整任务独立验收分开。\n\n对Agent–VLA接口和执行前自评：The Harness的确定性守卫、ProDigi的运动可行性检查都可作为外部接口对照，但并不输出冻结VLA在首次物理动作前的调用成功概率。昨日Auriga-Atom已提供内部动作条件化Judge，今天没有确认新的直接同构预测头。\n\n对RUA学生纠错蒸馏：ETA0证明同接口的闭环教师SFT可以大幅缩短生成长度，且无需专门收集学生失败分支；RUA-R1证明多仿真器在线RL也可形成更短的输出和动作组合能力。实验应至少区分普通教师成功轨迹SFT、学生失败状态上的直接教师纠错、反思引导学生回放，以及在线RL；固定接口和评测预算，分别报告分支恢复率、最终SR、每轮输出token、调用数及完整episode耗时。不要把不同训练数据规模和硬件下的推理时间直接当作单变量消融。\n\n证据边界：本次实际访问三类25日官方公告、五篇HTML及相关代码/模型页面；完成重点候选核查，但没有穷尽所有公告、版本差异、评测seed或下载全部产物。今天的四篇新收录和一篇补读不等同26日新增公告。未实际运行机器人或训练。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_source_sha256": "cd88764e941589236a1d401cd2abb89868842360081e37cc331796a5eba233ce",
+  "archive_status": "partial"
+}
