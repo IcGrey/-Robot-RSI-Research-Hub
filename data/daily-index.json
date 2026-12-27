@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-27",
+    "summary": "周日官方仍为25日批次；无已确认新增或实质更新，补核NetScribe与SkydivetoLab。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-26",
     "summary": "周六无更新公告批次；补核The Harness配对经验晋升、RUA-R1跨仿真器纯RL、ETA0闭环SFT、ProDigi任务前工具构造与COLD真机轨迹修订。",
     "archive_status": "full"
