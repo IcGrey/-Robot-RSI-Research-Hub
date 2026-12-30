@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-30",
+  "title": "Robot Harness / Embodied RSI 每日简报",
+  "conclusion": "官方公告恢复；DexHarness共享演化、SchemaRUA技能库、E5prit v2实质主表变化、Instant-RUA程序复用、Robota-PD奖励蒸馏及Selection Regret候选选择审计。",
+  "items": [
+    {
+      "id": "2612.42300",
+      "title": "DexHarness: Harness Learning for Dexterous Manipulation",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-25",
+      "version_date": "2026-12-25",
+      "url": "https://arxiv.org/abs/2612.42300"
+    },
+    {
+      "id": "2612.45878",
+      "title": "SchemaRUA: Bootstrapping and Re-Bootstrapping Motor Skills for Robot-Use Agents",
+      "priority": "A",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-29",
+      "version_date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.45878"
+    },
+    {
+      "id": "2612.43366",
+      "title": "E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents",
+      "priority": "A",
+      "kind": "update",
+      "version": "v2",
+      "first_published": "2026-12-27",
+      "version_date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.43366"
+    },
+    {
+      "id": "2612.46283",
+      "title": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-29",
+      "version_date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46283"
+    },
+    {
+      "id": "2612.46308",
+      "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+      "priority": "B",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-29",
+      "version_date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46308"
+    },
+    {
+      "id": "2612.47170",
+      "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+      "priority": "C",
+      "kind": "new",
+      "version": "v1",
+      "first_published": "2026-12-29",
+      "version_date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.47170"
+    }
+  ],
+  "body_markdown": "# Robot Harness / Embodied RSI 每日简报\n\n2026-12-30（新加坡时间）\n\n## 1. 检索范围与结论\n\n窗口：12月29日02:59至12月30日14:59 SGT（36小时）。\n\n| 官方分类 | 最新公告 | 总条目 | 新投稿 |\n|---|---|---:|---:|\n| [cs.RO](https://arxiv.org/list/cs.RO/new) | 12月30日 | 125 | 65 |\n| [cs.AI](https://arxiv.org/list/cs.AI/new) | 12月30日 | 358 | 81 |\n| [cs.LG](https://arxiv.org/list/cs.LG/new) | 12月30日 | 386 | 119 |\n\n今日三类官方公告恢复到当日批次。[cs.RO recent](https://arxiv.org/list/cs.RO/recent)也确认29日存在公告。结合[补充索引](https://embodied-ai-radar.com/feed.html)，补核昨日遗漏工作。重点分析A级3篇、B级2篇、C级1篇，其中E5prit按实质更新v2记录。最重要的是DexHarness的共享工具与任务技能两阶段演化、Robota-PD的纯RL教师对照蒸馏、Instant-RUA的跨episode程序复用，以及Selection Regret对候选选择损失的审计。数量为已完成重点核查的条目，并非两日公告穷尽统计。\n\n## 2. A级：实际执行驱动的跨轮改进\n\n### DexHarness: Harness Learning for Dexterous Manipulation\n\n2612.42300v1；2026-12-25首次提交（17:37:37 UTC），29日公告（补充索引）。Dongjae Jeon、Hyunseung Kim、Kangwook Lee；KRAFTON AI、延世大学、KAIST、Ludo Robotics。\n\n[论文](https://arxiv.org/html/2612.42300v1) · [项目](https://krafton-ai.github.io/blog/dexharness/) · [代码](https://github.com/krafton-ai/DexHarness)\n\n标签：Shared Harness Evolution、Task-Specific Skills、Pareto Promotion、Cross-Embodiment Transfer。\n\n核心问题：灵巧操作的瓶颈有多少来自Harness而非基础模型？一句话总结：先演化跨任务共享工具和指令，再并行优化任务技能并合并入同一个部署库。\n\n预训练每轮选两个低成功率任务，分析真实仿真执行、编写候选、进行局部物理验证和新rollout；独立Agent审查任务特化假设。每轮6小时、最多40次练习及120次脚本仿真，最多两个晋升候选。两个任务的配对验证须至少一个SR上升且另一个不下降；未通过保留父版本。最终只选择15任务中的6个进行共享优化。后训练冻结共享层，逐任务独立优化技能，每任务约1.5倍预训练单轮预算、至多四个候选，以配对SR提高为验收标准。\n\n| DexBench GA，15任务×20未见场景 | Base | 共享预训练 | 完整DexHarness |\n|---|---:|---:|---:|\n| GPT-6.3 Astra | 44.7% | 60.7% | 76.3% |\n| GPT-6.2 Astra | 19.7% | 32.0% | 42.3% |\n\n不进一步训练时，HandsOn八任务共80例从56.3%升至67.5%；真机两任务共10例从40%升至70%。共享层净增16.0 pp，加入任务技能再增15.6 pp。冻结基础模型；共享层是真正统一Harness演化，但只对当轮两个任务强制Pareto验收，其他任务回归检查可选；后训练是任务特定优化。不能把最终31.6 pp全部算作统一Harness收益。GA对照动作模型采用全split而非相同抽样；真机样本少，仿真推理期间暂停。\n\n仓库已实查提供最终共享prompt_rules.md、15项技能库、工具实现和DexBench/HandsOn运行入口；明确不含真机控制器。未确认所有历史候选、晋升日志和精确主表commit，未复跑。属于A级中少见的最终共享软件实际公开的工作。\n\n### SchemaRUA: Bootstrapping and Re-Bootstrapping Motor Skills for Robot-Use Agents\n\n2612.45878v1；2026-12-29首次提交，30日官方公告。Dongze He、Qianqian Xu、Zitai Wang、Cong Hua、Qingming Huang；南航、中科院计算所、智源研究院、中国科学院大学。\n\n[摘要](https://arxiv.org/abs/2612.45878) · [全文](https://arxiv.org/html/2612.45878v1)\n\n标签：Continual Skill Learning、Archived Gait Programs、Calibration Probe、Structural Repair。\n\n核心问题：机器人遭遇执行器失效或地形变化时，如何修订运动程序而不遗忘旧能力？一句话总结：先实际试跑旧技能，全部不适用时才根据物理反馈生成新程序，并保留旧版本。\n\n冻结模型生成局部关节控制代码；站立、步行、停止各自拥有独立时钟和变量，真实仿真状态在阶段间连续。检索时逐个短程试走，成功则零模型调用复用；否则选择得分较高的旧程序为起点，依据去除故障名称的运动报告修订。候选需通过静态代码检查及实际练习，成绩提高才更新当前最佳；旧技能不被覆盖，按哈希去重。预算耗尽时仍可能归档最优但未完全通过的程序，不能视为严格全成功门控。\n\n| 原文表1–3 | 对照 | SchemaRUA |\n|---|---:|---:|\n| 20阶段历史中的回访条件，零新模型调用 | 435/768（只保留当前技能） | 745/768 |\n| 同上，仅保留最近两个技能 | 617/768 | 745/768 |\n| 延迟与失效腿条件，精确位姿 | 30/128（固定步态参数） | 119/128 |\n| 同类故障，估计位姿 | 82/128（独立草稿） | 118/128（迭代） |\n| Barkour-60s | 0/160（单脚本覆盖） | 47/160 |\n\n五阶段Go2试验共12轮独立运行、每阶段16个未见初态，总通过951/960；上述768例是历史回访子集，不是完整任务总数。精确位姿下另一组对照中迭代反而弱于独立草稿（88/128 vs 122/128）。部分实验直接读取模拟器位姿、接触或外部评分，未证明真机可用。归A级持久运动程序库演化，非统一机械臂Harness整体晋升。论文附录有伪代码与复现包结构，作者称发表时发布代码，暂未找到最终技能库及可运行公开仓库。\n\n### E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents\n\n2612.43366v2；2026-12-27首次提交，29日修订（07:56:30 UTC），30日官方replacement。v1于29日公告（补充索引），此前未正式收录。Lingwei Dang、Yang Liu、Hanzhang Tu、Tianshun Han等；项目页列ShadowAI、华南理工、清华、北师大、天津大学。\n\n[v1全文](https://arxiv.org/html/2612.43366v1) · [v2全文](https://arxiv.org/html/2612.43366v2) · [项目](https://e5prit.github.io/)\n\n标签：4D Contract、Predict-and-Verify、Task Program Evolution、Experience Library。\n\n核心问题：如何让同一个物理判据同时验证动作预测与执行结果，从而减少不必要的LLM调用？一句话总结：4D WAM预测动作后几何状态，程序依据统一关系约束筛选动作和检查结果，仅在现有修复耗尽时唤起LLM。\n\n先训练4D表征和WAM，部署冻结。运行时依据预测关系是否满足、历史可靠性选择WAM或解析动作；实际执行后重复检查约束。RSI模式由Thinker分析轨迹、Engineers写候选程序并实际评测；晋升要求新增成功数大于损失数且损失不超容忍阈值。五层经验库区分共享技能、工具、WAM可靠性、硬件属性及任务程序。后续任务继承前四层；最终任务程序冻结，测试中的修复不写回。\n\n| RoboDojo表2，34任务，四维宏平均 | v1 SR | v2 SR | v2 Score |\n|---|---:|---:|---:|\n| 4D WAM | — | 29.48% | 36.42 |\n| E5prit-RUA（无benchmark练习） | 94.38% | 96.98% | 97.77 |\n| E5prit-RSI（有练习） | 92.83% | 92.83% | 94.78 |\n\nv2在线RUA主表增加2.60 pp，RSI主表不变；已核实实质数值变化，但未确认重测与协议调整各自贡献。不能称为RSI机制新增收益。v1明确34任务、46条件，v2表述为34任务、每任务至少10布局，完整seed与新版样本清单待核。v2表3中RUA/RSI平均耗时800/120秒，模型调用43.3/1.2，token 2240k/38.2k；仅1.8% RSI试验调用模型。两种方法的信息和练习预算不同，RSI的SR反而低于在线RUA。模型训练含RoboDojo公开示范，作者自跑结果不等同官方验证榜单。归A级任务程序演化与共享经验累积，并非同一统一Harness候选的全任务晋升。项目页明确Code soon，未找到最终程序、4D WAM权重及完整评测代码。\n\n## 3. B级：运行时效率与蒸馏\n\n### Instant-RUA: Less Reasoning through Skill and Program Reuse\n\n2612.46283v1；2026-12-29首次提交，30日官方公告。Kangjie Chen、Xiangyu Li、Boyi Sun、Wenxuan Zeng等；小鹏、中科院大学、清华、港中文、北大。\n\n[全文](https://arxiv.org/html/2612.46283v1) · [代码](https://github.com/chenkangjie1123/Instant-RUA)\n\n标签：Program Reuse、Contact Alignment、Learned Deferral、Runtime Efficiency。\n\n核心问题：能否消除重复规划，而不是仅加速单次推理？一句话总结：把成功程序中的操作顺序与场景相关的接触位置分离，每次独立对齐抓取和释放目标，必要时局部修复或交还模型。\n\n预建库使用同初态候选真实执行，依据SR、步数与耗时训练Extra Trees效用预测器，冻结库和选择器；低效用时直接调用Fast-RUA规划。在线版从空库出发，不用预建技能、学习选择器及路径缩短，每次成功且可编译后保存程序。固定底层Fast-RUA-27B-RL，不更新Agent权重。在线版有实际成功入库，但无新旧统一Harness回归验收，因此主要归B级，兼具A级技能积累边界。\n\n| 评测 | Fast-RUA* | Instant-RUA |\n|---|---:|---:|\n| 预建库六套件，368初态SR | 82.6% | 95.9% |\n| 301个共同成功例加速 | 1倍 | 8.44倍 |\n| 空库在线，24变体×6访问 | 138/144 | 137/144 |\n| 在线共同成功例加速 | 1倍 | 3.70倍 |\n| 在线含失败的每成功摊销时间 | 53.68 s | 19.18 s |\n\nFast-RUA*已启用DFlash2及prefix cache。预建库LIBERO/PRO训练使用52个任务键、260拟合初态、156验证初态，留出八个基础任务及其扰动；独立确认使用布局23、24。预建成本9.39 worker-hours，在线不含预建成本但包含首次访问。120次回访中112次无需模型调用即成功。共同成功加速不能当作全量episode加速；在线净SR下降0.69 pp，尚不足证明等可靠性。使用校准RGB-D及机器人mask，部分adapter针对基准，主要是仿真证据。仓库已实查含instant_rua、training、metrics、tests、预建库、在线控制器及记录；提供同初态评测入口和表格重建脚本。未复跑或核实全部权重及训练数据。\n\n### Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation\n\n2612.46308v1；2026-12-29首次提交，30日官方公告。Peiran Wu、Yunze Liu、Jing Wang、Haonan Ge等；NVIDIA。\n\n[全文](https://arxiv.org/html/2612.46308v1) · [项目](https://robota-ai.github.io/robota-pd/) · [仓库](https://github.com/robota-ai/robota)\n\n标签：On-Policy RL、Frozen Teacher、Trajectory Reward、Beyond-Teacher Advantage、CoT Compression。\n\n核心问题：怎样利用强教师提高学生RL的学习效率，同时减少推理长度？一句话总结：教师和学生从同一初态各自rollout，教师仅提供奖励参照，不要求学生模仿教师文本。\n\n学生独立产生训练梯度，教师轨迹不进入loss或组归一化。教师成功而学生失败时，依据动作轨迹相似性给予稠密奖励；学生成功而全部教师失败时，提高该成功轨迹的归一化advantage。Fast从PEAR LIBERO-only出发，教师xhigh、学生low，另加长思考惩罚及简洁成功奖励。Lite先分别训练带真值教师和RGB学生，再冻结教师进行双分支RL，学生通过多视角几何工具完成感知。\n\n| Fast（相同low推理） | PEAR | PD-Fast |\n|---|---:|---:|\n| LIBERO四套件，2000例SR | 13.3% | 46.3% |\n| 思考token/轮 | 923 | 367 |\n| 未训练RoboDojo两任务，328例SR | 17.7% | 29.3% |\n| 思考token/轮 | 1120 | 420 |\n\n| Lite，LIBERO三套件1500例 | H100等效GPU-h | SR |\n|---|---:|---:|\n| PEAR复现 | 4k+ | 33.9% |\n| PEAR官方三套件checkpoint | 13k+ | 73.6% |\n| PD-Lite Stage 1学生 | 约2k | 46.3% |\n| PD-Lite Stage 2 | 4k+ | 72.7% |\n\nLite四套件71.3%（6k+）对PEAR 74.4%（20k+）。Fast训练40步，不含LIBERO-Long；原文说明PEAR论文low设置为21.9%，本次复测为13.3%，不能混用。Lite接口和奖励同时改变，不可将计算节省全部归因于蒸馏。教师和学生从任务初态分叉而非从学生失败checkpoint接管，不是教师直接纠错SFT。修改的是模型权重，无跨轮Harness晋升。官方仓库有robota-pd目录但明确完整代码Coming Soon；尚未核实可下载的最终权重与完整训练实现。\n\n## 4. C级：候选选择与验收\n\n### Selection Regret: Validating Automatic Evaluators for Robot Policies\n\n2612.47170v1；2026-12-29首次提交，30日官方公告。Dongda Li、Senem Velipasalar；Syracuse University。\n\n[全文](https://arxiv.org/html/2612.47170v1) · [代码及数据](https://github.com/dongdongbh/selection-regret)\n\n标签：Evaluator Audit、Selection Regret、Human Reference、Candidate Acceptance。\n\n核心问题：评价器排序与人类结果相关，是否足以证明它能选出最好的策略？一句话总结：直接审计评价器选择的冠军、相对人类参考冠军的性能损失，以及选择的不确定性。\n\n在相同录像上运行八种开放权重评价配置，使用bootstrap和置换检验审计选择；ArmnetBench为12任务、7策略、2518条操作者标注轨迹；RoboArena为7策略、2553组双盲人类比较、5106条episode。后者参考是人类偏好拟合值，不是绝对SR。\n\n| ArmnetBench评价器 | 选择损失（成功率百分点） |\n|---|---:|\n| Qwen2.5-VL-72B | 0 |\n| RoboReward-4B | 12.5 |\n| SigLIP2-B/16 | 21.0 |\n| Qwen2.5-VL-7B | 32.6 |\n| 偏好短视频的简单评分器 | 18.2 |\n\n前两种评价器Kendall相关为0.524与0.429，区间重叠，选择后果却不同。将部分成功计入成功可改变相关排序而不改变冠军选择。RoboArena的领先策略近乎并列，因此误选第二名的代价很小。仅两个数据集、有限候选，不证明这些模型在其他任务具有相同误差。改进对象是验收工具而非策略或Harness，不属于RSI。仓库已实查有src/robojudge、configs、runs、data、tests及scripts/report_card.py；包含评分及参考结果的记录，未实际下载全部压缩包或复算。\n\n## 5. 其他更新、待核与去重\n\nLoopRUA v2（2612.40549）29日修订，30日replacement，作者新增Harold Soh，摘要主成绩不变；v2 HTML访问失败，未确认实质方法变化。PreAct、RoboQuiz、GPT-Policy等replacement仍待完整差异核查。今日还发现DuoRUA（2612.46803）、WoRV-0、Failure-Driven Flywheel（2612.46009），以及昨日ImiAgent（2612.41945）、ORA（2612.45193）、OmniRUA（2612.45239）、η0-RL（2612.45317）；未完成所需的全部机制、实验及产物审计，不列入正式items。排除普通策略训练的TCR-ARM、Hi-H2H及主要更新Action Expert LoRA的SOLVER，不把权重层持续学习当作Harness RSI。\n\n已回读12月23日至29日七份远端日报，均为full；上述六个ID/版本未出现在这些正式items中。E5prit v2仅记一次实质更新，不另行登记v1。更早历史未穷尽。今日无已证实的实时精选库版本追加，不新增论文。\n\n## 6. 研究判断\n\n对统一Harness RSI：DexHarness是今日最直接的对照，其共享层配对Pareto晋升和任务技能后训练需要分别比较；Red Queen的统一开发集验收区别于按两个任务选批晋升。Selection Regret提供额外指标：评价器选错Best造成的真实SR损失，而非只报告相关系数；可利用已执行候选在同一独立验证集的结果估计该代价。SchemaRUA提示保留旧能力不一定要求每个候选兼容全部物理条件，也可以把条件路由和全局回归作为两种方案比较。\n\n对Agent–VLA双向接口与执行前自评：E5prit将预测与真实执行放在统一物理判据下，Instant-RUA则在执行前估计候选程序效用。两者都应与冻结π0.5内部首块动作条件化成功概率区分。建议分别检查调用前的误拒、改写后净救回、运行中接管和已有进展破坏率；预测器或选择器还需计入晚接管的恢复代价。\n\n对RUA蒸馏：Robota-PD的教师只提供奖励参照，而非直接示范。它构成学生失败checkpoint教师直接纠错SFT之外的重要RL对照。可以匹配学生rollout预算和接口，分别统计教师调用成本、分支恢复率、整体SR及每轮思考/动作token。Instant-RUA的加速则主要来自减少推理调用，而非缩短每轮生成，应单独作为运行时对照。\n\n证据边界：今日官方公告正常取得，昨日通过补充索引补漏；仅完成上述六个重点条目的原文与公开产物核查，未穷尽所有公告、旧版差异或已发布文件，未实际复跑机器人或训练。未核实的seed和发布产物不作推测。\n\n[Robot RSI Research Hub](https://icgrey.github.io/-Robot-RSI-Research-Hub/)",
+  "archive_source_sha256": "5881735d528ff0da26233c1ce9a8f3e58645a152e1466d8cd32560858a199fb7",
+  "archive_status": "partial"
+}
