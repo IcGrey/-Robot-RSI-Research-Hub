@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-31",
+    "summary": "RUA-RSI自建场景与共享Meta Harness晋升；Reflex-RUA混合演化；Second Nature学生分布蒸馏；PreMo与PhaseRUA效率；RoboMurphy恢复评测；EgoOddball v2时间基线审计。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-30",
     "summary": "官方公告恢复；DexHarness共享演化、SchemaRUA技能库、E5prit v2实质主表变化、Instant-RUA程序复用、Robota-PD奖励蒸馏及Selection Regret候选选择审计。",
     "archive_status": "full"
