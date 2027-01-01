@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "summary": "新增A级1篇、B级5篇、C级1篇。重点为自主物理挑战设计、学生历史续接监督、统一RSI评测及RUA效率。",
+    "archive_status": "partial"
+  },
+  {
     "date": "2026-12-31",
     "summary": "RUA-RSI自建场景与共享Meta Harness晋升；Reflex-RUA混合演化；Second Nature学生分布蒸馏；PreMo与PhaseRUA效率；RoboMurphy恢复评测；EgoOddball v2时间基线审计。",
     "archive_status": "full"
